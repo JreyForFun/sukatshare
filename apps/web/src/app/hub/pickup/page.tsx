@@ -8,6 +8,7 @@ import { PickupPanel } from '@/components/hub/pickup-panel';
 import { Card } from '@/components/ui/card';
 import { getDb } from '@/lib/db';
 import { hubScopeFor } from '@/server/scope';
+import { maskName } from '@/lib/mask-name';
 import { requireRole } from '@/server/session';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -47,7 +48,7 @@ export default async function PickupPage() {
                 <li key={r.id}>
                   <Card className="space-y-2">
                     <h3 className="font-bold">{title}</h3>
-                    <p>{t('forSeeker', { name: r.seekerName ?? t('unknownSeeker') })}</p>
+                    <p>{t('forSeeker', { name: maskName(r.seekerName) ?? t('unknownSeeker') })}</p>
                     <p className="text-sm text-muted">
                       {r.hubName} ·{' '}
                       {overdue

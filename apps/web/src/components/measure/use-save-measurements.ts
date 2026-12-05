@@ -3,9 +3,9 @@
 import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import type { MeasurementPayload } from '@sukatshare/shared';
-import { saveMeasurementsAction } from '@/app/actions/measurements';
+import { saveMeasurementsAction, type SaveMeasurementsResult } from '@/app/actions/measurements';
 
-type SaveError = 'invalid' | 'rateLimited' | 'saveFailed';
+type SaveError = Extract<SaveMeasurementsResult, { ok: false }>['error'];
 
 /** Calls the save action and goes to the measurements page on success. */
 export function useSaveMeasurements() {

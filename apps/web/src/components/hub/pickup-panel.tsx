@@ -40,7 +40,8 @@ export function PickupPanel() {
           ref={codeRef}
           name="code"
           label={t('codeLabel')}
-          hint={t('codeHint')}
+          // After a hand-over focus returns here; the hint carries the result so it is read out.
+          hint={e.success ? `${e.success} ${t('codeHint')}` : t('codeHint')}
           autoComplete="off"
           autoCapitalize="characters"
           spellCheck={false}
@@ -81,6 +82,10 @@ export function PickupPanel() {
                     <input type="hidden" name="reservationId" value={c.id} />
                     <SubmitButton name="intent" value="collect" pendingLabel={t('handingOver')}>
                       {t('handOver')}
+                      <span className="sr-only">
+                        :{' '}
+                        {ti('title', { category: tc(`category.${c.category}`), size: c.sizeLabel })}
+                      </span>
                     </SubmitButton>
                   </form>
                 </Card>

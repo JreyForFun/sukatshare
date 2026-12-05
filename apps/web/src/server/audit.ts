@@ -14,6 +14,6 @@ export async function audit(
   try {
     await auditRepo.audit(await getDb(), actorId, action, entity, entityId, meta);
   } catch (err) {
-    logger.error({ err, action, entity }, 'audit write failed');
+    logger.error({ err, actorId, action, entity, entityId }, 'audit write failed');
   }
 }

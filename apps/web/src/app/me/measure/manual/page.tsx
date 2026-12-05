@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { ManualMeasureForm } from '@/components/measure/manual-measure-form';
-import { requireRole } from '@/server/session';
+import { requireOnboardedSeeker } from '@/server/onboarding';
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getTranslations('measure'))('manualTitle') };
 }
 
 export default async function ManualMeasurePage() {
-  await requireRole(['seeker'], '/me/measure/manual');
+  await requireOnboardedSeeker('/me/measure/manual');
   const t = await getTranslations('measure');
   return (
     <div className="mx-auto max-w-xl space-y-6">

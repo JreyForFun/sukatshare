@@ -7,6 +7,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getTranslations('impact'))('title') };
 }
 
+// Rendered per request (no DB at build time); the data itself is cached for 5 minutes.
+export const dynamic = 'force-dynamic';
+
 /** Public headline numbers (no per-person data). */
 export default async function ImpactPage() {
   const { summary, demo } = await loadPublicImpact();

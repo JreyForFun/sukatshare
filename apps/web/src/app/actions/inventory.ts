@@ -37,7 +37,10 @@ async function storePhoto(
       size: entry.size,
       bytes: () => entry.arrayBuffer(),
     });
-    if (!res.ok) return { error: res.error };
+    if (!res.ok) {
+      if (res.cause) logger.warn({ err: res.cause }, 'photo could not be processed');
+      return { error: res.error };
+    }
     const key = `${randomUUID()}.webp`;
     await getStorage().put(key, res.webp, 'image/webp');
     return key;

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { MeasureWizard } from '@/components/measure/measure-wizard';
 import { fakeDetectorAllowed } from '@/server/fake-detector-flag';
-import { requireRole } from '@/server/session';
+import { requireOnboardedSeeker } from '@/server/onboarding';
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getTranslations('measure'))('title') };
@@ -13,7 +13,7 @@ export default async function MeasurePage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  await requireRole(['seeker'], '/me/measure');
+  await requireOnboardedSeeker('/me/measure');
   const t = await getTranslations('measure');
   const useFake = fakeDetectorAllowed((await searchParams).detector);
   return (

@@ -24,7 +24,10 @@ export default async function SignInPage({
       <h1 className="text-2xl font-bold">{t('signInTitle')}</h1>
       <SignInForm next={nextPath} />
       <p>
-        {t('noAccount')} <Link href="/sign-up">{t('signUpLink')}</Link>
+        {t('noAccount')}{' '}
+        <Link href="/sign-up" className="inline-flex min-h-touch items-center">
+          {t('signUpLink')}
+        </Link>
       </p>
     </div>
   );

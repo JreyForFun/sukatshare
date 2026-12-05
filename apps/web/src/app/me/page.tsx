@@ -39,8 +39,11 @@ export default async function MePage() {
       <ul className="grid gap-4 sm:grid-cols-2">
         {[...LINKS[user.role], { href: '/privacy', key: 'privacy' }].map((l) => (
           <li key={l.href}>
-            <Card className="h-full">
-              <Link href={l.href} className="text-lg font-bold">
+            <Card className="relative h-full">
+              <Link
+                href={l.href}
+                className="text-lg font-bold after:absolute after:inset-0 after:rounded-lg"
+              >
                 {t(`links.${l.key}.title`)}
               </Link>
               <p className="mt-1 text-muted">{t(`links.${l.key}.body`)}</p>

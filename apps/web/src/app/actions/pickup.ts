@@ -53,12 +53,16 @@ export async function pickupAction(_prev: PickupState, formData: FormData): Prom
   if (!code) return { status: 'error', fieldErrors: { code: 'pickupCodeFormat' }, values };
   const missKey = `pickup-miss:user:${user.id}`;
   try {
+    const scope = await hubScopeFor(user);
+    // Staff without a hub can never match; say so instead of burning the miss budget.
+    if (scope !== 'all' && scope.hubIds.length === 0) {
+      return { status: 'error', message: 'noHubAssigned', values };
+    }
     if (await rateLimitExhausted(missKey, MISS_RULE)) {
       return { status: 'error', message: 'rateLimited', values };
     }
     const ok = await takeRateLimit([{ key: `pickup:user:${user.id}`, rule: LOOKUP_RULE }]);
     if (!ok) return { status: 'error', message: 'rateLimited', values };
-    const scope = await hubScopeFor(user);
     const found = await findByCode(code, scope);
     if (!found.length) {
       await takeRateLimit([{ key: missKey, rule: MISS_RULE }]);

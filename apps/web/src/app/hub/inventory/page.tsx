@@ -113,7 +113,10 @@ export default async function InventoryPage({
                   </span>
                 )}
                 <div className="min-w-0 space-y-0.5">
-                  <Link href={`/hub/items/${i.id}`} className="block font-bold">
+                  <Link
+                    href={`/hub/items/${i.id}`}
+                    className="flex min-h-touch items-center font-bold"
+                  >
                     {ti('title', { category: tc(`category.${i.category}`), size: i.sizeLabel })}
                   </Link>
                   <p className="text-sm">

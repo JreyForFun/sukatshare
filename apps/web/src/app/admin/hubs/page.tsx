@@ -33,8 +33,11 @@ export default async function AdminHubsPage() {
         <ul className="grid gap-4 sm:grid-cols-2">
           {hubs.map((h) => (
             <li key={h.id}>
-              <Card className="h-full space-y-1">
-                <Link href={`/admin/hubs/${h.id}`} className="text-lg font-bold">
+              <Card className="relative h-full space-y-1">
+                <Link
+                  href={`/admin/hubs/${h.id}`}
+                  className="text-lg font-bold after:absolute after:inset-0 after:rounded-lg"
+                >
                   {h.name}
                 </Link>
                 <p className="text-muted">

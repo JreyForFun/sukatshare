@@ -1,4 +1,5 @@
 import { createDb, type DbHandle } from '../client';
+export type { DbHandle } from '../client';
 import { migrateDb } from '../migrate';
 
 /** Fresh in-memory PGlite database with all migrations applied. */

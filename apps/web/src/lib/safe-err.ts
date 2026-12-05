@@ -12,6 +12,14 @@ export function safeErr(err: unknown): Record<string, unknown> {
     0,
     MAX_MESSAGE,
   );
-  const cause = err.cause instanceof Error ? { name: err.cause.name } : undefined;
+  const c = err.cause as { code?: unknown; constraint?: unknown } | undefined;
+  const cause =
+    err.cause instanceof Error
+      ? {
+          name: err.cause.name,
+          ...(typeof c?.code === 'string' ? { code: c.code } : {}),
+          ...(typeof c?.constraint === 'string' ? { constraint: c.constraint } : {}),
+        }
+      : undefined;
   return { name: err.name, message, ...(typeof code === 'string' ? { code } : {}), cause };
 }

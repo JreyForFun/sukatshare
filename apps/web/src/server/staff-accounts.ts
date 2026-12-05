@@ -1,6 +1,7 @@
 import 'server-only';
 import { hubsRepo, usersRepo } from '@sukatshare/db';
 import { getDb } from '@/lib/db';
+import { logger } from '@/lib/logger';
 import { getAuth } from './auth';
 
 export type CreateStaffResult = { ok: true; userId: string } | { ok: false; error: 'emailTaken' };
@@ -39,7 +40,9 @@ export async function createStaffAccount(input: {
     await hubsRepo.assignStaff(db, input.hubId, user.id);
   } catch (err) {
     // Compensate: never leave a half-created account (no password, or no hub).
-    await ctx.internalAdapter.deleteUser(user.id).catch(() => undefined);
+    await ctx.internalAdapter.deleteUser(user.id).catch((cleanupErr: unknown) => {
+      logger.error({ err: cleanupErr, userId: user.id }, 'staff account cleanup failed');
+    });
     throw err;
   }
   return { ok: true, userId: user.id };

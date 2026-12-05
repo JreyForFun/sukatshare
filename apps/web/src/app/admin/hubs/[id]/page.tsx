@@ -27,7 +27,9 @@ export default async function HubAdminPage({ params }: { params: Promise<{ id: s
   const t = await getTranslations('adminHubs');
   return (
     <div className="mx-auto max-w-xl space-y-8">
-      <Link href="/admin/hubs">← {t('back')}</Link>
+      <Link href="/admin/hubs" className="inline-flex min-h-touch items-center gap-1">
+        <span aria-hidden="true">←</span> {t('back')}
+      </Link>
       <section aria-labelledby="hub-edit" className="space-y-4">
         <h1 id="hub-edit" className="text-2xl font-bold">
           {hub.name}

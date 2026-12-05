@@ -230,3 +230,70 @@ Reviews: code-reviewer (no CRITICAL or HIGH) and typescript-reviewer.
   - Measurement events are not recorded (impact uses reservations and feedback).
 
 User to-do: add `CRON_SECRET` (32+ characters) and `PICKUP_CODE_SECRET` to `.env.example` and to real environments. CI already uses test values.
+
+## Phase 9: Hardening (done)
+Audits:
+- security-reviewer: no CRITICAL or HIGH. Measurements reach only the owner's pages and export; staff, donor and public views never select them.
+- a11y-architect: 2 HIGH, 9 MEDIUM, 8 LOW.
+- silent-failure-hunter: 2 HIGH.
+- pr-test-analyzer: action-layer gaps.
+- Performance: MediaPipe is already a dynamic-import chunk and indexes cover the hot paths.
+
+Fixed HIGH:
+- The measure wizard hung on a processing exception; it now shows the retake path.
+- Donor sign-up was non-atomic; the role is retried, then the half-created account is removed.
+- Announcer success messages were lost to focus moves; focus now goes to the message.
+- Pickup hand-over: the result is carried in the code field hint, and the buttons have unique names.
+- The measurement Save buttons used `disabled`; they are now `aria-disabled` with a live "Saving…" and a focused "saved" message.
+
+Fixed MEDIUM and LOW:
+- Measurements require the onboarding (consent) profile, in the action and on both measure pages.
+- `deploy-guard.ts` with tests. When `DEPLOY_ENV=production` it refuses:
+  - `E2E_FAKE_DETECTOR`;
+  - test-shaped secrets;
+  - a low-entropy `MEASUREMENT_KEY_V1`;
+  - an unset `TRUST_PROXY`.
+  The fake detector is also refused at runtime in that mode.
+- Sign-in limits are per email+IP (tight), per email (loose) and per IP, so one stranger cannot lock a named user out.
+- The hub waiting list masks seeker names ("Sam S."); the full name appears only after a code lookup.
+- Export decrypts per row, so one unreadable set yields `{error:'undecryptable'}` instead of a failed export.
+- Logging:
+  - photo failures, with the cause returned from the now-pure `processPhoto`;
+  - staff-account cleanup failures;
+  - audit failures now include actor and entity;
+  - `safeErr` keeps the cause code and constraint;
+  - a misconfigured `CRON_SECRET` is warned;
+  - Better Auth 5xx and rejected sign-ups are logged.
+- Pickup tells staff with no hub ("noHubAssigned") instead of burning the miss budget.
+- Error boundaries: `app/error.tsx` (en/fil, focused heading, reference code, retry) and a bilingual `global-error.tsx`.
+- Accessibility:
+  - links underlined at rest;
+  - forced-colors: button borders, chart bars, and a QR with literal colours and a 4-module quiet zone;
+  - 44 px targets (stretched card links, back links with an aria-hidden arrow);
+  - notifications mark-read redirects to a focused result;
+  - chart labels wrap.
+- The public `/impact` page is back to `force-dynamic` (no DB at build time); the data is still cached for 5 minutes.
+
+New tests:
+- `pickup.test.ts`: code-only collect, cross-hub, no hub, input cap, miss limit.
+- Cron `route.test.ts`.
+- `deploy-guard.test.ts`.
+- `mask-name.test.ts`.
+
+Gate (2026-12-05): lint, typecheck, vitest (222 passed, 4 skipped), build and e2e (20/20) all pass.
+
+Open (post-hackathon):
+- Countdown speech plus live-region double announcement (offer voice off by default for screen readers).
+- Intake wizard native validation bubbles.
+- Audit actions are raw English codes in the fil UI.
+- Worker retry and heartbeat.
+- `removeStaffAction` feedback.
+- Prune old measurement sets and expired `rate_limits` rows.
+- Forced staff password reset.
+- Key versioning for the pickup secret.
+- Paginate matches.
+- Coverage include for actions in the vitest config, plus export and measurement-action tests.
+- `submitFeedback` duplicate result.
+- The `phase7.pg` race tests run only with `PG_RACE_URL` (CI does this).
+
+User to-do additions: set `DEPLOY_ENV=production` and `TRUST_PROXY` (0 or 1, depending on the proxy) in the real environment.

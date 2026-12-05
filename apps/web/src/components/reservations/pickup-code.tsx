@@ -2,6 +2,9 @@ import { useTranslations } from 'next-intl';
 import { create } from 'qrcode';
 
 /** Large pickup code (spelled out for screen readers) plus a QR code drawn as SVG. */
+/** QR spec quiet zone, in modules. */
+const QUIET = 4;
+
 export function PickupCode({ code }: { code: string }) {
   const t = useTranslations('reservations');
   const qr = create(code, { errorCorrectionLevel: 'M' }).modules;
@@ -24,10 +27,18 @@ export function PickupCode({ code }: { code: string }) {
       <svg
         role="img"
         aria-label={t('qrLabel')}
-        viewBox={`-2 -2 ${qr.size + 4} ${qr.size + 4}`}
+        viewBox={`-${QUIET} -${QUIET} ${qr.size + QUIET * 2} ${qr.size + QUIET * 2}`}
         shapeRendering="crispEdges"
-        className="size-36 rounded bg-white"
+        className="size-40 rounded forced-color-adjust-none"
       >
+        {/* Literal colours and a 4-module quiet zone so scanners work in any theme. */}
+        <rect
+          x={-QUIET}
+          y={-QUIET}
+          width={qr.size + QUIET * 2}
+          height={qr.size + QUIET * 2}
+          fill="#fff"
+        />
         <path d={path} fill="#000" />
       </svg>
     </div>

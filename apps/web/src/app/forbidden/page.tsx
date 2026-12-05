@@ -12,7 +12,9 @@ export default async function ForbiddenPage() {
     <div className="space-y-4">
       <h1 className="text-2xl font-bold">{t('forbiddenTitle')}</h1>
       <p className="text-muted">{t('forbiddenBody')}</p>
-      <Link href="/me">{t('backAccount')}</Link>
+      <Link href="/me" className="inline-flex min-h-touch items-center underline">
+        {t('backAccount')}
+      </Link>
     </div>
   );
 }

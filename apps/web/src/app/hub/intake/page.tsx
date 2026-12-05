@@ -17,7 +17,9 @@ export default async function IntakePage() {
   const th = await getTranslations('hubHome');
   return (
     <div className="mx-auto max-w-xl space-y-6">
-      <Link href="/hub/inventory">← {(await getTranslations('item'))('back')}</Link>
+      <Link href="/hub/inventory" className="inline-flex min-h-touch items-center gap-1">
+        <span aria-hidden="true">←</span> {(await getTranslations('item'))('back')}
+      </Link>
       <h1 className="text-2xl font-bold">{t('title')}</h1>
       {options.hubs.length === 0 ? <p>{th('noHub')}</p> : <IntakeWizard {...options} />}
     </div>

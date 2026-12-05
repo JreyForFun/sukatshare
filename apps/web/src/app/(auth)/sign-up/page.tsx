@@ -22,7 +22,10 @@ export default async function SignUpPage({
       <h1 className="text-2xl font-bold">{t('signUpTitle')}</h1>
       <SignUpForm defaultRole={role === 'donor' ? 'donor' : 'seeker'} />
       <p>
-        {t('haveAccount')} <Link href="/sign-in">{t('signInLink')}</Link>
+        {t('haveAccount')}{' '}
+        <Link href="/sign-in" className="inline-flex min-h-touch items-center">
+          {t('signInLink')}
+        </Link>
       </p>
     </div>
   );

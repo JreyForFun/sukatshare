@@ -9,6 +9,7 @@ import { getDb } from '@/lib/db';
 import { logger } from '@/lib/logger';
 import { decryptMeasurements } from '@/server/measurement-crypto';
 import { requireRole } from '@/server/session';
+import { FocusOnMount } from '@/components/forms/focus-on-mount';
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getTranslations('measurements'))('title') };
@@ -37,12 +38,9 @@ export default async function MeasurementsPage({
     <div className="mx-auto max-w-xl space-y-6">
       <h1 className="text-2xl font-bold">{t('title')}</h1>
       {saved ? (
-        <p
-          role="status"
-          className="rounded-lg border-2 border-success bg-success-soft p-3 font-semibold text-success"
-        >
+        <FocusOnMount className="rounded-lg border-2 border-success bg-success-soft p-3 font-semibold text-success">
           {t('saved')}
-        </p>
+        </FocusOnMount>
       ) : null}
       {row && payload ? (
         <Card className="space-y-3">

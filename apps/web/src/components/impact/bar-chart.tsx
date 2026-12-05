@@ -39,11 +39,11 @@ export function BarChart({
                 key={r.key}
                 className="grid grid-cols-[minmax(6rem,10rem)_1fr] items-center gap-3"
               >
-                <span className="truncate text-sm">{r.label}</span>
+                <span className="text-sm break-words">{r.label}</span>
                 <span className="flex items-center gap-2" title={`${r.label}: ${format(r.value)}`}>
                   <span
                     aria-hidden="true"
-                    className="block h-5 max-h-6 rounded-r bg-chart"
+                    className="block h-5 max-h-6 rounded-r bg-chart forced-color-adjust-none forced-colors:bg-[CanvasText]"
                     style={{ width: `${(r.value / max) * 85}%`, minWidth: r.value > 0 ? 2 : 0 }}
                   />
                   <span className="text-sm font-semibold tabular-nums">{format(r.value)}</span>

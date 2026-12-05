@@ -14,7 +14,10 @@ const digest = (s: string): Buffer => createHash('sha256').update(s).digest();
 /** Compares fixed-length digests so neither content nor length leaks through timing. */
 function authorized(req: NextRequest): boolean {
   const secret = process.env.CRON_SECRET;
-  if (!secret || secret.length < MIN_SECRET_LENGTH) return false;
+  if (!secret || secret.length < MIN_SECRET_LENGTH) {
+    logger.warn('CRON_SECRET is unset or shorter than 32 characters; cron calls are refused');
+    return false;
+  }
   const given = digest(req.headers.get('authorization') ?? '');
   return timingSafeEqual(given, digest(`Bearer ${secret}`));
 }

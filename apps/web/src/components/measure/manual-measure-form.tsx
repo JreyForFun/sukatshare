@@ -20,6 +20,7 @@ export function ManualMeasureForm() {
   const [attempt, setAttempt] = useState<object>({});
   const submit = (ev: React.FormEvent) => {
     ev.preventDefault();
+    if (pending) return; // stays focusable while saving; extra clicks are ignored
     setAttempt({});
     const bad = invalidDims(values);
     setInvalid(bad);
@@ -51,8 +52,8 @@ export function ManualMeasureForm() {
         invalid={invalid}
         onChange={(d, v) => setValues((prev) => ({ ...prev, [d]: v }))}
       />
-      <Button type="submit" disabled={pending} aria-disabled={pending}>
-        {pending ? t('saving') : t('save')}
+      <Button type="submit" aria-disabled={pending}>
+        <span aria-live="polite">{pending ? t('saving') : t('save')}</span>
       </Button>
     </form>
   );

@@ -7,7 +7,9 @@ export default async function NotFound() {
     <div className="space-y-4">
       <h1 className="text-2xl font-bold">{t('notFoundTitle')}</h1>
       <p className="text-muted">{t('notFoundBody')}</p>
-      <Link href="/">{t('backHome')}</Link>
+      <Link href="/" className="inline-flex min-h-touch items-center underline">
+        {t('backHome')}
+      </Link>
     </div>
   );
 }

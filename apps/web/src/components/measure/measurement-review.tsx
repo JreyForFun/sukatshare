@@ -37,6 +37,7 @@ export function MeasurementReview({
   );
 
   const submit = () => {
+    if (pending) return; // stays focusable while saving; extra clicks are ignored
     setAttempt({});
     const bad = invalidDims(values);
     setInvalid(bad);
@@ -71,8 +72,8 @@ export function MeasurementReview({
         onChange={(d, v) => setValues((prev) => ({ ...prev, [d]: v }))}
       />
       <div className="flex flex-wrap gap-3">
-        <Button type="button" onClick={submit} disabled={pending} aria-disabled={pending}>
-          {pending ? t('saving') : t('save')}
+        <Button type="button" onClick={submit} aria-disabled={pending}>
+          <span aria-live="polite">{pending ? t('saving') : t('save')}</span>
         </Button>
         <Button type="button" variant="secondary" onClick={onRetake}>
           {t('retake')}

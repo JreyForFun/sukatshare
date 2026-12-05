@@ -15,12 +15,16 @@ export async function GET(): Promise<Response> {
   const { user } = auth;
   try {
     const data = await privacyRepo.exportUserData(await getDb(), user.id);
-    const measurements = data.measurementSets.map((m) => ({
-      id: m.id,
-      method: m.method,
-      createdAt: m.createdAt,
-      ...decryptMeasurements(user.id, m),
-    }));
+    // One unreadable set must not block the whole export (a data-subject right).
+    const measurements = data.measurementSets.map((m) => {
+      const base = { id: m.id, method: m.method, createdAt: m.createdAt };
+      try {
+        return { ...base, ...decryptMeasurements(user.id, m) };
+      } catch (err) {
+        logger.error({ err, setId: m.id }, 'export: measurement set could not be decrypted');
+        return { ...base, error: 'undecryptable' };
+      }
+    });
     await audit(user.id, 'account.export', 'user', user.id);
     const body = JSON.stringify(
       { ...data, measurementSets: measurements, exportedAt: new Date() },

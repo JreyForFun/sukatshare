@@ -189,11 +189,11 @@ Functions (all pure, unit-tested with synthetic masks):
 - **Gate**: standard gate + e2e
 
 ## Phase 9: Hardening
-- [ ] Run the `security-review` skill and the `security-reviewer` agent across the repo. Check authz on every action, IDOR, CSRF (server actions), CSP, rate limits, upload validation, secrets, and that measurement data never reaches staff or donor views
-- [ ] Accessibility audit (`a11y-architect` + `accessibility` skill): keyboard paths, focus, labels, contrast, screen reader text for the camera steps, reduced motion
-- [ ] Performance: measure-page bundle split (MediaPipe loaded lazily), images optimized, Lighthouse-style check with Playwright, server query indexes
-- [ ] Full e2e suite green. `silent-failure-hunter` + `pr-test-analyzer` agents on critical modules
-- [ ] Error boundaries and friendly error pages (en/fil)
+- [x] Run the `security-review` skill and the `security-reviewer` agent across the repo. Check authz on every action, IDOR, CSRF (server actions), CSP, rate limits, upload validation, secrets, and that measurement data never reaches staff or donor views
+- [x] Accessibility audit (`a11y-architect` + `accessibility` skill): keyboard paths, focus, labels, contrast, screen reader text for the camera steps, reduced motion
+- [x] Performance: measure-page bundle split (MediaPipe loaded lazily), images optimized, Lighthouse-style check with Playwright, server query indexes
+- [x] Full e2e suite green. `silent-failure-hunter` + `pr-test-analyzer` agents on critical modules
+- [x] Error boundaries and friendly error pages (en/fil)
 - **Gate**: standard gate + the full e2e suite
 
 ## Phase 10: Demo readiness

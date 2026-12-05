@@ -14,7 +14,9 @@ export default async function NewHubPage() {
   const t = await getTranslations('adminHubs');
   return (
     <div className="mx-auto max-w-xl space-y-6">
-      <Link href="/admin/hubs">← {t('back')}</Link>
+      <Link href="/admin/hubs" className="inline-flex min-h-touch items-center gap-1">
+        <span aria-hidden="true">←</span> {t('back')}
+      </Link>
       <h1 className="text-2xl font-bold">{t('new')}</h1>
       <HubForm action={createHubAction} />
     </div>

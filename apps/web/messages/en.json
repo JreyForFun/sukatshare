@@ -50,7 +50,11 @@
     "backHome": "Back to home",
     "forbiddenTitle": "You can’t open this page",
     "forbiddenBody": "Your account doesn’t have access to this page.",
-    "backAccount": "Go to my account"
+    "backAccount": "Go to my account",
+    "errorTitle": "Something went wrong",
+    "errorBody": "Please try again. If it keeps happening, come back later.",
+    "errorRef": "Reference: {ref}",
+    "tryAgain": "Try again"
   },
   "forms": {
     "errors": {
@@ -83,7 +87,8 @@
       "unavailable": "Sorry, someone else just reserved this item.",
       "pickupCodeFormat": "Enter the 6-character code, for example K7M2QX.",
       "pickupNotFound": "No active reservation with this code at your hub. Check the code. The hold may have ended.",
-      "onboardingRequired": "Please finish setting up your profile before reserving."
+      "onboardingRequired": "Please finish setting up your profile before reserving.",
+      "noHubAssigned": "Your account is not assigned to a hub yet. Ask an admin to add you."
     },
     "success": {
       "saved": "Saved.",
@@ -506,7 +511,8 @@
     "saveErrors": {
       "invalid": "Some values are outside the expected range. Please check them.",
       "rateLimited": "You’ve saved many times today. Please try again tomorrow.",
-      "saveFailed": "We couldn’t save. Please try again."
+      "saveFailed": "We couldn’t save. Please try again.",
+      "onboardingRequired": "Please finish setting up your account (including consent) before saving measurements."
     },
     "dims": {
       "height": {
@@ -748,6 +754,8 @@
       "pickup_collected": "Your item was handed over. Tell us if it fits.",
       "pickup_reminder": "Your reservation ends soon. Pick up your item at the hub.",
       "reservation_no_show": "Your reservation ended because the item was not picked up."
-    }
+    },
+    "markedRead": "All notifications are marked as read.",
+    "markFailed": "We couldn’t mark them as read. Please try again."
   }
 }

@@ -62,9 +62,10 @@ describe('processPhoto', () => {
         bytes: async () => new ArrayBuffer(0),
       }),
     ).toEqual({ ok: false, error: 'photoTooLarge' });
-    expect(await processPhoto(asUpload(Buffer.from('not an image'), 'image/jpeg'))).toEqual({
+    expect(await processPhoto(asUpload(Buffer.from('not an image'), 'image/jpeg'))).toMatchObject({
       ok: false,
       error: 'photoUnreadable',
+      cause: expect.any(Error),
     });
   });
 });

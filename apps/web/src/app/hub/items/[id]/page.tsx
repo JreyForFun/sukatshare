@@ -53,7 +53,9 @@ export default async function ItemPage({
 
   return (
     <div className="mx-auto max-w-xl space-y-6">
-      <Link href="/hub/inventory">← {t('back')}</Link>
+      <Link href="/hub/inventory" className="inline-flex min-h-touch items-center gap-1">
+        <span aria-hidden="true">←</span> {t('back')}
+      </Link>
       {created ? (
         <p
           role="status"

@@ -19,7 +19,8 @@ const ALLOWED_MIME = new Map([
 
 export type PhotoError = 'photoTooLarge' | 'photoType' | 'photoUnreadable';
 
-export type PhotoResult = { ok: true; webp: Buffer } | { ok: false; error: PhotoError };
+export type PhotoResult =
+  { ok: true; webp: Buffer } | { ok: false; error: PhotoError; cause?: unknown };
 
 /**
  * Validates and normalizes an uploaded garment photo: size <= 5 MB, JPEG/PNG/WebP only
@@ -34,9 +35,9 @@ export async function processPhoto(input: {
   if (input.size > MAX_PHOTO_BYTES) return { ok: false, error: 'photoTooLarge' };
   const expected = ALLOWED_MIME.get(input.type);
   if (!expected) return { ok: false, error: 'photoType' };
-  const buf = Buffer.from(await input.bytes());
-  if (buf.length > MAX_PHOTO_BYTES) return { ok: false, error: 'photoTooLarge' };
   try {
+    const buf = Buffer.from(await input.bytes());
+    if (buf.length > MAX_PHOTO_BYTES) return { ok: false, error: 'photoTooLarge' };
     const image = sharp(buf, { limitInputPixels: MAX_INPUT_PIXELS, failOn: 'error' });
     const meta = await image.metadata();
     if (meta.format !== expected) return { ok: false, error: 'photoType' };
@@ -52,7 +53,8 @@ export async function processPhoto(input: {
       .webp({ quality: WEBP_QUALITY })
       .toBuffer();
     return { ok: true, webp };
-  } catch {
-    return { ok: false, error: 'photoUnreadable' };
+  } catch (err) {
+    // Usually a corrupt image; the cause is returned so the caller can log a broken library.
+    return { ok: false, error: 'photoUnreadable', cause: err };
   }
 }

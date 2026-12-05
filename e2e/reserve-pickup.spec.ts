@@ -92,7 +92,9 @@ test('seeker reserves a match, staff hand it over with the code, seeker says it 
   await page.goto('/hub');
   await page.getByRole('link', { name: 'Pickup' }).click();
   const waiting = page.getByRole('region', { name: 'Waiting for pickup' });
-  await expect(waiting.getByText('For Sam Seeker')).toBeVisible();
+  // Waiting list shows a shortened name; the full name only after a code lookup.
+  await expect(waiting.getByText('For Sam S.')).toBeVisible();
+  await expect(waiting.getByText('Sam Seeker')).toHaveCount(0);
   await page.getByLabel('Pickup code').fill('AAAA');
   await page.getByRole('button', { name: 'Find reservation' }).click();
   await expect(page.getByText('Enter the 6-character code, for example K7M2QX.')).toBeVisible();

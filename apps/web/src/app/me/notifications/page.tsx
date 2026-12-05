@@ -4,9 +4,11 @@ import { getFormatter, getTranslations } from 'next-intl/server';
 import { isNotificationKind, type NotificationKind } from '@sukatshare/shared';
 import { notificationsRepo, type Notification } from '@sukatshare/db';
 import { markNotificationsReadAction } from '@/app/actions/notifications';
+import { FocusOnMount } from '@/components/forms/focus-on-mount';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { getDb } from '@/lib/db';
+import { firstParam, type SearchParams } from '@/lib/search-params';
 import { requireUser } from '@/server/session';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -24,8 +26,13 @@ const VIEW: Record<
   'reservation.no_show': { message: 'reservation_no_show', href: '/me/matches' },
 };
 
-export default async function NotificationsPage() {
+export default async function NotificationsPage({
+  searchParams,
+}: {
+  searchParams: Promise<SearchParams>;
+}) {
   const user = await requireUser('/me/notifications');
+  const read = firstParam((await searchParams).read);
   const db = await getDb();
   const [all, unread] = await Promise.all([
     notificationsRepo.listForUser(db, user.id),
@@ -37,6 +44,16 @@ export default async function NotificationsPage() {
   return (
     <div className="mx-auto max-w-xl space-y-6">
       <h1 className="text-2xl font-bold">{t('title')}</h1>
+      {read === 'done' ? (
+        <FocusOnMount className="rounded-lg border-2 border-success bg-success-soft p-3 font-semibold text-success">
+          {t('markedRead')}
+        </FocusOnMount>
+      ) : null}
+      {read === 'failed' ? (
+        <FocusOnMount className="rounded-lg border-2 border-danger bg-danger-soft p-3 font-semibold text-danger">
+          {t('markFailed')}
+        </FocusOnMount>
+      ) : null}
       {unread > 0 ? (
         <form action={markNotificationsReadAction}>
           <Button type="submit" variant="secondary">

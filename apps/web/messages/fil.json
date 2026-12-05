@@ -50,7 +50,11 @@
     "backHome": "Bumalik sa home",
     "forbiddenTitle": "Hindi mo mabubuksan ang pahinang ito",
     "forbiddenBody": "Walang access ang iyong account sa pahinang ito.",
-    "backAccount": "Pumunta sa aking account"
+    "backAccount": "Pumunta sa aking account",
+    "errorTitle": "May nagkaproblema",
+    "errorBody": "Pakisubukang muli. Kung paulit-ulit, bumalik mamaya.",
+    "errorRef": "Reference: {ref}",
+    "tryAgain": "Subukang muli"
   },
   "forms": {
     "errors": {
@@ -83,7 +87,8 @@
       "unavailable": "Paumanhin, may ibang nakapag-reserba na ng item na ito.",
       "pickupCodeFormat": "Ilagay ang 6 na karakter na code, halimbawa K7M2QX.",
       "pickupNotFound": "Walang aktibong reserbasyon na may ganitong code sa hub mo. Suriin ang code. Baka tapos na ang pagtatabi.",
-      "onboardingRequired": "Tapusin muna ang pag-set up ng profile mo bago mag-reserba."
+      "onboardingRequired": "Tapusin muna ang pag-set up ng profile mo bago mag-reserba.",
+      "noHubAssigned": "Hindi ka pa nakatalaga sa isang hub. Hilingin sa admin na idagdag ka."
     },
     "success": {
       "saved": "Na-save.",
@@ -506,7 +511,8 @@
     "saveErrors": {
       "invalid": "May mga value na labas sa inaasahang saklaw. Pakisuri.",
       "rateLimited": "Marami ka nang na-save ngayong araw. Subukang muli bukas.",
-      "saveFailed": "Hindi ma-save. Pakisubukang muli."
+      "saveFailed": "Hindi ma-save. Pakisubukang muli.",
+      "onboardingRequired": "Pakitapos muna ang pag-setup ng iyong account (kasama ang pahintulot) bago mag-save ng sukat."
     },
     "dims": {
       "height": {
@@ -748,6 +754,8 @@
       "pickup_collected": "Naibigay na ang iyong damit. Sabihin sa amin kung kasya.",
       "pickup_reminder": "Malapit nang matapos ang iyong reserbasyon. Kunin ang damit sa hub.",
       "reservation_no_show": "Natapos ang iyong reserbasyon dahil hindi nakuha ang damit."
-    }
+    },
+    "markedRead": "Nabasa na ang lahat ng abiso.",
+    "markFailed": "Hindi namin sila mamarkahang nabasa. Pakisubukang muli."
   }
 }

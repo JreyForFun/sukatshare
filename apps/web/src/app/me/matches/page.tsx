@@ -164,11 +164,14 @@ export default async function MatchesPage({
             });
             return (
               <li key={item.id}>
-                <Card className="flex h-full gap-4">
+                <Card className="relative flex h-full gap-4">
                   {item.photoKey ? <ItemPhoto photoKey={item.photoKey} alt="" size={96} /> : null}
                   <div className="min-w-0 flex-1 space-y-2">
                     <h2 className="text-lg font-bold">
-                      <Link href={`/me/matches/${item.id}`} className="underline">
+                      <Link
+                        href={`/me/matches/${item.id}`}
+                        className="underline after:absolute after:inset-0 after:rounded-lg"
+                      >
                         {title}
                       </Link>
                     </h2>

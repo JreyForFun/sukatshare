@@ -86,7 +86,13 @@ export function MeasureWizard({ useFakeDetector }: { useFakeDetector: boolean })
     go('processing', t('captured'));
     // Defer so the processing step paints before the (synchronous) maths runs.
     setTimeout(() => {
-      const res = front ? processCaptures(front, side, heightCm) : null;
+      let res: ReturnType<typeof processCaptures> | null = null;
+      try {
+        res = front ? processCaptures(front, side, heightCm) : null;
+      } catch {
+        // Unexpected maths failure: show the retake path instead of hanging on "processing".
+        res = null;
+      }
       if (res?.ok) {
         setEstimate(res.payload);
         setMeasureError(null);
