@@ -1,5 +1,10 @@
 import { and, desc, eq, inArray, sql, type SQL } from 'drizzle-orm';
-import { parseGarmentMeasurements, type Category, type ItemStatus } from '@sukatshare/shared';
+import {
+  parseGarmentMeasurements,
+  type Audience,
+  type Category,
+  type ItemStatus,
+} from '@sukatshare/shared';
 import type { Db } from '../client';
 import { items } from '../schema/index';
 
@@ -81,6 +86,9 @@ export async function getItemInScope(
 export interface ItemFilter {
   status?: ItemStatus[];
   categories?: Category[];
+  audiences?: Audience[];
+  hubId?: string;
+  donationId?: string;
   limit?: number;
   offset?: number;
 }
@@ -89,6 +97,9 @@ export async function listItems(db: Db, scope: HubScope, filter: ItemFilter = {}
   const conds: (SQL | undefined)[] = [scopeCondition(scope)];
   if (filter.status) conds.push(inArray(items.status, filter.status));
   if (filter.categories) conds.push(inArray(items.category, filter.categories));
+  if (filter.audiences) conds.push(inArray(items.audience, filter.audiences));
+  if (filter.hubId) conds.push(eq(items.hubId, filter.hubId));
+  if (filter.donationId) conds.push(eq(items.donationId, filter.donationId));
   return db
     .select()
     .from(items)

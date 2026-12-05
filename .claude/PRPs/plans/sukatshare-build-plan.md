@@ -138,12 +138,12 @@ Functions (all pure, unit-tested with synthetic masks):
 - **Gate**: standard gate, plus coverage >= 90% for this package
 
 ## Phase 4: Auth, roles, consent
-- [ ] Better Auth (email + password) with Drizzle adapter, `role` + `locale` fields, `getSession()` server helper, `requireRole()` guard used in every server action and route handler
-- [ ] Sign-up (seeker or donor), sign-in, sign-out. Staff and admin are created only by an admin or the seed
-- [ ] Seeker onboarding: age band, purpose, minor -> guardian name, contact and consent checkbox. Privacy + measurement consent with a version
-- [ ] Privacy page: JSON export of own data (measurements decrypted for the owner only), delete account (cascades, keeps anonymized audit rows)
-- [ ] Rate limit on auth endpoints (Postgres-backed fixed window)
-- [ ] Audit log helper `audit(actor, action, entity, id, meta)`
+- [x] Better Auth (email + password) with Drizzle adapter, `role` + `locale` fields, `getSession()` server helper, `requireRole()` guard used in every server action and route handler
+- [x] Sign-up (seeker or donor), sign-in, sign-out. Staff and admin are created only by an admin or the seed
+- [x] Seeker onboarding: age band, purpose, minor -> guardian name, contact and consent checkbox. Privacy + measurement consent with a version
+- [x] Privacy page: JSON export of own data (measurements decrypted for the owner only), delete account (cascades, keeps anonymized audit rows)
+- [x] Rate limit on auth endpoints (Postgres-backed fixed window)
+- [x] Audit log helper `audit(actor, action, entity, id, meta)`
 - **E2E**: `auth.spec.ts` (sign up seeker, onboarding minor flow, sign out/in, role guard blocks /hub for a seeker)
 - **Gate**: standard gate + e2e + security-reviewer
 

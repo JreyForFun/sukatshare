@@ -12,7 +12,8 @@
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "tsx src/scripts/migrate.ts"
+    "db:migrate": "tsx src/scripts/migrate.ts",
+    "db:reset-e2e": "tsx src/scripts/reset-e2e.ts"
   },
   "dependencies": {
     "@electric-sql/pglite": "0.6.1",

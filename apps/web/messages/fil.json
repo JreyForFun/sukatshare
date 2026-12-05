@@ -8,7 +8,10 @@
   },
   "nav": {
     "label": "Pangunahin",
-    "impact": "Epekto"
+    "impact": "Epekto",
+    "account": "Aking account",
+    "signIn": "Mag-sign in",
+    "signOut": "Mag-sign out"
   },
   "locale": {
     "en": "English",
@@ -42,6 +45,135 @@
   "errors": {
     "notFoundTitle": "Hindi makita ang pahina",
     "notFoundBody": "Hindi namin makita ang pahinang iyon.",
-    "backHome": "Bumalik sa home"
+    "backHome": "Bumalik sa home",
+    "forbiddenTitle": "Hindi mo mabubuksan ang pahinang ito",
+    "forbiddenBody": "Walang access ang iyong account sa pahinang ito.",
+    "backAccount": "Pumunta sa aking account"
+  },
+  "forms": {
+    "errors": {
+      "fixBelow": "Pakiayos ang mga naka-highlight na field.",
+      "required": "Kailangan ito.",
+      "tooLong": "Masyadong mahaba ito.",
+      "invalidEmail": "Maglagay ng tamang email address.",
+      "passwordTooShort": "Gumamit ng hindi bababa sa 10 character.",
+      "passwordTooLong": "Gumamit ng hindi hihigit sa 128 character.",
+      "chooseRole": "Piliin kung paano mo gagamitin ang SukatShare.",
+      "emailTaken": "May account na gamit ang email na ito. Subukang mag-sign in.",
+      "signUpFailed": "Hindi namin magawa ang iyong account. Pakisubukang muli.",
+      "invalidCredentials": "Mali ang email o password.",
+      "rateLimited": "Masyadong maraming subok. Maghintay ng isang minuto at subukang muli.",
+      "consentRequired": "Pakilagyan ng tsek ang kahong ito para magpatuloy.",
+      "guardianConsentRequired": "Kailangang pumayag ang magulang o tagapag-alaga bago magpatuloy.",
+      "confirmMismatch": "Hindi ito tugma sa email ng iyong account.",
+      "deleteFailed": "Hindi namin mabura ang iyong account. Pakisubukang muli.",
+      "invalid": "Pakisuri ang halagang ito.",
+      "roleFailed": "Nagawa ang iyong account, pero hindi namin ito naitakda bilang donor. Makipag-ugnayan sa isang hub."
+    }
+  },
+  "auth": {
+    "signUpTitle": "Gumawa ng account",
+    "signInTitle": "Mag-sign in",
+    "roleLegend": "Gusto kong…",
+    "roleSeeker": "Maghanap ng kasyang damit",
+    "roleSeekerHint": "Para sa mga estudyante, magulang o tagapag-alaga, at naghahanap ng trabaho.",
+    "roleDonor": "Mag-donate ng damit",
+    "roleDonorHint": "Mangako ng uniporme o damit pantrabaho sa isang partner hub.",
+    "name": "Iyong pangalan",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "Hindi bababa sa 10 character.",
+    "signUpSubmit": "Gumawa ng account",
+    "signInSubmit": "Mag-sign in",
+    "working": "Sandali lang…",
+    "haveAccount": "May account ka na?",
+    "signInLink": "Mag-sign in",
+    "noAccount": "Bago sa SukatShare?",
+    "signUpLink": "Gumawa ng account"
+  },
+  "onboarding": {
+    "title": "Kaunting impormasyon tungkol sa iyo",
+    "intro": "Makakatulong ito para maitugma ang tamang damit. Mapapalitan mo ito mamaya.",
+    "ageLegend": "Edad ng magsusuot ng damit",
+    "age": {
+      "under_13": "Wala pang 13",
+      "13_17": "13 hanggang 17",
+      "18_24": "18 hanggang 24",
+      "25_plus": "25 pataas"
+    },
+    "purposeLegend": "Para saan ang damit?",
+    "purpose": {
+      "school": "Uniporme sa paaralan",
+      "interview": "Job interview",
+      "work": "Trabaho"
+    },
+    "guardianTitle": "Magulang o tagapag-alaga",
+    "guardianBody": "Dahil wala pang 18 ang magsusuot, kailangang pumayag ang magulang o tagapag-alaga.",
+    "guardianName": "Pangalan ng magulang o tagapag-alaga",
+    "guardianContact": "Telepono o email ng magulang o tagapag-alaga",
+    "guardianContactHint": "Gagamitin lang kung kailangan silang kontakin ng hub. Hindi ipinapakita sa mga donor.",
+    "guardianConsent": "Ako ang magulang o tagapag-alaga, o pumayag sila sa pag-sign up na ito.",
+    "consentTitle": "Ang iyong privacy",
+    "privacyConsent": "Sumasang-ayon ako sa mga tuntunin sa privacy. Gagamitin lang ang aking data para itugma at iabot ang damit.",
+    "measurementConsent": "Pumapayag akong itago ang sukat ng aking katawan (mga numero lang, naka-encrypt) para makahanap ng kasyang damit. Hindi umaalis sa aking telepono ang mga litrato.",
+    "submit": "I-save at magpatuloy",
+    "saving": "Sine-save…"
+  },
+  "me": {
+    "title": "Aking account",
+    "greeting": "Kumusta, {name}",
+    "links": {
+      "measure": {
+        "title": "Sukatin ang sarili",
+        "body": "Dalawang litrato, dalawang minuto. Nananatili sa telepono mo ang mga litrato."
+      },
+      "matches": {
+        "title": "Aking mga tugma",
+        "body": "Mga damit na kasya sa iyo, may paliwanag."
+      },
+      "reservations": {
+        "title": "Aking mga reserbasyon",
+        "body": "Mga pickup code at ano ang dadalhin."
+      },
+      "donate": {
+        "title": "Mangako ng donasyon",
+        "body": "Sabihin sa hub kung ano ang ihahatid mo."
+      },
+      "hub": {
+        "title": "Hub dashboard",
+        "body": "Tumanggap ng donasyon at mag-abot ng item."
+      },
+      "admin": {
+        "title": "Admin",
+        "body": "Mga hub, staff at epekto."
+      },
+      "privacy": {
+        "title": "Privacy at aking data",
+        "body": "I-download o burahin ang iyong data."
+      }
+    }
+  },
+  "privacy": {
+    "title": "Privacy at aking data",
+    "promiseTitle": "Ang aming pangako",
+    "promisePhotos": "Pinoproseso sa iyong telepono ang mga litrato ng katawan at hindi kailanman ina-upload.",
+    "promiseEncrypted": "Mga numero ng sukat lang ang itinatago, at naka-encrypt ang mga ito.",
+    "promiseStaff": "Hindi kailanman nakikita ng hub staff at mga donor ang iyong sukat.",
+    "exportTitle": "I-download ang aking data",
+    "exportBody": "Kumuha ng kopya ng lahat ng itinatago namin tungkol sa iyo bilang JSON file.",
+    "exportSubmit": "I-download ang aking data",
+    "deleteTitle": "Burahin ang aking account",
+    "deleteBody": "Buburahin nito ang iyong profile, sukat at mga aktibong reserbasyon. Hindi na ito maibabalik.",
+    "confirmLabel": "I-type ang iyong email ({email}) para kumpirmahin",
+    "deleteSubmit": "Burahin ang aking account",
+    "deleting": "Binubura…"
+  },
+  "hub": {
+    "title": "Hub dashboard",
+    "intro": "Dito lalabas ang imbentaryo at mga pickup."
+  },
+  "admin": {
+    "title": "Admin",
+    "intro": "Dito lalabas ang mga tool para sa hub, staff at epekto."
   }
 }

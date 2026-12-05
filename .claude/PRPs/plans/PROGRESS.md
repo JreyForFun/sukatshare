@@ -73,7 +73,33 @@ Open LOW: side-view rows are placed relative to the side mask top (not side land
 
 Gate: lint, typecheck, tests (126 total, 54 measure), build OK. Coverage: 98.5% stmts, 95.7% branches, 100% funcs, 99.4% lines.
 
-## Paused (2026-12-05) - resume here
+## Phase 4: Auth, roles, consent (done)
+- Better Auth 1.7.29 with the Drizzle adapter, email + password (10-128 chars), 7-day sessions, `role`/`locale` as `input: false` additional fields (clients cannot self-assign roles). `getSession` (React cache, reads role fresh from DB), `requireUser`, `requireRole` (redirect) and `authorizeRequest` (401/403 JSON) in `apps/web/src/server/session.ts`.
+- Sign-up (seeker or donor), sign-in, sign-out as server actions. Staff/admin can only be created by an admin or the seed.
+- Onboarding: age band, purpose, guardian name/contact/consent for minors, privacy + measurement consent rows with `CONSENT_VERSION`. Runs once (insert-only; the page and action redirect seekers who already have a profile).
+- Privacy page: JSON export (owner-only measurement decryption, no password/pickup hashes, `no-store`), delete account (typed-email confirmation; transaction cancels active reservations and frees items, nulls feedback comments, re-keys audit rows to `deleted:<uuid>`, cascades the rest).
+- Rate limits: Postgres fixed window (`rate_limits`, atomic upsert). Server actions enforce sign-up per IP/hour and sign-in per email + per IP/minute.
+- Measurement crypto: AES-256-GCM, 12-byte IV, 16-byte tag pinned on decrypt, user id as AAD, versioned keys (`MEASUREMENT_KEY_V1`).
+- E2E infra: `npm run test:e2e` resets `sukatshare_e2e` (guarded: name must end in `_e2e`, differ from admin DB, local host unless CI) then runs Playwright against `next start` on :3100 with test-only env passed via `webServer.env` (no .env files). `e2e/auth.spec.ts`: 7 tests green.
+- Gate: lint, typecheck, 155 unit/integration tests, build, e2e all pass.
+
+**Decisions / deviations**
+- Only `GET /api/auth/get-session` and `POST /api/auth/sign-out` are exposed over HTTP (allowlist in the catch-all route). Sign-in/up go through server actions so the per-email limiter cannot be bypassed via Better Auth's raw endpoints (all three reviewers flagged this HIGH).
+- `TRUST_PROXY=1` uses the **rightmost** X-Forwarded-For entry (validated with `net.isIP`); default `0` puts all clients in one `direct` bucket. Deployments behind a proxy must set `TRUST_PROXY=1`.
+- Consents are not retained after account deletion (FK cascade). Audit rows are retained, anonymized. The PRD only requires anonymized audit rows.
+- Sign-up returns "email already registered" (accepted enumeration trade-off, protected by the per-IP limit); sign-in is generic.
+- Pino `err` serializer (`lib/safe-err.ts`) strips SQL params and caps messages so driver errors can't leak emails/hashes.
+- Donor role is set right after sign-up; if that fails the user sees `roleFailed` instead of a 500.
+
+**Review findings (fixed)**: HIGH raw-endpoint rate-limit bypass; HIGH spoofable leftmost XFF; HIGH non-atomic donor role (now handled); MEDIUM onboarding re-run dropping guardian data / duplicating consents; MEDIUM reset-e2e could drop the dev DB; MEDIUM PII in error logs; MEDIUM FormAlert not re-focusing on repeat errors; MEDIUM checkboxes cleared after a validation error; MEDIUM superRefine skipped (guardian errors hidden) when consents missing; MEDIUM non-key zod messages rendered as missing i18n keys; LOW GCM tag length; LOW non-null assertions; LOW 422 mapped to emailTaken.
+
+**Open (MEDIUM/LOW, carried forward)**
+- Phase 8: pg-boss job to purge old `rate_limits` rows; cap key length.
+- Phase 9: require password re-entry (or fresh session) for account deletion; rate-limit export and delete; guard against deleting the last admin; scrub `donations.description` on deletion; production check rejecting weak/test secrets; consider CAPTCHA/progressive delay for per-email lockout; signOut failure handling; export per-row decryption failure handling; `/?deleted=1` confirmation banner; link privacy terms in the consent label; unit tests for actions/session guards; `SubmitButton` uses `disabled` while pending (consider `aria-disabled`).
+- `/me` links to pages from Phases 5-7 (measure, matches, reservations, donate); they land in those phases.
+- Guardian consent is a self-attested checkbox; human verification by a hub is a roadmap item.
+
+## Pause note (2026-12-05, resolved)
 - User asked to pause after Phase 3. Phases 0-3 are committed.
 - **Next: Phase 4 (Auth, roles, consent).** `better-auth@1.7.29` is already added to `apps/web/package.json` and installed (committed separately as a chore). Its docs/types are in `node_modules/better-auth` (exports: `.`, `./adapters/drizzle`, `./next-js`, `./plugins`, `./client`, `./crypto`). Schema tables `user/session/account/verification` (with `role`, `locale`) and `rate_limits` already exist.
 - Phase 4 must also do the carried-forward account-deletion items from Phase 1 (cancel active reservations, null feedback comments, anonymize audit rows).

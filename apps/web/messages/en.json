@@ -8,7 +8,10 @@
   },
   "nav": {
     "label": "Main",
-    "impact": "Impact"
+    "impact": "Impact",
+    "account": "My account",
+    "signIn": "Sign in",
+    "signOut": "Sign out"
   },
   "locale": {
     "en": "English",
@@ -42,6 +45,135 @@
   "errors": {
     "notFoundTitle": "Page not found",
     "notFoundBody": "We couldn't find that page.",
-    "backHome": "Back to home"
+    "backHome": "Back to home",
+    "forbiddenTitle": "You can’t open this page",
+    "forbiddenBody": "Your account doesn’t have access to this page.",
+    "backAccount": "Go to my account"
+  },
+  "forms": {
+    "errors": {
+      "fixBelow": "Please fix the highlighted fields.",
+      "required": "This is required.",
+      "tooLong": "This is too long.",
+      "invalidEmail": "Enter a valid email address.",
+      "passwordTooShort": "Use at least 10 characters.",
+      "passwordTooLong": "Use at most 128 characters.",
+      "chooseRole": "Choose how you will use SukatShare.",
+      "emailTaken": "An account with this email already exists. Try signing in.",
+      "signUpFailed": "We couldn’t create your account. Please try again.",
+      "invalidCredentials": "Email or password is incorrect.",
+      "rateLimited": "Too many attempts. Please wait a minute and try again.",
+      "consentRequired": "Please tick this box to continue.",
+      "guardianConsentRequired": "A parent or guardian must agree before you continue.",
+      "confirmMismatch": "That doesn’t match your account email.",
+      "deleteFailed": "We couldn’t delete your account. Please try again.",
+      "invalid": "Please check this value.",
+      "roleFailed": "Your account was created, but we could not set it up as a donor. Please contact a hub."
+    }
+  },
+  "auth": {
+    "signUpTitle": "Create your account",
+    "signInTitle": "Sign in",
+    "roleLegend": "I want to…",
+    "roleSeeker": "Find clothes that fit",
+    "roleSeekerHint": "For students, parents or guardians, and job seekers.",
+    "roleDonor": "Donate clothes",
+    "roleDonorHint": "Pledge uniforms or work clothes to a partner hub.",
+    "name": "Your name",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "At least 10 characters.",
+    "signUpSubmit": "Create account",
+    "signInSubmit": "Sign in",
+    "working": "Please wait…",
+    "haveAccount": "Already have an account?",
+    "signInLink": "Sign in",
+    "noAccount": "New to SukatShare?",
+    "signUpLink": "Create an account"
+  },
+  "onboarding": {
+    "title": "Tell us a little about you",
+    "intro": "This helps us match the right clothes. You can change it later.",
+    "ageLegend": "Age of the person who will wear the clothes",
+    "age": {
+      "under_13": "Under 13",
+      "13_17": "13 to 17",
+      "18_24": "18 to 24",
+      "25_plus": "25 or older"
+    },
+    "purposeLegend": "What are the clothes for?",
+    "purpose": {
+      "school": "School uniform",
+      "interview": "Job interview",
+      "work": "Work"
+    },
+    "guardianTitle": "Parent or guardian",
+    "guardianBody": "Because the wearer is under 18, a parent or guardian must agree.",
+    "guardianName": "Parent or guardian’s name",
+    "guardianContact": "Parent or guardian’s phone or email",
+    "guardianContactHint": "Only used if the hub needs to reach them. Never shown to donors.",
+    "guardianConsent": "I am the parent or guardian, or they have agreed to this sign-up.",
+    "consentTitle": "Your privacy",
+    "privacyConsent": "I agree to the privacy terms. My data is used only to match and hand over clothes.",
+    "measurementConsent": "I agree that my body measurements (numbers only, encrypted) are stored to find clothes that fit. Photos never leave my phone.",
+    "submit": "Save and continue",
+    "saving": "Saving…"
+  },
+  "me": {
+    "title": "My account",
+    "greeting": "Hi, {name}",
+    "links": {
+      "measure": {
+        "title": "Measure yourself",
+        "body": "Two photos, two minutes. Photos stay on your phone."
+      },
+      "matches": {
+        "title": "My matches",
+        "body": "Clothes that fit you, with an explanation."
+      },
+      "reservations": {
+        "title": "My reservations",
+        "body": "Pickup codes and what to bring."
+      },
+      "donate": {
+        "title": "Pledge a donation",
+        "body": "Tell a hub what you will drop off."
+      },
+      "hub": {
+        "title": "Hub dashboard",
+        "body": "Intake donations and hand over items."
+      },
+      "admin": {
+        "title": "Admin",
+        "body": "Hubs, staff and impact."
+      },
+      "privacy": {
+        "title": "Privacy and my data",
+        "body": "Download or delete your data."
+      }
+    }
+  },
+  "privacy": {
+    "title": "Privacy and my data",
+    "promiseTitle": "Our promise",
+    "promisePhotos": "Body photos are processed on your phone and never uploaded.",
+    "promiseEncrypted": "Only measurement numbers are stored, and they are encrypted.",
+    "promiseStaff": "Hub staff and donors never see your measurements.",
+    "exportTitle": "Download my data",
+    "exportBody": "Get a copy of everything we store about you as a JSON file.",
+    "exportSubmit": "Download my data",
+    "deleteTitle": "Delete my account",
+    "deleteBody": "This removes your profile, measurements and active reservations. It cannot be undone.",
+    "confirmLabel": "Type your email ({email}) to confirm",
+    "deleteSubmit": "Delete my account",
+    "deleting": "Deleting…"
+  },
+  "hub": {
+    "title": "Hub dashboard",
+    "intro": "Inventory and pickups will appear here."
+  },
+  "admin": {
+    "title": "Admin",
+    "intro": "Hub, staff and impact tools will appear here."
   }
 }

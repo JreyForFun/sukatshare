@@ -19,7 +19,7 @@
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "test:e2e": "playwright test",
+    "test:e2e": "npm run db:reset-e2e --workspace @sukatshare/db && playwright test",
     "db:generate": "npm run db:generate --workspace @sukatshare/db",
     "db:migrate": "npm run db:migrate --workspace @sukatshare/db",
     "format": "prettier --write .",

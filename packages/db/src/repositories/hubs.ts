@@ -1,6 +1,6 @@
 import { and, asc, eq } from 'drizzle-orm';
 import type { Db } from '../client';
-import { hubStaff, hubs } from '../schema/index';
+import { hubStaff, hubs, user } from '../schema/index';
 
 export type Hub = typeof hubs.$inferSelect;
 export type NewHub = typeof hubs.$inferInsert;
@@ -44,4 +44,20 @@ export async function hubIdsForStaff(db: Db, userId: string): Promise<string[]> 
     .from(hubStaff)
     .where(eq(hubStaff.userId, userId));
   return rows.map((r) => r.hubId);
+}
+
+export interface StaffMember {
+  userId: string;
+  name: string;
+  email: string;
+}
+
+/** Staff assigned to a hub (admin view). */
+export async function listStaff(db: Db, hubId: string): Promise<StaffMember[]> {
+  return db
+    .select({ userId: user.id, name: user.name, email: user.email })
+    .from(hubStaff)
+    .innerJoin(user, eq(user.id, hubStaff.userId))
+    .where(eq(hubStaff.hubId, hubId))
+    .orderBy(asc(user.name));
 }
