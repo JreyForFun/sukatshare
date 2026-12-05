@@ -21,7 +21,11 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   output: 'standalone',
   transpilePackages: ['@sukatshare/shared', '@sukatshare/db'],
-  serverExternalPackages: ['@electric-sql/pglite', 'pg', 'pino'],
+  serverExternalPackages: ['@electric-sql/pglite', 'pg', 'pino', 'sharp', '@aws-sdk/client-s3'],
+  experimental: {
+    // Garment photos are up to 5 MB; the action re-checks the size before processing.
+    serverActions: { bodySizeLimit: '6mb' },
+  },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },

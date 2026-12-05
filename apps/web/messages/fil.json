@@ -68,7 +68,20 @@
       "confirmMismatch": "Hindi ito tugma sa email ng iyong account.",
       "deleteFailed": "Hindi namin mabura ang iyong account. Pakisubukang muli.",
       "invalid": "Pakisuri ang halagang ito.",
-      "roleFailed": "Nagawa ang iyong account, pero hindi namin ito naitakda bilang donor. Makipag-ugnayan sa isang hub."
+      "roleFailed": "Nagawa ang iyong account, pero hindi namin ito naitakda bilang donor. Makipag-ugnayan sa isang hub.",
+      "notFound": "Hindi namin ito mahanap. Baka natanggal na.",
+      "saveFailed": "Hindi namin ito ma-save. Pakisubukang muli.",
+      "notYourHub": "Sa sarili mong hub ka lang puwedeng magdagdag ng item.",
+      "outOfRange": "Mukhang mali ang numerong ito. Suriin ang sukat sa sentimetro.",
+      "photoTooLarge": "Lampas sa 5 MB ang larawan.",
+      "photoType": "Gumamit ng larawang JPEG, PNG o WebP.",
+      "photoUnreadable": "Hindi namin mabasa ang larawang ito. Sumubok ng iba.",
+      "notEditable": "Naka-reserve o nakuha na ang item na ito, kaya hindi na ito mababago."
+    },
+    "success": {
+      "saved": "Na-save.",
+      "staffCreated": "Nagawa ang staff account. Ibigay nang pribado ang password sa kanila.",
+      "pledged": "Salamat! Aasahan ng hub ang iyong donasyon."
     }
   },
   "auth": {
@@ -175,5 +188,213 @@
   "admin": {
     "title": "Admin",
     "intro": "Dito lalabas ang mga tool para sa hub, staff at epekto."
+  },
+  "catalog": {
+    "category": {
+      "polo": "Polo shirt",
+      "blouse": "Blusa",
+      "dress_shirt": "Polo na pang-opisina",
+      "tshirt": "T-shirt",
+      "pants": "Pantalon",
+      "skirt": "Palda",
+      "blazer": "Blazer"
+    },
+    "audience": {
+      "school_uniform": "Uniporme sa paaralan",
+      "interview": "Job interview",
+      "workwear": "Damit pantrabaho"
+    },
+    "sleeve": {
+      "short": "Maikling manggas",
+      "long": "Mahabang manggas",
+      "none": "Walang manggas"
+    },
+    "condition": {
+      "like_new": "Parang bago",
+      "good": "Maayos",
+      "fair": "Puwede pa"
+    },
+    "style": {
+      "any": "Kahit ano",
+      "masculine": "Panlalaking tabas",
+      "feminine": "Pambabaeng tabas"
+    },
+    "itemStatus": {
+      "available": "Available",
+      "reserved": "Naka-reserve",
+      "collected": "Nakuha na",
+      "withdrawn": "Inalis"
+    },
+    "donationStatus": {
+      "pledged": "Ipinangako",
+      "received": "Natanggap",
+      "cancelled": "Kinansela"
+    },
+    "hubKind": {
+      "school": "Paaralan",
+      "community_center": "Community center",
+      "barangay": "Barangay hall"
+    },
+    "dim": {
+      "chest_flat": {
+        "label": "Lapad ng dibdib (nakalatag)",
+        "how": "Ilatag ang damit nang nakabutones. Sukatin nang diretso, 2 cm sa ilalim ng kili-kili."
+      },
+      "shoulder": {
+        "label": "Lapad ng balikat",
+        "how": "Sukatin mula sa isang tahi ng balikat hanggang sa kabila, sa likod."
+      },
+      "sleeve": {
+        "label": "Haba ng manggas",
+        "how": "Mula sa tahi ng balikat hanggang sa dulo ng manggas."
+      },
+      "body_length": {
+        "label": "Haba ng katawan",
+        "how": "Mula sa pinakamataas na bahagi ng balikat pababa sa laylayan."
+      },
+      "waist_flat": {
+        "label": "Lapad ng baywang (nakalatag)",
+        "how": "Isara ang baywang, ilatag at sukatin nang diretso sa itaas na gilid."
+      },
+      "hip_flat": {
+        "label": "Lapad ng balakang (nakalatag)",
+        "how": "Sukatin nang diretso sa pinakamalapad na bahagi, mga 18 cm sa ilalim ng baywang."
+      },
+      "inseam": {
+        "label": "Inseam",
+        "how": "Mula sa tahi sa singit pababa sa loob ng binti hanggang sa laylayan."
+      },
+      "length": {
+        "label": "Haba ng palda",
+        "how": "Mula sa itaas ng baywang pababa sa laylayan."
+      }
+    },
+    "cm": "cm"
+  },
+  "adminHubs": {
+    "title": "Mga hub",
+    "intro": "Mga katuwang na paaralan, community center at barangay hall na nag-iingat ng damit.",
+    "new": "Magdagdag ng hub",
+    "empty": "Wala pang hub.",
+    "inactive": "Hindi aktibo",
+    "name": "Pangalan ng hub",
+    "kind": "Uri ng hub",
+    "address": "Address",
+    "city": "Lungsod o bayan",
+    "hours": "Oras ng bukas",
+    "hoursHint": "Halimbawa: Lun–Biy, 8 am–4 pm",
+    "contact": "Contact (telepono o email)",
+    "lat": "Latitude (opsyonal)",
+    "lng": "Longitude (opsyonal)",
+    "active": "Aktibo (mapipili ito ng mga naghahanap)",
+    "create": "Gumawa ng hub",
+    "save": "I-save ang hub",
+    "saving": "Sine-save…",
+    "editTitle": "I-edit ang hub",
+    "staffTitle": "Staff",
+    "staffEmpty": "Wala pang staff.",
+    "removeStaff": "Alisin si {name}",
+    "addStaffTitle": "Gumawa ng staff account",
+    "staffName": "Buong pangalan",
+    "staffEmail": "Email",
+    "staffPassword": "Pansamantalang password",
+    "staffPasswordHint": "Hindi bababa sa 10 karakter. Sabihing panatilihin itong pribado.",
+    "createStaff": "Gumawa ng staff account",
+    "back": "Lahat ng hub"
+  },
+  "hubInventory": {
+    "title": "Imbentaryo",
+    "intake": "Magdagdag ng item",
+    "filters": "I-filter ang mga item",
+    "status": "Status",
+    "category": "Kategorya",
+    "hub": "Hub",
+    "all": "Lahat",
+    "apply": "Gamitin ang filter",
+    "empty": "Walang item na tugma sa filter.",
+    "size": "Size {size}",
+    "intakeAt": "Idinagdag {date}",
+    "noPhoto": "Walang larawan",
+    "count": "{count, plural, one {# item} other {# na item}}"
+  },
+  "hubHome": {
+    "intakeBody": "Sukatin at idagdag ang donasyong item.",
+    "inventoryBody": "Tingnan, i-edit o alisin ang mga item.",
+    "donationsBody": "Mga pangako ng donor sa iyong hub.",
+    "noHub": "Hindi ka pa naka-assign sa hub. Hilingin sa admin na idagdag ka."
+  },
+  "intake": {
+    "title": "Magdagdag ng item",
+    "stepOf": "Hakbang {current} sa {total}",
+    "steps": {
+      "category": "Ano ito?",
+      "measure": "Sukatin nang nakalatag",
+      "details": "Mga detalye",
+      "photo": "Larawan",
+      "review": "Suriin"
+    },
+    "hub": "Hub",
+    "category": "Kategorya",
+    "sleeve": "Manggas",
+    "measureIntro": "Ilatag ang damit sa mesa at pantayin. Gumamit ng tape measure sa sentimetro.",
+    "condition": "Kondisyon",
+    "sizeLabel": "Size sa label",
+    "sizeLabelHint": "Halimbawa: M, 14, 30. Isulat ang “none” kung walang label.",
+    "audience": "Para sa",
+    "style": "Tabas",
+    "schoolName": "Pangalan ng paaralan (para sa uniporme)",
+    "donation": "Mula sa pangako ng donor (opsyonal)",
+    "noDonation": "Hindi naka-link sa pangako",
+    "notes": "Tala (opsyonal)",
+    "photo": "Larawan ng item (opsyonal)",
+    "photoHint": "JPEG, PNG o WebP hanggang 5 MB. Inaalis ang lokasyon. Huwag isama ang tao.",
+    "next": "Susunod",
+    "back": "Bumalik",
+    "save": "I-save ang item",
+    "saving": "Sine-save…",
+    "reviewIntro": "Suriin ang lahat bago i-save.",
+    "notSet": "Wala",
+    "edit": "I-edit",
+    "diagramLabel": "Larawang nagpapakita kung saan susukatin ang {dim}",
+    "photoReselect": "Pakipili muli ang larawan. Na-clear ito nang suriin ang form."
+  },
+  "item": {
+    "title": "{category}, size {size}",
+    "created": "Na-save ang item. Available na ito para sa pagtutugma.",
+    "status": "Status",
+    "hub": "Hub",
+    "measurements": "Mga sukat (nakalatag)",
+    "editTitle": "I-edit ang item",
+    "withdraw": "Alisin ang item",
+    "withdrawHint": "Hindi makikita ng mga naghahanap ang inalis na item.",
+    "save": "I-save ang pagbabago",
+    "saving": "Sine-save…",
+    "replacePhoto": "Palitan ang larawan (opsyonal)",
+    "back": "Bumalik sa imbentaryo",
+    "photoAlt": "Larawan ng {category}",
+    "withdrawConfirm": "Oo, alisin ang item na ito",
+    "notEditable": "Naka-reserve o nakuha na ang item na ito, kaya hindi na mababago ang detalye."
+  },
+  "donate": {
+    "title": "Mangako ng donasyon",
+    "intro": "Sabihin sa hub kung ano ang dadalhin mo. Pinakamainam ang malinis at maisusuot na uniporme at damit pantrabaho.",
+    "hub": "Hub",
+    "chooseHub": "Pumili ng hub",
+    "description": "Ano ang idodonate mo?",
+    "descriptionHint": "Halimbawa: 3 puting polo pang-eskuwela (size M), 1 itim na pantalon.",
+    "estItems": "Mga ilang item?",
+    "submit": "Mangako ng donasyon",
+    "submitting": "Ipinapadala…",
+    "mineTitle": "Aking mga pangako",
+    "mineEmpty": "Wala ka pang ipinangako.",
+    "cancel": "Kanselahin ang pangako",
+    "items": "{count, plural, one {# item} other {# na item}}",
+    "noHubs": "Walang hub na tumatanggap ng donasyon ngayon."
+  },
+  "hubDonations": {
+    "title": "Mga pangako ng donor",
+    "empty": "Wala pang pangako.",
+    "markReceived": "Markahang natanggap",
+    "items": "{count, plural, one {# item} other {# na item}}"
   }
 }

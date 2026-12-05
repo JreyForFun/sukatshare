@@ -109,7 +109,13 @@ export async function listItems(db: Db, scope: HubScope, filter: ItemFilter = {}
     .offset(filter.offset ?? 0);
 }
 
-/** Edits item details within scope; re-validates measurements against the final category/sleeve. */
+/** Item statuses whose details may still change (reserved/collected items were already matched). */
+export const EDITABLE_STATUSES = ['available', 'withdrawn'] as const;
+
+/**
+ * Edits item details within scope; re-validates measurements against the final category/sleeve.
+ * Returns undefined when the item is missing, out of scope, or no longer editable.
+ */
 export async function updateItemDetails(
   db: Db,
   id: string,
@@ -117,7 +123,8 @@ export async function updateItemDetails(
   patch: ItemDetailsPatch,
 ): Promise<Item | undefined> {
   const current = await getItemInScope(db, id, scope);
-  if (!current) return undefined;
+  if (!current || !(EDITABLE_STATUSES as readonly string[]).includes(current.status))
+    return undefined;
   const category = patch.category ?? current.category;
   const sleeve = patch.sleeve ?? current.sleeve;
   const measurements = assertValidGarment(
@@ -128,7 +135,9 @@ export async function updateItemDetails(
   const [row] = await db
     .update(items)
     .set({ ...patch, measurements })
-    .where(and(eq(items.id, id), scopeCondition(scope)))
+    .where(
+      and(eq(items.id, id), inArray(items.status, [...EDITABLE_STATUSES]), scopeCondition(scope)),
+    )
     .returning();
   return row;
 }

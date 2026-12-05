@@ -47,3 +47,38 @@ export function formAlert(page: Page) {
     .filter({ hasNotText: /^$/ })
     .and(page.locator(':not(#__next-route-announcer__)'));
 }
+
+/** Signs up a fresh account and promotes it to admin. Leaves the admin signed in. */
+export async function signUpAdmin(page: Page): Promise<string> {
+  const email = uniqueEmail('admin');
+  await signUp(page, { name: 'Ada Admin', email, role: 'donor' });
+  await expect(page).toHaveURL(/\/me$/);
+  const { setRoleByEmail } = await import('./db');
+  await setRoleByEmail(email, 'admin');
+  return email;
+}
+
+/** As a signed-in admin: creates a hub and a staff account for it. */
+export async function createHubWithStaff(
+  page: Page,
+  hubName: string,
+): Promise<{ staffEmail: string; hubUrl: string }> {
+  await page.goto('/admin/hubs/new');
+  await page.getByLabel('Hub name').fill(hubName);
+  await page.getByLabel('Type of hub').selectOption('school');
+  await page.getByLabel('Street address').fill('12 Rizal St');
+  await page.getByLabel('City or municipality').fill('Naga City');
+  await page.getByLabel('Opening hours').fill('Mon–Fri, 8 am–4 pm');
+  await page.getByRole('button', { name: 'Create hub' }).click();
+  await expect(page).toHaveURL(/\/admin\/hubs\/[0-9a-f-]{36}$/);
+  const hubUrl = page.url();
+
+  const staffEmail = uniqueEmail('staff');
+  await page.getByLabel('Full name').fill('Sam Staff');
+  await page.getByLabel('Email', { exact: true }).fill(staffEmail);
+  await page.getByLabel('Temporary password').fill(PASSWORD);
+  await page.getByRole('button', { name: 'Create staff account' }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Staff account created' })).toBeVisible();
+  await expect(page.getByText(staffEmail)).toBeVisible();
+  return { staffEmail, hubUrl };
+}

@@ -124,3 +124,28 @@ describe('hub staff and item filters', () => {
     expect(await itemsRepo.listItems(h.db, 'all', { hubId: hub.id })).toHaveLength(2);
   });
 });
+
+describe('item edit guard', () => {
+  it('refuses to edit reserved or collected items', async () => {
+    const hub = await newHub('Guard hub');
+    const item = await itemsRepo.createItem(h.db, {
+      hubId: hub.id,
+      category: 'tshirt',
+      audience: 'workwear',
+      sizeLabel: 'M',
+      sleeve: 'short',
+      condition: 'good',
+      measurements: { chest_flat: 50, shoulder: 44, body_length: 70 },
+    });
+    const { items } = await import('../schema/index');
+    const { eq } = await import('drizzle-orm');
+    await h.db.update(items).set({ status: 'reserved' }).where(eq(items.id, item.id));
+    expect(
+      await itemsRepo.updateItemDetails(h.db, item.id, 'all', { sizeLabel: 'L' }),
+    ).toBeUndefined();
+    await h.db.update(items).set({ status: 'withdrawn' }).where(eq(items.id, item.id));
+    expect(
+      (await itemsRepo.updateItemDetails(h.db, item.id, 'all', { sizeLabel: 'L' }))?.sizeLabel,
+    ).toBe('L');
+  });
+});

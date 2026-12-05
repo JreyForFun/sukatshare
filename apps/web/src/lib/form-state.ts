@@ -1,6 +1,9 @@
-/** Result of a form server action. Messages are i18n keys under `forms.errors`. */
+/**
+ * Result of a form server action. Messages are i18n keys under `forms.errors`
+ * (status 'error') or `forms.success` (status 'success').
+ */
 export interface FormState {
-  readonly status: 'idle' | 'error';
+  readonly status: 'idle' | 'error' | 'success';
   readonly message?: string;
   readonly fieldErrors?: Readonly<Record<string, string>>;
   /** Echo of non-secret values so the form keeps them after an error. */

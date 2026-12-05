@@ -68,7 +68,20 @@
       "confirmMismatch": "That doesn’t match your account email.",
       "deleteFailed": "We couldn’t delete your account. Please try again.",
       "invalid": "Please check this value.",
-      "roleFailed": "Your account was created, but we could not set it up as a donor. Please contact a hub."
+      "roleFailed": "Your account was created, but we could not set it up as a donor. Please contact a hub.",
+      "notFound": "We couldn’t find that. It may have been removed.",
+      "saveFailed": "We couldn’t save this. Please try again.",
+      "notYourHub": "You can only add items to your own hub.",
+      "outOfRange": "This number looks wrong. Check the measurement in centimetres.",
+      "photoTooLarge": "The photo is larger than 5 MB.",
+      "photoType": "Use a JPEG, PNG or WebP photo.",
+      "photoUnreadable": "We couldn’t read this photo. Try another one.",
+      "notEditable": "This item is reserved or collected, so it can’t be changed."
+    },
+    "success": {
+      "saved": "Saved.",
+      "staffCreated": "Staff account created. Share the password with them privately.",
+      "pledged": "Thank you! The hub will expect your donation."
     }
   },
   "auth": {
@@ -175,5 +188,213 @@
   "admin": {
     "title": "Admin",
     "intro": "Hub, staff and impact tools will appear here."
+  },
+  "catalog": {
+    "category": {
+      "polo": "Polo shirt",
+      "blouse": "Blouse",
+      "dress_shirt": "Dress shirt",
+      "tshirt": "T-shirt",
+      "pants": "Pants",
+      "skirt": "Skirt",
+      "blazer": "Blazer"
+    },
+    "audience": {
+      "school_uniform": "School uniform",
+      "interview": "Job interview",
+      "workwear": "Work clothes"
+    },
+    "sleeve": {
+      "short": "Short sleeves",
+      "long": "Long sleeves",
+      "none": "No sleeves"
+    },
+    "condition": {
+      "like_new": "Like new",
+      "good": "Good",
+      "fair": "Fair"
+    },
+    "style": {
+      "any": "Any",
+      "masculine": "Masculine cut",
+      "feminine": "Feminine cut"
+    },
+    "itemStatus": {
+      "available": "Available",
+      "reserved": "Reserved",
+      "collected": "Collected",
+      "withdrawn": "Withdrawn"
+    },
+    "donationStatus": {
+      "pledged": "Pledged",
+      "received": "Received",
+      "cancelled": "Cancelled"
+    },
+    "hubKind": {
+      "school": "School",
+      "community_center": "Community center",
+      "barangay": "Barangay hall"
+    },
+    "dim": {
+      "chest_flat": {
+        "label": "Chest width (flat)",
+        "how": "Lay the shirt flat and buttoned. Measure straight across, 2 cm below the armpits."
+      },
+      "shoulder": {
+        "label": "Shoulder width",
+        "how": "Measure from one shoulder seam to the other, across the back."
+      },
+      "sleeve": {
+        "label": "Sleeve length",
+        "how": "From the shoulder seam to the end of the cuff."
+      },
+      "body_length": {
+        "label": "Body length",
+        "how": "From the highest point of the shoulder down to the bottom hem."
+      },
+      "waist_flat": {
+        "label": "Waist width (flat)",
+        "how": "Close the waistband, lay it flat and measure straight across the top edge."
+      },
+      "hip_flat": {
+        "label": "Hip width (flat)",
+        "how": "Measure straight across at the widest part, about 18 cm below the waistband."
+      },
+      "inseam": {
+        "label": "Inseam",
+        "how": "From the crotch seam down the inside of the leg to the hem."
+      },
+      "length": {
+        "label": "Skirt length",
+        "how": "From the top of the waistband down to the hem."
+      }
+    },
+    "cm": "cm"
+  },
+  "adminHubs": {
+    "title": "Hubs",
+    "intro": "Partner schools, community centers and barangay halls that hold clothes.",
+    "new": "Add a hub",
+    "empty": "No hubs yet.",
+    "inactive": "Inactive",
+    "name": "Hub name",
+    "kind": "Type of hub",
+    "address": "Street address",
+    "city": "City or municipality",
+    "hours": "Opening hours",
+    "hoursHint": "For example: Mon–Fri, 8 am–4 pm",
+    "contact": "Contact (phone or email)",
+    "lat": "Latitude (optional)",
+    "lng": "Longitude (optional)",
+    "active": "Active (seekers can choose this hub)",
+    "create": "Create hub",
+    "save": "Save hub",
+    "saving": "Saving…",
+    "editTitle": "Edit hub",
+    "staffTitle": "Staff",
+    "staffEmpty": "No staff assigned yet.",
+    "removeStaff": "Remove {name}",
+    "addStaffTitle": "Create a staff account",
+    "staffName": "Full name",
+    "staffEmail": "Email",
+    "staffPassword": "Temporary password",
+    "staffPasswordHint": "At least 10 characters. Ask them to keep it private.",
+    "createStaff": "Create staff account",
+    "back": "All hubs"
+  },
+  "hubInventory": {
+    "title": "Inventory",
+    "intake": "Add an item",
+    "filters": "Filter items",
+    "status": "Status",
+    "category": "Category",
+    "hub": "Hub",
+    "all": "All",
+    "apply": "Apply filters",
+    "empty": "No items match these filters.",
+    "size": "Size {size}",
+    "intakeAt": "Added {date}",
+    "noPhoto": "No photo",
+    "count": "{count, plural, one {# item} other {# items}}"
+  },
+  "hubHome": {
+    "intakeBody": "Measure and add a donated item.",
+    "inventoryBody": "See, edit or withdraw items.",
+    "donationsBody": "Pledges from donors to your hub.",
+    "noHub": "You are not assigned to a hub yet. Ask an admin to add you."
+  },
+  "intake": {
+    "title": "Add an item",
+    "stepOf": "Step {current} of {total}",
+    "steps": {
+      "category": "What is it?",
+      "measure": "Measure it flat",
+      "details": "Details",
+      "photo": "Photo",
+      "review": "Review"
+    },
+    "hub": "Hub",
+    "category": "Category",
+    "sleeve": "Sleeves",
+    "measureIntro": "Lay the item flat on a table and smooth it out. Use a tape measure in centimetres.",
+    "condition": "Condition",
+    "sizeLabel": "Size on the label",
+    "sizeLabelHint": "For example: M, 14, 30. Write “none” if there is no label.",
+    "audience": "Best for",
+    "style": "Cut",
+    "schoolName": "School name (for uniforms)",
+    "donation": "From a donor pledge (optional)",
+    "noDonation": "Not linked to a pledge",
+    "notes": "Notes (optional)",
+    "photo": "Photo of the item (optional)",
+    "photoHint": "JPEG, PNG or WebP up to 5 MB. Location data is removed. Don’t include people.",
+    "next": "Next",
+    "back": "Back",
+    "save": "Save item",
+    "saving": "Saving…",
+    "reviewIntro": "Check everything before saving.",
+    "notSet": "Not set",
+    "edit": "Edit",
+    "diagramLabel": "Diagram showing where to measure {dim}",
+    "photoReselect": "Please choose the photo again. It was cleared when the form was checked."
+  },
+  "item": {
+    "title": "{category}, size {size}",
+    "created": "Item saved. It is now available for matching.",
+    "status": "Status",
+    "hub": "Hub",
+    "measurements": "Measurements (flat)",
+    "editTitle": "Edit item",
+    "withdraw": "Withdraw item",
+    "withdrawHint": "Withdrawn items are hidden from seekers.",
+    "save": "Save changes",
+    "saving": "Saving…",
+    "replacePhoto": "Replace photo (optional)",
+    "back": "Back to inventory",
+    "photoAlt": "Photo of the {category}",
+    "withdrawConfirm": "Yes, withdraw this item",
+    "notEditable": "This item is reserved or collected, so its details can’t be changed."
+  },
+  "donate": {
+    "title": "Pledge a donation",
+    "intro": "Tell a hub what you will drop off. Clean, wearable uniforms and work clothes are best.",
+    "hub": "Hub",
+    "chooseHub": "Choose a hub",
+    "description": "What are you donating?",
+    "descriptionHint": "For example: 3 white school polos (size M), 1 pair of black pants.",
+    "estItems": "About how many items?",
+    "submit": "Pledge donation",
+    "submitting": "Sending…",
+    "mineTitle": "My pledges",
+    "mineEmpty": "You haven’t pledged anything yet.",
+    "cancel": "Cancel pledge",
+    "items": "{count, plural, one {# item} other {# items}}",
+    "noHubs": "No hubs are accepting donations right now."
+  },
+  "hubDonations": {
+    "title": "Donor pledges",
+    "empty": "No pledges yet.",
+    "markReceived": "Mark received",
+    "items": "{count, plural, one {# item} other {# items}}"
   }
 }

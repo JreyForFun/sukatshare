@@ -148,11 +148,11 @@ Functions (all pure, unit-tested with synthetic masks):
 - **Gate**: standard gate + e2e + security-reviewer
 
 ## Phase 5: Hubs & inventory
-- [ ] Admin: CRUD hubs, assign hub staff (create staff accounts)
-- [ ] Staff intake wizard: category -> guided flat-measurement steps with an inline SVG diagram per dimension -> condition, size label, audience, school name, sleeve -> optional photo -> review -> save
-- [ ] Photo upload: storage adapter (`local` writes to `.data/uploads`, `s3` via the AWS SDK when env is set). `sharp`: strip EXIF, max 1200px, webp. Validate MIME type and size (<= 5 MB)
-- [ ] Inventory list with filters, item edit, withdraw
-- [ ] Donor pledge form (choose hub, describe items). Staff marks a pledge received and links intake items to it
+- [x] Admin: CRUD hubs, assign hub staff (create staff accounts)
+- [x] Staff intake wizard: category -> guided flat-measurement steps with an inline SVG diagram per dimension -> condition, size label, audience, school name, sleeve -> optional photo -> review -> save
+- [x] Photo upload: storage adapter (`local` writes to `.data/uploads`, `s3` via the AWS SDK when env is set). `sharp`: strip EXIF, max 1200px, webp. Validate MIME type and size (<= 5 MB)
+- [x] Inventory list with filters, item edit, withdraw
+- [x] Donor pledge form (choose hub, describe items). Staff marks a pledge received and links intake items to it
 - **E2E**: `hub-intake.spec.ts` (staff intakes a polo with measurements, sees it in inventory), `donor.spec.ts`
 - **Gate**: standard gate + e2e + security-reviewer
 

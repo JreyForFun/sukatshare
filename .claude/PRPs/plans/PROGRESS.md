@@ -99,6 +99,28 @@ Gate: lint, typecheck, tests (126 total, 54 measure), build OK. Coverage: 98.5% 
 - `/me` links to pages from Phases 5-7 (measure, matches, reservations, donate); they land in those phases.
 - Guardian consent is a self-attested checkbox; human verification by a hub is a roadmap item.
 
+## Phase 5: Hubs & inventory (done)
+- Admin: hub CRUD (`/admin/hubs`, `/admin/hubs/new`, `/admin/hubs/[id]`), create staff accounts (Better Auth `$context.internalAdapter.createUser` + `linkAccount`, like its admin plugin, so the admin is never signed in as the new user; compensating delete if a later step fails), remove staff.
+- Staff intake wizard (`/hub/intake`): category + sleeves -> guided flat measurements with an inline SVG diagram and how-to per dimension -> condition, size label, audience, cut, school name, donor pledge link, notes -> optional photo -> review (edit links per section) -> save. Step heading takes focus on each step; server errors jump to the first step with an error.
+- Photos: `processPhoto` (sharp) checks size <= 5 MB, declared MIME and decoded format (JPEG/PNG/WebP), 24 MP decode cap, auto-rotate, strips all metadata, longest edge <= 1200 px, WebP q80. Storage adapter: `local` (`UPLOAD_DIR`, write-once) or `s3` (AWS SDK loaded lazily, S3-compatible endpoints). Keys are server-generated `<uuid>.webp`, validated in every driver and the `/api/photos/[key]` route (nosniff, CSP none, CORP same-origin, immutable cache). Client-side 5 MB/type check avoids hitting the 6 MB server-action body limit.
+- Inventory list with status/category/hub filters (GET form), item page with photo + measurements, edit (category fixed; only `available`/`withdrawn` items are editable, enforced in SQL), withdraw (with a confirmation step).
+- Donor pledge form (`/donate`, active hubs only, 20/day limit) + my pledges with cancel. Staff `/hub/donations` marks pledges received; intake can link items to pledged or recently received donations (same hub only).
+- Hub scope: admins `'all'`, staff their assigned hubs, everyone else empty (fails closed in SQL).
+- E2E: `hub-intake.spec.ts` (admin creates hub + staff, staff intakes a polo with measurements and a photo, sees it in inventory, edits, withdraws, oversize photo rejected), `donor.spec.ts` (pledge, staff marks received, pledge offered at intake). 10/10 e2e green; 174 unit/integration tests.
+
+**Decisions / deviations**
+- Bottoms (pants, skirt) always store `sleeve='none'`; the sleeve choice is only shown for tops and blazers.
+- Garment photos are treated as non-sensitive public data (staff are told not to include people), so the photo route is unauthenticated with long-lived caching. Keys are unguessable UUIDs.
+- Rate limits: 120 item saves/hour per staff member (photo processing is CPU-heavy), 30 staff creations/hour per admin, 20 pledges/day per donor.
+- Server-action body limit raised to 6 MB globally (Next has no per-action limit).
+- e2e promotes a fresh sign-up to admin with a direct SQL update in the e2e DB (`e2e/db.ts`), since admins are only created by the seed (Phase 10).
+
+**Review findings (fixed)**: HIGH oversize photos (>6 MB) failing at the body limit with no friendly error; HIGH non-atomic staff creation; HIGH orphaned/deleted photo when the item update returned nothing; HIGH storage failures surfacing as 500s; HIGH edits allowed on reserved/collected items and client-supplied category on edit; MEDIUM sleeve offered for bottoms (unrenderable `dim_sleeve` error); MEDIUM duplicate input ids between hub and staff forms (found by e2e); MEDIUM no rate limit on uploads/staff creation; MEDIUM sharp decode memory (24 MP cap, cache off, concurrency 2); MEDIUM hub create/update and pledge errors as raw 500s; MEDIUM S3 import promise cached on failure; MEDIUM empty `STORAGE_DRIVER`; MEDIUM intake pledge list growing forever; MEDIUM file input cleared silently after a server error (now a re-select note); MEDIUM `step=0.5` rejecting valid cm values; LOW CORP header, withdraw confirmation, `localStorage` name shadowing, ErrnoException cast.
+
+**Open (MEDIUM/LOW, carried forward)**
+- Phase 9: force a password change for admin-created staff accounts; staff of inactive hubs can still work their inventory (decide); inventory list capped at 200 with no pagination note; removing staff leaves the `hub_staff` role (scope is already empty); unit tests for actions/S3 driver/`createStaffAccount`; axe check on the wizard; fil-locale e2e; extract wizard step panels (component ~150 lines).
+- Deployment note: set `UPLOAD_DIR` to an absolute path outside `public/` for standalone builds.
+
 ## Pause note (2026-12-05, resolved)
 - User asked to pause after Phase 3. Phases 0-3 are committed.
 - **Next: Phase 4 (Auth, roles, consent).** `better-auth@1.7.29` is already added to `apps/web/package.json` and installed (committed separately as a chore). Its docs/types are in `node_modules/better-auth` (exports: `.`, `./adapters/drizzle`, `./next-js`, `./plugins`, `./client`, `./crypto`). Schema tables `user/session/account/verification` (with `role`, `locale`) and `rate_limits` already exist.

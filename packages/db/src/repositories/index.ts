@@ -6,3 +6,4 @@ export * as seekersRepo from './seekers';
 export * as privacyRepo from './privacy';
 export * as rateLimitRepo from './rate-limit';
 export * as donationsRepo from './donations';
+export * as measurementsRepo from './measurements';
