@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "description": "Free donated school uniforms and work clothes, matched to your measurements."
+  },
+  "layout": {
+    "skipToContent": "Skip to main content",
+    "footerPrivacy": "Your body photos never leave your phone. We only keep the numbers, encrypted."
+  },
+  "nav": {
+    "label": "Main",
+    "impact": "Impact"
+  },
+  "locale": {
+    "en": "English",
+    "fil": "Filipino",
+    "switchLabel": "Switch language to"
+  },
+  "home": {
+    "title": "Donated uniforms and work clothes that actually fit",
+    "subtitle": "Measure yourself with your phone in two minutes. We match you with free clothes at a hub near you.",
+    "ctaSeeker": "Find clothes that fit",
+    "ctaDonor": "Donate clothes",
+    "howTitle": "How it works",
+    "stepLabel": "Step {n}",
+    "steps": {
+      "measure": {
+        "title": "Measure",
+        "body": "Take a front and side photo. Your phone works out the numbers. The photos stay on your phone."
+      },
+      "match": {
+        "title": "Match",
+        "body": "See items ranked by fit, with a plain explanation like \"chest fits well, sleeves 2 cm long\"."
+      },
+      "pickup": {
+        "title": "Pick up",
+        "body": "Reserve an item and show your pickup code at the hub. Then tell us if it fit."
+      }
+    },
+    "privacyTitle": "Private by design",
+    "privacyBody": "Photos are processed on your phone and never uploaded. Hub staff and donors never see your measurements, only whether an item fits."
+  },
+  "errors": {
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "We couldn't find that page.",
+    "backHome": "Back to home"
+  }
+}

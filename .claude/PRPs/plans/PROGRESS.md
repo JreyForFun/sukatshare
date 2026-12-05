@@ -18,3 +18,27 @@ Decisions:
 
 Gate: `npm install` OK (0 vulnerabilities), `npm run lint` OK.
 Next: Phase 1 (shared, db, web shell).
+
+## Phase 1: Foundation (done)
+Built: `packages/shared` (enums, units, Zod schemas incl. range-checked measurement payload), `packages/db` (19-table Drizzle schema, single `0000_init` migration, pg/PGlite `createDb()`, `@sukatshare/db/migrate`, `@sukatshare/db/testing` PGlite helper, hubs/items/audit repos), `apps/web` (Next 16 App Router, Tailwind 4 tokens, next-intl cookie locale en/fil, nonce CSP in `src/proxy.ts`, security headers, pino logger, `/api/health`).
+
+Decisions:
+- **No `.env*` files are created or read by the agent.** A permission deny rule blocks it, which is correct. Tests use PGlite, the app reads env lazily, and e2e passes test-only values through Playwright `webServer.env`. **User to-do:** `cp .env.example .env` (and `apps/web/.env.local`) and fill secrets before `npm run dev`.
+- shadcn/ui CLI is interactive, so its pattern was hand-written (cva + tailwind-merge + Radix Slot) in `apps/web/src/components/ui`.
+- Next 16 uses `proxy.ts` (renamed middleware). CSP: per-request script nonce + `strict-dynamic` + `wasm-unsafe-eval` (MediaPipe); `style-src 'unsafe-inline'` because React style attributes need it. Every page is dynamic because of the nonce.
+- The migrator lives in its own entry (`@sukatshare/db/migrate`) because Turbopack tries to bundle `new URL('../drizzle', import.meta.url)`.
+- `DbHandle` is a discriminated union (`native` typed per driver) and `db` is the shared `PgDatabase` supertype for repos. No casts.
+- Item repo is hub-scoped (`HubScope = {hubIds} | 'all'`, empty scope fails closed). Status changes only through dedicated functions. Garment dims re-validated in the repo.
+- `reservations.item_id` is ON DELETE RESTRICT (keeps impact history). Items are soft-removed (`withdrawn`).
+- `db:seed` scripts removed until Phase 10.
+
+Review (code-reviewer, typescript-reviewer, database-reviewer): no CRITICAL. HIGH fixed: reservation cascade -> restrict, fail-open item scoping. MEDIUM fixed: payload range validation, pg pool error listener + timeouts, cached rejected DB promise, lint plugins (a11y/hooks/next) wired, 15 CHECK constraints (minor/age band, guardian fields when minor, AES-GCM iv/tag length, lat/lng, collected consistency, expiry > created...), FK/lookup indexes, partial matching index, unsafe casts removed, locale action validated with Zod.
+
+Carried forward (must be done in the named phase):
+- **Phase 7 (HIGH from DB review): lazy expiry correctness.** The reserve transaction first runs `UPDATE reservations SET status='expired' WHERE item_id=$1 AND status='active' AND expires_at<=now()` and releases the item. Matching treats an item as available when `status='available'` OR it has only expired active reservations (or the cleanup runs before matching). Max-3: lock the seeker row (`FOR UPDATE`), count active unexpired, lock order item -> seeker.
+- **Phase 7:** pickup code stored as HMAC-SHA256 with a server secret (not plain SHA-256; 31^6 is brute-forceable). Compare in constant time.
+- **Phase 4:** account deletion cancels active reservations and releases items, nulls `fit_feedback.comment`, replaces `audit_log.actor_id`/`entity_id` for the user with an anonymized token, keeps consent rows anonymized.
+- Open LOW: guardian name/contact stored plaintext (never shown to staff/donors; consider encrypting); `listItems` uses OFFSET (fine at hackathon scale); `measurement_sets` newest-row tie on same-transaction inserts (only one insert per save); `items`/`reservations` lack `updated_at`; i18n messages are untyped (parity test covers keys/placeholders).
+
+Gate: lint OK, typecheck OK, `npm test` 61 passed (shared 22, db 6, web 6, fit-engine 27 already present), build OK, migrations OK on Postgres 17 and PGlite, prod smoke test: `/api/health` ok, CSP nonce on all scripts, fil cookie renders Filipino.
+Next: Phase 2 review + commit (fit-engine already implemented test-first, 100% lines / 98% branches).

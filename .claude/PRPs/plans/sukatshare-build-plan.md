@@ -119,10 +119,10 @@ Functions (all pure, unit-tested with synthetic masks):
 - **Gate**: `npm install` succeeds, and `npm run lint` passes on the empty workspace
 
 ## Phase 1: Foundation
-- [ ] `packages/shared`: enums, unit helpers (cm/in), zod schemas for body measurements and per-category garment measurements, with tests
-- [ ] `packages/db`: drizzle config, full schema above, migrations, `createDb()` choosing pg or PGlite by `DB_DRIVER`, test helper that spins up PGlite and runs migrations, repository functions per aggregate
-- [ ] `apps/web`: Next.js (App Router, TS strict, Tailwind, shadcn/ui init), next-intl with `en` + `fil`, base layout (skip link, landmarks, mobile-first), pino logger, security headers + CSP in `next.config`, `/api/health` (DB ping)
-- [ ] Design tokens: accessible palette (AA contrast), 44px touch targets, system font stack
+- [x] `packages/shared`: enums, unit helpers (cm/in), zod schemas for body measurements and per-category garment measurements, with tests
+- [x] `packages/db`: drizzle config, full schema above, migrations, `createDb()` choosing pg or PGlite by `DB_DRIVER`, test helper that spins up PGlite and runs migrations, repository functions per aggregate
+- [x] `apps/web`: Next.js (App Router, TS strict, Tailwind, shadcn/ui init), next-intl with `en` + `fil`, base layout (skip link, landmarks, mobile-first), pino logger, security headers + CSP in `next.config`, `/api/health` (DB ping)
+- [x] Design tokens: accessible palette (AA contrast), 44px touch targets, system font stack
 - **Gate**: standard gate, plus an integration test that migrates PGlite and runs a repository round-trip
 
 ## Phase 2: Fit engine (TDD)

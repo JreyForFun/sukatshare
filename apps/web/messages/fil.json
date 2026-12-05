@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "description": "Libreng donasyong uniporme at damit pantrabaho, itinutugma sa iyong sukat."
+  },
+  "layout": {
+    "skipToContent": "Lumaktaw sa pangunahing nilalaman",
+    "footerPrivacy": "Hindi umaalis sa iyong telepono ang mga litrato ng iyong katawan. Mga numero lang ang itinatago namin, naka-encrypt."
+  },
+  "nav": {
+    "label": "Pangunahin",
+    "impact": "Epekto"
+  },
+  "locale": {
+    "en": "English",
+    "fil": "Filipino",
+    "switchLabel": "Palitan ang wika sa"
+  },
+  "home": {
+    "title": "Mga donasyong uniporme at damit pantrabaho na talagang kasya",
+    "subtitle": "Sukatin ang sarili gamit ang telepono sa loob ng dalawang minuto. Itutugma ka namin sa libreng damit sa hub na malapit sa iyo.",
+    "ctaSeeker": "Maghanap ng kasyang damit",
+    "ctaDonor": "Mag-donate ng damit",
+    "howTitle": "Paano ito gumagana",
+    "stepLabel": "Hakbang {n}",
+    "steps": {
+      "measure": {
+        "title": "Sumukat",
+        "body": "Kumuha ng litrato mula sa harap at tagiliran. Ang telepono mo ang kukuwenta ng mga numero. Nananatili sa telepono mo ang mga litrato."
+      },
+      "match": {
+        "title": "Itugma",
+        "body": "Makikita ang mga item ayon sa sukat, may simpleng paliwanag tulad ng \"sakto sa dibdib, 2 cm mahaba ang manggas\"."
+      },
+      "pickup": {
+        "title": "Kunin",
+        "body": "Magreserba ng item at ipakita ang pickup code sa hub. Pagkatapos, sabihin sa amin kung kasya."
+      }
+    },
+    "privacyTitle": "Pribado mula sa simula",
+    "privacyBody": "Pinoproseso ang mga litrato sa iyong telepono at hindi kailanman ina-upload. Hindi nakikita ng hub staff at mga donor ang iyong sukat, kung kasya lang ang item."
+  },
+  "errors": {
+    "notFoundTitle": "Hindi makita ang pahina",
+    "notFoundBody": "Hindi namin makita ang pahinang iyon.",
+    "backHome": "Bumalik sa home"
+  }
+}

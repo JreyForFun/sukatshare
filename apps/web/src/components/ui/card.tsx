@@ -1,0 +1,11 @@
+import type { HTMLAttributes } from 'react';
+import { cn } from '@/lib/utils';
+
+export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div
+      className={cn('rounded-xl border border-line bg-surface p-4 shadow-sm sm:p-6', className)}
+      {...props}
+    />
+  );
+}

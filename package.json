@@ -2,6 +2,7 @@
   "name": "sukatshare",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "description": "Community clothing exchange matching donated uniforms and work clothes to seekers via on-device self-measurement.",
   "license": "MIT",
   "engines": {
@@ -21,7 +22,6 @@
     "test:e2e": "playwright test",
     "db:generate": "npm run db:generate --workspace @sukatshare/db",
     "db:migrate": "npm run db:migrate --workspace @sukatshare/db",
-    "db:seed": "npm run db:seed --workspace @sukatshare/db",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },

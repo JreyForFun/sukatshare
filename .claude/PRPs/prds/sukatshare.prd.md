@@ -166,7 +166,7 @@ Hub flow: staff logs in -> "Intake item" -> category -> guided flat measurements
 | # | Phase | Description | Status | Parallel | Depends | PRP Plan |
 |---|-------|-------------|--------|----------|---------|----------|
 | 0 | Unattended setup | Project settings, tooling, CI skeleton, Docker DB | complete | - | - | build plan |
-| 1 | Foundation | Monorepo, Next.js shell, db schema + migrations, health, logging, i18n | pending | - | 0 | build plan |
+| 1 | Foundation | Monorepo, Next.js shell, db schema + migrations, health, logging, i18n | complete | - | 0 | build plan |
 | 2 | Fit engine | Pure TS fit engine, TDD, rules config | pending | with 3 | 1 | build plan |
 | 3 | Measurement math | Pure geometry from landmarks + masks, TDD | pending | with 2 | 1 | build plan |
 | 4 | Auth, roles, consent | Better Auth, roles, profiles, guardian consent, privacy (export/delete) | pending | - | 1 | build plan |
