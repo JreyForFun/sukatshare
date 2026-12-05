@@ -132,9 +132,9 @@ Functions (all pure, unit-tested with synthetic masks):
 - **Gate**: standard gate, plus coverage >= 90% for this package
 
 ## Phase 3: Measurement math (TDD)
-- [ ] Synthetic mask and landmark fixtures (rectangles, ellipses, a simple human-shaped mask)
-- [ ] Tests first for `checkPose`, `pixelHeight`, `rowWidth`, the ramanujan formula (circle check), front/side measurement, and `combine`, with known expected values
-- [ ] Implement per the "Measurement v1" section
+- [x] Synthetic mask and landmark fixtures (rectangles, ellipses, a simple human-shaped mask)
+- [x] Tests first for `checkPose`, `pixelHeight`, `rowWidth`, the ramanujan formula (circle check), front/side measurement, and `combine`, with known expected values
+- [x] Implement per the "Measurement v1" section
 - **Gate**: standard gate, plus coverage >= 90% for this package
 
 ## Phase 4: Auth, roles, consent

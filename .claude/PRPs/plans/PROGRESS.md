@@ -56,3 +56,26 @@ Review (code-reviewer: APPROVE; typescript-reviewer: 2 HIGH). Fixed: HIGH loose 
 Open LOW: none significant.
 
 Gate: lint, typecheck, tests (38 fit-engine), build OK. Coverage: 97.8% stmts, 96.8% branches, 100% funcs, 97.2% lines (only the unreachable exhaustive default is uncovered).
+
+## Phase 3: Measurement math (done)
+Built `packages/measure` (pure, browser-safe): `checkPose(view, landmarks, aspect)`, `measureFront`, `measureSide`, `toMeasurementPayload` (the plan's `combine()`), `MeasureError` with codes `invalid_input | missing_landmark | no_body | bad_rows | no_leg_gap | implausible`. Constants in `src/constants.ts`, all marked CALIBRATION_TODO. Synthetic 200x400 front/side fixtures in `src/fixtures/synthetic.ts`.
+
+Decisions / additions beyond the plan text:
+- Masks are cleaned before measuring: binarized and per-row background gaps <= 1.5% of the width are filled (segmentation holes). The arm/torso gap and the leg gap stay open.
+- Mask top = first row with a run >= max(3 px, 1% width), so stray noise pixels do not set the scale.
+- Band searches skip empty rows; crotch = first centre-column gap lasting 3 rows; heel row clamped to the image.
+- Plausibility: any torso row wider than 2x the landmark shoulder span -> `implausible` (arms merged). `toMeasurementPayload` validates with the shared schema and throws `implausible` on out-of-range values.
+- Pose issues: `step_back` (now also heels and head margin), `move_left`/`move_right`, `face_camera`, `turn_side`, `arms_out` (needs elbows/wrists visible, wrists >= 1.35 shoulder half-spans out and below the shoulders, so no T-pose), plus new `feet_apart` (needed for the crotch gap). `aspect` (width/height) is a required argument.
+- Package exports only the public API (no internals).
+
+Review (code-reviewer: 3 HIGH; typescript-reviewer: 0 HIGH). Fixed: HIGH holes/noise breaking widths, HIGH stray pixel setting scale, HIGH weak arms-out check; MEDIUM crotch detection, heels unvalidated, arm visibility, no sanity gate, non-null assertions, RangeError vs MeasureError, combine output unvalidated, mask size unchecked, wide export surface.
+Open LOW: side-view rows are placed relative to the side mask top (not side landmarks); side centre comes from hip landmarks with no centroid fallback; arms are averaged without a left/right disagreement check. Revisit after the calibration session.
+
+Gate: lint, typecheck, tests (126 total, 54 measure), build OK. Coverage: 98.5% stmts, 95.7% branches, 100% funcs, 99.4% lines.
+
+## Paused (2026-12-05) - resume here
+- User asked to pause after Phase 3. Phases 0-3 are committed.
+- **Next: Phase 4 (Auth, roles, consent).** `better-auth@1.7.29` is already added to `apps/web/package.json` and installed (committed separately as a chore). Its docs/types are in `node_modules/better-auth` (exports: `.`, `./adapters/drizzle`, `./next-js`, `./plugins`, `./client`, `./crypto`). Schema tables `user/session/account/verification` (with `role`, `locale`) and `rate_limits` already exist.
+- Phase 4 must also do the carried-forward account-deletion items from Phase 1 (cancel active reservations, null feedback comments, anonymize audit rows).
+- Docker container `sukatshare-db` (Postgres 17, port 5433) was left running with the current migration applied.
+- npm 12 quirk: `npm install <pkg> --workspace ...` crashes ("Cannot read properties of null (reading 'location')"). Edit the workspace `package.json` by hand and run a plain `npm install`.
