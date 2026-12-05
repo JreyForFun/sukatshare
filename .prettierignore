@@ -1,0 +1,13 @@
+node_modules
+.next
+dist
+coverage
+playwright-report
+test-results
+.data
+packages/db/drizzle
+apps/web/public/models
+apps/web/public/mediapipe
+package-lock.json
+.claude
+CLAUDE.md

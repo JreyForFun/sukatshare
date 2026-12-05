@@ -1,0 +1,55 @@
+{
+  "env": {
+    "GATEGUARD_DISABLED": "1"
+  },
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Edit(./**)",
+      "Skill",
+      "Agent",
+      "WebSearch",
+      "WebFetch",
+      "Bash(npm *)",
+      "Bash(npx *)",
+      "Bash(node *)",
+      "Bash(git *)",
+      "Bash(docker *)",
+      "Bash(docker compose *)",
+      "Bash(ls *)",
+      "Bash(mkdir *)",
+      "PowerShell(npm *)",
+      "PowerShell(npx *)",
+      "PowerShell(node *)",
+      "PowerShell(git *)",
+      "PowerShell(docker *)",
+      "PowerShell(Get-ChildItem *)",
+      "PowerShell(Test-Path *)",
+      "PowerShell(New-Item *)",
+      "PowerShell(Get-Content *)",
+      "PowerShell(Start-Process \"C:\\Program Files\\Docker\\Docker\\Docker Desktop.exe\")"
+    ],
+    "deny": [
+      "Bash(git push *)",
+      "Bash(git push)",
+      "PowerShell(git push *)",
+      "PowerShell(git push)",
+      "Bash(npm publish *)",
+      "PowerShell(npm publish *)",
+      "Bash(vercel *)",
+      "PowerShell(vercel *)",
+      "Bash(npx vercel *)",
+      "PowerShell(npx vercel *)",
+      "Read(./.env)",
+      "Read(./.env.local)"
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: sukatshare
+          POSTGRES_PASSWORD: sukatshare_dev
+          POSTGRES_DB: sukatshare
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U sukatshare -d sukatshare"
+          --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      DB_DRIVER: pg
+      DATABASE_URL: postgres://sukatshare:sukatshare_dev@localhost:5433/sukatshare
+      BETTER_AUTH_SECRET: ci-only-secret-not-for-production-000000000
+      BETTER_AUTH_URL: http://localhost:3100
+      MEASUREMENT_KEY_V1: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+      CRON_SECRET: ci-cron-secret
+      STORAGE_DRIVER: local
+      UPLOAD_DIR: .data/uploads
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm run db:migrate
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 7

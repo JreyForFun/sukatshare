@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: sukatshare-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: sukatshare
+      POSTGRES_PASSWORD: sukatshare_dev
+      POSTGRES_DB: sukatshare
+    ports:
+      - '5433:5432'
+    volumes:
+      - sukatshare-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U sukatshare -d sukatshare']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  sukatshare-pgdata:
