@@ -175,7 +175,7 @@ Hub flow: staff logs in -> "Intake item" -> category -> guided flat measurements
 | 7 | Matching & reservations | Matches, reserve, pickup code, staff collection, fit feedback | complete | - | 2, 5, 6 | build plan |
 | 8 | Impact, admin, worker | Dashboards, public impact page, audit viewer, pg-boss jobs | complete | - | 7 | build plan |
 | 9 | Hardening | Security review, a11y audit, performance, full e2e, code review | complete | - | 8 | build plan |
-| 10 | Demo readiness | Seed data, demo accounts, README, demo video script, Devpost draft, deploy guide | pending | - | 9 | build plan |
+| 10 | Demo readiness | Seed data, demo accounts, README, demo video script, Devpost draft, deploy guide | complete | - | 9 | build plan |
 
 ### Phase Details
 

@@ -197,12 +197,12 @@ Functions (all pure, unit-tested with synthetic masks):
 - **Gate**: standard gate + the full e2e suite
 
 ## Phase 10: Demo readiness
-- [ ] Seed (`npm run db:seed`): 3 fictional hubs labeled "(demo)", around 150 items with realistic measurement distributions per size label, demo accounts for each role (passwords listed in the README, clearly marked demo-only), about 40 historical reservations + feedback so the dashboards have data
-- [ ] `README.md`: what it is, architecture diagram (mermaid), quick start (docker compose up, npm i, migrate, seed, dev), env vars, scripts, privacy design, testing
-- [ ] `docs/demo-video-script.md`: a 3:00 storyboard with timestamps (problem 0:00-0:25, seeker measures 0:25-1:10, matches + explanation 1:10-1:40, reserve + pickup 1:40-2:15, impact dashboard 2:15-2:40, privacy + architecture 2:40-3:00) and a voice-over script in English
-- [ ] `docs/devpost-submission.md`: inspiration, what it does, how we built it, challenges, accomplishments, what we learned, what's next, built-with list
-- [ ] `docs/deploy.md`: Vercel + Neon + Cloudflare R2 path, and a Docker (Render/Fly) path, listing the env vars. The user does this step
-- [ ] `docs/calibration.md`: protocol for the tape-vs-camera session with 5-10 volunteers and how to update the constants
-- [ ] Playwright script capturing screenshots of the key screens into `docs/screenshots/`
-- [ ] Final `PROGRESS.md` handoff: what's done, test results, known limitations, and the user's to-do list (record the video, deploy, calibration session, check the Devpost deadline)
+- [x] Seed (`npm run db:seed`): 3 fictional hubs labeled "(demo)", around 150 items with realistic measurement distributions per size label, demo accounts for each role (passwords listed in the README, clearly marked demo-only), about 40 historical reservations + feedback so the dashboards have data
+- [x] `README.md`: what it is, architecture diagram (mermaid), quick start (docker compose up, npm i, migrate, seed, dev), env vars, scripts, privacy design, testing
+- [x] `docs/demo-video-script.md`: a 3:00 storyboard with timestamps (problem 0:00-0:25, seeker measures 0:25-1:10, matches + explanation 1:10-1:40, reserve + pickup 1:40-2:15, impact dashboard 2:15-2:40, privacy + architecture 2:40-3:00) and a voice-over script in English
+- [x] `docs/devpost-submission.md`: inspiration, what it does, how we built it, challenges, accomplishments, what we learned, what's next, built-with list
+- [x] `docs/deploy.md`: Vercel + Neon + Cloudflare R2 path, and a Docker (Render/Fly) path, listing the env vars. The user does this step
+- [x] `docs/calibration.md`: protocol for the tape-vs-camera session with 5-10 volunteers and how to update the constants
+- [x] Playwright script capturing screenshots of the key screens into `docs/screenshots/`
+- [x] Final `PROGRESS.md` handoff: what's done, test results, known limitations, and the user's to-do list (record the video, deploy, calibration session, check the Devpost deadline)
 - **Gate**: a fresh clone path works (`npm ci`, migrate, seed, build), and the full test suite is green

@@ -297,3 +297,68 @@ Open (post-hackathon):
 - The `phase7.pg` race tests run only with `PG_RACE_URL` (CI does this).
 
 User to-do additions: set `DEPLOY_ENV=production` and `TRUST_PROXY` (0 or 1, depending on the proxy) in the real environment.
+
+## Phase 10: Demo readiness (done)
+Delivered:
+- `npm run db:seed` (`apps/web/scripts/seed.ts`, data tables in `apps/web/src/seed/demo-data.ts` with tests). It creates:
+  - 3 hubs labelled "(demo)";
+  - 150 available items, with per-size measurement tables plus seeded jitter;
+  - demo accounts for every role (password `sukatshare-demo`, or `DEMO_PASSWORD`);
+  - 40 past reservations (34 collected, 6 expired) with fit feedback, backdated across Jul–Nov 2026;
+  - one impact snapshot.
+- Seed behaviour:
+  - It runs in one transaction, so a failed run leaves nothing behind.
+  - It does nothing if demo hubs already exist.
+  - Collected history is written directly, because `collect()` correctly refuses holds that have already expired.
+- `README.md`, plus these docs:
+  - `docs/demo-video-script.md` (3:00 storyboard with voice-over);
+  - `docs/devpost-submission.md`;
+  - `docs/deploy.md` (Vercel + Neon + R2, and Docker on Render/Fly);
+  - `docs/calibration.md`.
+- `scripts/screenshots.mjs` captures 11 key screens (Pixel 7) into `docs/screenshots/`. They were captured from a seeded local build.
+
+Decisions:
+- Reviewer agents were not run for Phase 10. It adds docs plus a dev-only seed script, and I checked the seed by hand instead:
+  - it ran on a fresh DB with the expected counts, and a second run is a no-op;
+  - the seeded password verifies through Better Auth;
+  - the dashboards render the data (see screenshots).
+- The README and docs never name an env file. Variables are set in the shell or the host's settings.
+
+Gate (2026-12-06): lint, typecheck, vitest (227 passed, 4 skipped), build and e2e (20/20) all pass. The fresh-DB path (migrate, seed, build, start) was checked against a throwaway database (`sukatshare_seedcheck`, safe to drop). `npm ci` was not re-run on a clean clone.
+
+---
+
+# HANDOFF (build complete, 2026-12-06)
+
+## What's done
+All 11 phases (0–10) are built, gated and committed locally (never pushed):
+- **Fit engine and measurement math:** pure packages, TDD, 90%+ coverage.
+- **Seekers:** auth with roles and consent (guardian consent for minors); on-device camera measurement (MediaPipe in the browser, photos never uploaded) plus manual entry, saved encrypted (AES-256-GCM, bound to the user id); fit-ranked matches with plain-language reasons; reservations with HMAC pickup codes and QR; fit feedback.
+- **Hubs and donors:** hubs, guided garment intake with photo processing, donor pledges.
+- **Pickup:** staff hand-over desk with a masked waiting list.
+- **Admin:** impact dashboard plus the public `/impact` page, audit log, in-app notifications, pg-boss worker (and a cron route for hosts without a worker).
+- **Hardening:** consent enforcement, deploy guard, error boundaries, a11y fixes, rate limits.
+- **Demo readiness:** seed, README, docs, screenshots.
+
+## Test results
+- Vitest: 227 passed, 4 skipped. The skipped tests are the real-Postgres race tests, which run when `PG_RACE_URL` is set, as CI does.
+- Playwright e2e: 20/20 on Pixel 7, including the "no image upload" privacy check.
+- Lint (zero warnings), strict typecheck and production build are clean.
+
+## Known limitations
+- **Calibration has not been done.** Camera measurements use literature-based constants, and `calibrated` is forced to false, so the UI shows wider uncertainty. Run `docs/calibration.md` before claiming accuracy numbers.
+- Open MEDIUM/LOW items are listed under Phase 9 "Open (post-hackathon)" above, for example pagination of matches, worker retry and heartbeat, and fil labels for audit actions.
+- Impact kg and peso figures are estimates from admin-editable averages, and are labelled that way.
+- Only English and Filipino are supported. The Filipino copy should be reviewed by a native speaker before launch.
+
+## Your to-do list
+1. **Check the Devpost deadline** and fill in `docs/devpost-submission.md` (team names, links).
+2. **Record the demo video** following `docs/demo-video-script.md`. Start from `npm run db:seed` on a local DB; the demo accounts are in the README.
+3. **Deploy** by following `docs/deploy.md`:
+   - Set `DEPLOY_ENV=production` and `TRUST_PROXY` (0 or 1).
+   - Generate fresh `BETTER_AUTH_SECRET`, `MEASUREMENT_KEY_V1`, `PICKUP_CODE_SECRET` and `CRON_SECRET` (32+ characters).
+   - Add `PICKUP_CODE_SECRET` and `CRON_SECRET` to your env example file if they are missing.
+   - **Never seed production.**
+   - Create the first admin with the SQL step in the deploy guide.
+4. **Run the calibration session** (5–10 volunteers, tape vs camera) and update the constants as described in `docs/calibration.md`.
+5. Optional: drop the throwaway DB with `docker exec sukatshare-db dropdb -U sukatshare sukatshare_seedcheck`.
