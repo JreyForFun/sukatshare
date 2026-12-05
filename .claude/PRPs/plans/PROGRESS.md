@@ -42,3 +42,17 @@ Carried forward (must be done in the named phase):
 
 Gate: lint OK, typecheck OK, `npm test` 61 passed (shared 22, db 6, web 6, fit-engine 27 already present), build OK, migrations OK on Postgres 17 and PGlite, prod smoke test: `/api/health` ok, CSP nonce on all scripts, fil cookie renders Filipino.
 Next: Phase 2 review + commit (fit-engine already implemented test-first, 100% lines / 98% branches).
+
+## Phase 2: Fit engine (done)
+Built `packages/fit-engine`: `scoreItem(body, item, {roomToGrow, uncertainty})` -> `{score, label, excluded, dims[], tips[]}`, `rankItems()`, `labelFor()`, rules in `src/rules/fit-rules.v1.ts` (`RULES_VERSION = 'v1'`, frozen).
+
+Decisions / deviations from the plan text:
+- Explanation keys are `fit.<dim>.<fits|loose|tight>` (typed as `FitMessageKey`), interpolated with `{cm}` = `delta`. The plan said `loose_by`/`tight_by`; the shorter state names are used everywhere instead.
+- Tips: `room_to_grow`, `roll_sleeves`, `hem_pants`, plus `use_belt` (loose waist) as an extra.
+- A missing or non-finite **critical** garment dim makes the item excluded (fail closed); a missing non-critical dim is skipped. Non-finite uncertainty counts as 0. Range edges use a 1e-9 epsilon.
+- Ranking drops `hidden` labels (score < 0.5) and excluded items; ties sort by id with plain string comparison (locale-independent).
+
+Review (code-reviewer: APPROVE; typescript-reviewer: 2 HIGH). Fixed: HIGH loose `measurements` type (now `Partial<Record<GarmentDim, number>>`), HIGH missing critical dim scoring high; MEDIUM NaN fail-open, float edge, non-exhaustive category switch, mutable result types, localeCompare. Test gaps closed (arm uncertainty for sleeves, exclusion boundary, hip exclusion, inseam weight, other top categories, room-to-grow + uncertainty).
+Open LOW: none significant.
+
+Gate: lint, typecheck, tests (38 fit-engine), build OK. Coverage: 97.8% stmts, 96.8% branches, 100% funcs, 97.2% lines (only the unreachable exhaustive default is uncovered).

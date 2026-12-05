@@ -126,9 +126,9 @@ Functions (all pure, unit-tested with synthetic masks):
 - **Gate**: standard gate, plus an integration test that migrates PGlite and runs a repository round-trip
 
 ## Phase 2: Fit engine (TDD)
-- [ ] Tests first for: in-range, loose, tight, critical exclusion, uncertainty widening, room to grow, long vs short sleeve, label thresholds, explanation keys, ranking order
-- [ ] Implement `scoreItem(body, item, options)` -> `{ score, label, dims[], excluded, tips[] }` and `rankItems()`
-- [ ] Rules in versioned config, exported `RULES_VERSION = 'v1'`
+- [x] Tests first for: in-range, loose, tight, critical exclusion, uncertainty widening, room to grow, long vs short sleeve, label thresholds, explanation keys, ranking order
+- [x] Implement `scoreItem(body, item, options)` -> `{ score, label, dims[], excluded, tips[] }` and `rankItems()`
+- [x] Rules in versioned config, exported `RULES_VERSION = 'v1'`
 - **Gate**: standard gate, plus coverage >= 90% for this package
 
 ## Phase 3: Measurement math (TDD)
