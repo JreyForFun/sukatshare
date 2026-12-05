@@ -12,3 +12,6 @@ export type {
   HubReservation,
 } from './repositories/reservations';
 export type { MatchCandidate, CandidateFilter } from './repositories/matching';
+export type { ImpactData, ImpactFilter, HubImpact, MonthImpact } from './repositories/impact';
+export type { Notification } from './repositories/notifications';
+export type { AuditEntry } from './repositories/audit';

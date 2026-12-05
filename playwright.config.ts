@@ -14,7 +14,7 @@ const e2eEnv: Record<string, string> = {
   BETTER_AUTH_URL: BASE_URL,
   MEASUREMENT_KEY_V1: Buffer.alloc(32, 7).toString('base64'),
   PICKUP_CODE_SECRET: 'e2e-pickup-secret-e2e-pickup-secret-0001',
-  CRON_SECRET: 'e2e-cron-secret',
+  CRON_SECRET: 'e2e-cron-secret-e2e-cron-secret-0001',
   STORAGE_DRIVER: 'local',
   UPLOAD_DIR: '../../.data/e2e-uploads',
   AUTH_SIGNIN_MAX: '50',

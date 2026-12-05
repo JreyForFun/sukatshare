@@ -184,3 +184,49 @@ Gate: lint, typecheck, tests (126 total, 54 measure), build OK. Coverage: 98.5% 
 - Phase 4 must also do the carried-forward account-deletion items from Phase 1 (cancel active reservations, null feedback comments, anonymize audit rows).
 - Docker container `sukatshare-db` (Postgres 17, port 5433) was left running with the current migration applied.
 - npm 12 quirk: `npm install <pkg> --workspace ...` crashes ("Cannot read properties of null (reading 'location')"). Edit the workspace `package.json` by hand and run a plain `npm install`.
+
+## Phase 8: Impact, admin, worker (done)
+Built:
+- `@sukatshare/shared`: `impact.ts` (default estimates, `summarizeImpact`) and `notifications.ts` (`NOTIFICATION_KINDS`).
+- db:
+  - `impactRepo`: counts by category, hub and Manila month; one-window conversion; settings; snapshots; `isDemoData`.
+  - `notificationsRepo`: list, unread count for known kinds, mark read, pickup reminders.
+  - `jobs.ts`.
+  - Migration `0002`: partial unique index, one pickup reminder per reservation.
+- `apps/worker`: pg-boss 12.41.0, Asia/Manila crons (expire every 10 min, reminders every 15 min, daily snapshot at 01:00), graceful shutdown.
+- `/api/cron/expire`:
+  - POST only.
+  - Bearer `CRON_SECRET`, minimum 32 characters, compared as SHA-256 digests with `timingSafeEqual`.
+- `/admin` dashboard:
+  - Period and hub filters, stat tiles.
+  - Three single-series bar charts with table fallbacks, colour `#0d9488` (validated).
+  - Reservations and feedback funnel.
+- `/admin/impact-settings`: zod-validated decimals matching the column precision, audited with the new values.
+- `/admin/audit`: keyset pages of 50; ids are bounded.
+- Public `/impact`: aggregates only, `unstable_cache` with a 300 s TTL plus `updateTag` on save, estimate note, demo badge.
+- `/me/notifications` and a header "Alerts" link with an unread count. The accessible name contains the visible text (WCAG 2.5.3).
+- en/fil messages.
+- e2e `admin-impact.spec.ts` (3 tests).
+
+Gate (2026-12-05): lint, typecheck, vitest (203 passed, 4 skipped), build and e2e (20/20) all pass. Docker Desktop had stopped mid-session, so I restarted it.
+
+Reviews: code-reviewer (no CRITICAL or HIGH) and typescript-reviewer.
+- Fixed HIGH:
+  - Duplicate pickup reminders when runners overlap: unique index plus `onConflictDoNothing`, deterministic batch order.
+  - Unread badge stuck on unknown kinds: the count is filtered to known kinds, and the button is driven by the count.
+- Fixed MEDIUM:
+  - Uncached public page.
+  - Label-in-name mismatch.
+  - Unbounded audit `before`.
+  - Unsafe casts on notifications and settings.
+  - Weight precision and whitespace handling.
+  - Cron length leak, weak minimum, GET.
+- Fixed LOW: Manila month buckets, conversion window, audit meta.
+- Open (Phase 9):
+  - Header unread query runs on every signed-in render.
+  - Worker retry options and `unhandledRejection` handler.
+  - Typed snapshot payload.
+  - No user feedback if mark-read fails.
+  - Measurement events are not recorded (impact uses reservations and feedback).
+
+User to-do: add `CRON_SECRET` (32+ characters) and `PICKUP_CODE_SECRET` to `.env.example` and to real environments. CI already uses test values.

@@ -9,3 +9,5 @@ export * as donationsRepo from './donations';
 export * as measurementsRepo from './measurements';
 export * as reservationsRepo from './reservations';
 export * as matchingRepo from './matching';
+export * as impactRepo from './impact';
+export * as notificationsRepo from './notifications';

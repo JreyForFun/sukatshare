@@ -32,7 +32,7 @@ jobs:
       BETTER_AUTH_URL: http://localhost:3100
       MEASUREMENT_KEY_V1: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
       PICKUP_CODE_SECRET: ci-pickup-secret-ci-pickup-secret-000001
-      CRON_SECRET: ci-cron-secret
+      CRON_SECRET: ci-cron-secret-ci-cron-secret-ci-0001
       STORAGE_DRIVER: local
       UPLOAD_DIR: .data/uploads
     steps:

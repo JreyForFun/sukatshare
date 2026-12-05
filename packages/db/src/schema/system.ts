@@ -10,6 +10,7 @@ import {
   pgTable,
   text,
   timestamp,
+  uniqueIndex,
   uuid,
 } from 'drizzle-orm/pg-core';
 import { categoryEnum } from './enums';
@@ -28,7 +29,13 @@ export const notifications = pgTable(
     readAt: timestamp({ withTimezone: true }),
     createdAt: createdAt(),
   },
-  (t) => [index().on(t.userId, t.createdAt.desc())],
+  (t) => [
+    index().on(t.userId, t.createdAt.desc()),
+    // One pickup reminder per reservation, even if two job runners overlap.
+    uniqueIndex('notifications_pickup_reminder_once')
+      .on(sql`(${t.payload}->>'reservationId')`)
+      .where(sql`${t.kind} = 'pickup.reminder'`),
+  ],
 );
 
 /** Labeled estimates, editable by admin. */

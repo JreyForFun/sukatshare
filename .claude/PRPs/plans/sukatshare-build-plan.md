@@ -179,12 +179,12 @@ Functions (all pure, unit-tested with synthetic masks):
 - **Gate**: standard gate + e2e + security-reviewer + a11y-architect + database-reviewer
 
 ## Phase 8: Impact, admin, worker
-- [ ] Impact service: items reused, kg diverted (estimate), PHP saved (estimate), fit success rate, reservation conversion, by hub and period
-- [ ] Admin dashboard with charts (use the ECC `dataviz` guidance, accessible colors, data table fallback). Public `/impact` page with headline numbers marked "estimates" and "demo data" when seeded
-- [ ] Admin: impact settings editor, audit log viewer (paginated), staff management
-- [ ] `apps/worker` (pg-boss): `expire-reservations` (every 10 min), `pickup-reminder` (in-app notification 12 h before expiry), `impact-snapshot` (daily). Graceful shutdown
-- [ ] Notifications bell (in-app)
-- [ ] `/api/cron/expire` protected by `CRON_SECRET`, for hosts without a worker
+- [x] Impact service: items reused, kg diverted (estimate), PHP saved (estimate), fit success rate, reservation conversion, by hub and period
+- [x] Admin dashboard with charts (use the ECC `dataviz` guidance, accessible colors, data table fallback). Public `/impact` page with headline numbers marked "estimates" and "demo data" when seeded
+- [x] Admin: impact settings editor, audit log viewer (paginated), staff management
+- [x] `apps/worker` (pg-boss): `expire-reservations` (every 10 min), `pickup-reminder` (in-app notification 12 h before expiry), `impact-snapshot` (daily). Graceful shutdown
+- [x] Notifications bell (in-app)
+- [x] `/api/cron/expire` protected by `CRON_SECRET`, for hosts without a worker
 - **E2E**: `admin-impact.spec.ts`
 - **Gate**: standard gate + e2e
 

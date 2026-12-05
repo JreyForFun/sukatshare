@@ -19,9 +19,11 @@
   --color-brand: #0f766e;
   --color-brand-strong: #115e59;
   --color-brand-soft: #ccfbf1;
+  /* Single-series chart marks (dataviz validator: lightness, chroma, contrast all pass). */
+  --color-chart: #0d9488;
   --color-on-brand: #ffffff;
 
-  --color-success: #15803d;
+  --color-success: #166534;
   --color-success-soft: #dcfce7;
   --color-warn: #b45309;
   --color-warn-soft: #fef3c7;

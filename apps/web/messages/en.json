@@ -11,7 +11,9 @@
     "impact": "Impact",
     "account": "My account",
     "signIn": "Sign in",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "notifications": "Alerts",
+    "notificationsUnread": "Alerts, {count} unread"
   },
   "locale": {
     "en": "English",
@@ -200,7 +202,30 @@
   },
   "admin": {
     "title": "Admin",
-    "intro": "Hub, staff and impact tools will appear here."
+    "intro": "Manage hubs and staff, check impact and review the audit log.",
+    "settingsTitle": "Impact settings",
+    "settingsBody": "Average weight and new price per category.",
+    "auditTitle": "Audit log",
+    "auditBody": "Who did what, newest first.",
+    "filters": "Filter impact",
+    "period": "Period",
+    "periods": {
+      "30": "Last 30 days",
+      "90": "Last 90 days",
+      "365": "Last 12 months",
+      "all": "All time"
+    },
+    "hub": "Hub",
+    "allHubs": "All hubs",
+    "apply": "Apply",
+    "chartMonthly": "Items handed over per month",
+    "chartCategory": "Items handed over by category",
+    "chartHub": "Items handed over by hub",
+    "funnelTitle": "Reservations and feedback",
+    "reservationsCreated": "Reservations made",
+    "reservationsCollected": "Reservations picked up",
+    "feedbackAnswers": "Fit answers",
+    "feedbackFits": "Said it fits"
   },
   "catalog": {
     "category": {
@@ -673,5 +698,56 @@
     "noShowHint": "The item becomes available to other seekers again.",
     "noShowConfirm": "Yes, mark as not picked up",
     "unknownSeeker": "a deleted account"
+  },
+  "impact": {
+    "title": "Impact",
+    "publicIntro": "What SukatShare has done so far. No personal data is shown.",
+    "noData": "No data yet.",
+    "showTable": "Show as table",
+    "tableLabel": "Label",
+    "tableValue": "Items",
+    "notYet": "Not enough data yet",
+    "itemsReused": "Clothes reused",
+    "kgDiverted": "Kilograms kept from landfill",
+    "estimate": "Estimate",
+    "phpSaved": "Pesos saved by families",
+    "fitSuccess": "Said it fits",
+    "conversion": "Reservations picked up",
+    "demoData": "Demo data",
+    "estimateNote": "Kilograms and pesos are estimates from average weights and new prices per category."
+  },
+  "adminImpact": {
+    "title": "Impact settings",
+    "intro": "These averages turn handed-over items into kilograms and pesos. Use kilograms and Philippine pesos.",
+    "back": "Back to admin",
+    "weight": "Average weight (kg)",
+    "price": "Average new price (PHP)",
+    "save": "Save settings",
+    "saving": "Saving…"
+  },
+  "adminAudit": {
+    "title": "Audit log",
+    "back": "Back to admin",
+    "empty": "No entries yet.",
+    "when": "When",
+    "action": "Action",
+    "entity": "Record",
+    "actor": "By",
+    "system": "System",
+    "pagination": "Audit log pages",
+    "newest": "Newest entries",
+    "older": "Older entries"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "empty": "You have no notifications.",
+    "markRead": "Mark all as read",
+    "new": "New",
+    "open": "Open",
+    "kinds": {
+      "pickup_collected": "Your item was handed over. Tell us if it fits.",
+      "pickup_reminder": "Your reservation ends soon. Pick up your item at the hub.",
+      "reservation_no_show": "Your reservation ended because the item was not picked up."
+    }
   }
 }

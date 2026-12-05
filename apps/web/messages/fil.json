@@ -11,7 +11,9 @@
     "impact": "Epekto",
     "account": "Aking account",
     "signIn": "Mag-sign in",
-    "signOut": "Mag-sign out"
+    "signOut": "Mag-sign out",
+    "notifications": "Abiso",
+    "notificationsUnread": "Abiso, {count} hindi pa nababasa"
   },
   "locale": {
     "en": "English",
@@ -200,7 +202,30 @@
   },
   "admin": {
     "title": "Admin",
-    "intro": "Dito lalabas ang mga tool para sa hub, staff at epekto."
+    "intro": "Pamahalaan ang mga hub at staff, tingnan ang epekto at suriin ang audit log.",
+    "settingsTitle": "Settings ng epekto",
+    "settingsBody": "Karaniwang timbang at bagong presyo bawat kategorya.",
+    "auditTitle": "Audit log",
+    "auditBody": "Sino ang gumawa ng ano, pinakabago muna.",
+    "filters": "I-filter ang epekto",
+    "period": "Panahon",
+    "periods": {
+      "30": "Huling 30 araw",
+      "90": "Huling 90 araw",
+      "365": "Huling 12 buwan",
+      "all": "Lahat ng panahon"
+    },
+    "hub": "Hub",
+    "allHubs": "Lahat ng hub",
+    "apply": "Ilapat",
+    "chartMonthly": "Mga naibigay na damit bawat buwan",
+    "chartCategory": "Mga naibigay na damit ayon sa kategorya",
+    "chartHub": "Mga naibigay na damit ayon sa hub",
+    "funnelTitle": "Mga reserbasyon at feedback",
+    "reservationsCreated": "Mga ginawang reserbasyon",
+    "reservationsCollected": "Mga nakuhang reserbasyon",
+    "feedbackAnswers": "Mga sagot tungkol sa sukat",
+    "feedbackFits": "Sinabing kasya"
   },
   "catalog": {
     "category": {
@@ -673,5 +698,56 @@
     "noShowHint": "Magiging available ulit ang item para sa iba.",
     "noShowConfirm": "Oo, markahang hindi nakuha",
     "unknownSeeker": "isang na-delete na account"
+  },
+  "impact": {
+    "title": "Epekto",
+    "publicIntro": "Ang nagawa ng SukatShare hanggang ngayon. Walang personal na datos na ipinapakita.",
+    "noData": "Wala pang datos.",
+    "showTable": "Ipakita bilang talahanayan",
+    "tableLabel": "Label",
+    "tableValue": "Mga damit",
+    "notYet": "Kulang pa ang datos",
+    "itemsReused": "Mga damit na muling nagamit",
+    "kgDiverted": "Kilong hindi napunta sa basurahan",
+    "estimate": "Tantiya",
+    "phpSaved": "Pisong natipid ng mga pamilya",
+    "fitSuccess": "Sinabing kasya",
+    "conversion": "Mga reserbasyong nakuha",
+    "demoData": "Demo na datos",
+    "estimateNote": "Tantiya ang kilo at piso mula sa karaniwang timbang at bagong presyo bawat kategorya."
+  },
+  "adminImpact": {
+    "title": "Settings ng epekto",
+    "intro": "Ginagawang kilo at piso ng mga karaniwang ito ang mga naibigay na damit. Gumamit ng kilo at piso.",
+    "back": "Bumalik sa admin",
+    "weight": "Karaniwang timbang (kg)",
+    "price": "Karaniwang bagong presyo (PHP)",
+    "save": "I-save ang settings",
+    "saving": "Sine-save…"
+  },
+  "adminAudit": {
+    "title": "Audit log",
+    "back": "Bumalik sa admin",
+    "empty": "Wala pang tala.",
+    "when": "Kailan",
+    "action": "Aksyon",
+    "entity": "Rekord",
+    "actor": "Ni",
+    "system": "Sistema",
+    "pagination": "Mga pahina ng audit log",
+    "newest": "Pinakabagong tala",
+    "older": "Mas lumang tala"
+  },
+  "notifications": {
+    "title": "Mga abiso",
+    "empty": "Wala kang abiso.",
+    "markRead": "Markahang nabasa lahat",
+    "new": "Bago",
+    "open": "Buksan",
+    "kinds": {
+      "pickup_collected": "Naibigay na ang iyong damit. Sabihin sa amin kung kasya.",
+      "pickup_reminder": "Malapit nang matapos ang iyong reserbasyon. Kunin ang damit sa hub.",
+      "reservation_no_show": "Natapos ang iyong reserbasyon dahil hindi nakuha ang damit."
+    }
   }
 }

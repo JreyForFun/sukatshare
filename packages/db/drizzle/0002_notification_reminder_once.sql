@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "notifications_pickup_reminder_once" ON "notifications" USING btree (("payload"->>'reservationId')) WHERE "notifications"."kind" = 'pickup.reminder';
