@@ -15,6 +15,16 @@ const authEnvSchema = z.object({
 
 const measurementEnvSchema = z.object({ MEASUREMENT_KEY_V1: base64Key });
 
+const pickupEnvSchema = z.object({
+  PICKUP_CODE_SECRET: z.string().min(32, 'PICKUP_CODE_SECRET must be at least 32 characters'),
+});
+
+let pickupEnvCache: z.infer<typeof pickupEnvSchema> | undefined;
+export function pickupEnv(): z.infer<typeof pickupEnvSchema> {
+  pickupEnvCache ??= parse(pickupEnvSchema, 'pickup');
+  return pickupEnvCache;
+}
+
 function parse<T extends z.ZodType>(schema: T, name: string): z.infer<T> {
   const r = schema.safeParse(process.env);
   if (!r.success) {

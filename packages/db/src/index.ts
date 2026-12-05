@@ -5,3 +5,10 @@ export type { RateLimitRule, RateLimitResult } from './repositories/rate-limit';
 export type { HubScope, Item, ItemDetailsPatch, ItemFilter } from './repositories/items';
 export type { Hub, StaffMember } from './repositories/hubs';
 export type { Donation, DonationWithHub } from './repositories/donations';
+export type {
+  Reservation,
+  SeekerReservation,
+  PickupCandidate,
+  HubReservation,
+} from './repositories/reservations';
+export type { MatchCandidate, CandidateFilter } from './repositories/matching';

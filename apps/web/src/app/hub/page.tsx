@@ -15,6 +15,7 @@ export default async function HubPage() {
   const th = await getTranslations('hubHome');
   const ti = await getTranslations('hubInventory');
   const td = await getTranslations('hubDonations');
+  const tp = await getTranslations('pickup');
   const noHub = scope !== 'all' && scope.hubIds.length === 0;
   return (
     <div className="space-y-6">
@@ -26,6 +27,7 @@ export default async function HubPage() {
       ) : (
         <LinkCards
           links={[
+            { href: '/hub/pickup', title: tp('title'), body: th('pickupBody') },
             { href: '/hub/intake', title: ti('intake'), body: th('intakeBody') },
             { href: '/hub/inventory', title: ti('title'), body: th('inventoryBody') },
             { href: '/hub/donations', title: td('title'), body: th('donationsBody') },

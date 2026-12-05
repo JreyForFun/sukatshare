@@ -13,6 +13,7 @@ const e2eEnv: Record<string, string> = {
   BETTER_AUTH_SECRET: 'e2e-only-secret-not-for-production-0000000000',
   BETTER_AUTH_URL: BASE_URL,
   MEASUREMENT_KEY_V1: Buffer.alloc(32, 7).toString('base64'),
+  PICKUP_CODE_SECRET: 'e2e-pickup-secret-e2e-pickup-secret-0001',
   CRON_SECRET: 'e2e-cron-secret',
   STORAGE_DRIVER: 'local',
   UPLOAD_DIR: '../../.data/e2e-uploads',

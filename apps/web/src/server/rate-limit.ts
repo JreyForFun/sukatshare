@@ -12,3 +12,8 @@ export async function takeRateLimit(
   const results = await Promise.all(checks.map((c) => rateLimitRepo.consume(db, c.key, c.rule)));
   return results.every((r) => r.allowed);
 }
+
+/** True when the key has no budget left (does not consume). */
+export async function rateLimitExhausted(key: string, rule: RateLimitRule): Promise<boolean> {
+  return rateLimitRepo.isExhausted(await getDb(), key, rule);
+}

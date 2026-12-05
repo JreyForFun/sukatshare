@@ -76,12 +76,21 @@
       "photoTooLarge": "The photo is larger than 5 MB.",
       "photoType": "Use a JPEG, PNG or WebP photo.",
       "photoUnreadable": "We couldn’t read this photo. Try another one.",
-      "notEditable": "This item is reserved or collected, so it can’t be changed."
+      "notEditable": "This item is reserved or collected, so it can’t be changed.",
+      "reserveLimit": "You already have 3 items reserved. Pick one up or cancel one first.",
+      "unavailable": "Sorry, someone else just reserved this item.",
+      "pickupCodeFormat": "Enter the 6-character code, for example K7M2QX.",
+      "pickupNotFound": "No active reservation with this code at your hub. Check the code. The hold may have ended.",
+      "onboardingRequired": "Please finish setting up your profile before reserving."
     },
     "success": {
       "saved": "Saved.",
       "staffCreated": "Staff account created. Share the password with them privately.",
-      "pledged": "Thank you! The hub will expect your donation."
+      "pledged": "Thank you! The hub will expect your donation.",
+      "handedOver": "Item handed over. The seeker has been notified.",
+      "feedbackThanks": "Thank you! This helps us give better fit advice.",
+      "reservationCancelled": "Reservation cancelled. The item is available to others again.",
+      "noShowMarked": "Marked as not picked up. The item is available again."
     }
   },
   "auth": {
@@ -325,7 +334,8 @@
     "intakeBody": "Measure and add a donated item.",
     "inventoryBody": "See, edit or withdraw items.",
     "donationsBody": "Pledges from donors to your hub.",
-    "noHub": "You are not assigned to a hub yet. Ask an admin to add you."
+    "noHub": "You are not assigned to a hub yet. Ask an admin to add you.",
+    "pickupBody": "Hand over reserved items with a pickup code."
   },
   "intake": {
     "title": "Add an item",
@@ -528,5 +538,140 @@
     },
     "updated": "Last updated {date}",
     "privacy": "Only you can see these numbers. Hub staff and donors never see them."
+  },
+  "matches": {
+    "title": "My matches",
+    "intro": "Clothes in your size, best fit first. Each one says why it should fit.",
+    "audience": "Clothes for",
+    "allAudiences": "Everything",
+    "hub": "Hub",
+    "allHubs": "All hubs",
+    "apply": "Show",
+    "categories": "Clothing type",
+    "allCategories": "All",
+    "count": "{count, plural, one {# match} other {# matches}}",
+    "none": "Nothing in your size here yet. New donations arrive every week. Check again soon, or try another hub.",
+    "measureFirstTitle": "Measure yourself first",
+    "measureFirstBody": "We need your measurements to find clothes that fit. It takes two minutes and your photos stay on your phone.",
+    "measureNow": "Measure now",
+    "manual": "Or type in measurements from a tape measure",
+    "back": "Back to matches",
+    "howItFits": "How it fits you",
+    "pickupTitle": "Where to pick it up",
+    "hours": "Open: {hours}",
+    "details": "Details",
+    "sizeLabel": "Size on the label",
+    "condition": "Condition",
+    "audienceLabel": "Best for",
+    "style": "Cut",
+    "school": "School",
+    "gone": "This item is no longer available. Someone else may have reserved it.",
+    "reserve": "Reserve this item",
+    "reserving": "Reserving…",
+    "holdInfo": "We hold it for {hours} hours. You can have up to {max} reservations at a time.",
+    "measureForFit": "Measure yourself to see how this fits you.",
+    "detailTitle": "Item details",
+    "goneTitle": "No longer available"
+  },
+  "fit": {
+    "labels": {
+      "great": "Great fit",
+      "good": "Good fit",
+      "might": "Might fit",
+      "hidden": "Probably won’t fit"
+    },
+    "chest": {
+      "fits": "Chest fits well.",
+      "loose": "Chest is about {cm} cm roomy.",
+      "tight": "Chest may be about {cm} cm tight."
+    },
+    "shoulder": {
+      "fits": "Shoulders fit well.",
+      "loose": "Shoulders are about {cm} cm wide.",
+      "tight": "Shoulders may be about {cm} cm narrow."
+    },
+    "sleeve": {
+      "fits": "Sleeves are a good length.",
+      "loose": "Sleeves are about {cm} cm long.",
+      "tight": "Sleeves are about {cm} cm short."
+    },
+    "waist": {
+      "fits": "Waist fits well.",
+      "loose": "Waist is about {cm} cm loose.",
+      "tight": "Waist may be about {cm} cm tight."
+    },
+    "hip": {
+      "fits": "Hips fit well.",
+      "loose": "Hips are about {cm} cm roomy.",
+      "tight": "Hips may be about {cm} cm tight."
+    },
+    "inseam": {
+      "fits": "Leg length is right.",
+      "loose": "Legs are about {cm} cm long.",
+      "tight": "Legs are about {cm} cm short."
+    },
+    "tips": {
+      "room_to_grow": "Has room to grow.",
+      "roll_sleeves": "You can roll up the sleeves.",
+      "hem_pants": "The pants can be hemmed.",
+      "use_belt": "Wear it with a belt."
+    }
+  },
+  "reservations": {
+    "title": "My reservations",
+    "reserved": "Reserved! Show the code below at the hub to pick it up.",
+    "empty": "You have no reservations yet.",
+    "findMatches": "See my matches",
+    "active": "Ready for pickup",
+    "past": "Past reservations",
+    "until": "Pick up by {date}",
+    "codeLabel": "Pickup code",
+    "codeHint": "Show this code or the QR code to the hub staff.",
+    "qrLabel": "QR code of your pickup code",
+    "hours": "Open: {hours}",
+    "cancel": "Cancel reservation",
+    "cancelHint": "The item goes back to other seekers.",
+    "cancelConfirm": "Yes, cancel it",
+    "status": {
+      "active": "Ready for pickup",
+      "collected": "Picked up",
+      "expired": "Expired",
+      "cancelled": "Cancelled",
+      "no_show": "Not picked up"
+    },
+    "feedbackTitle": "Did it fit?",
+    "feedback": {
+      "fits": "It fits",
+      "too_small": "Too small",
+      "too_big": "Too big",
+      "other": "Something else"
+    },
+    "comment": "Anything else? (optional)",
+    "commentHint": "This helps us improve the fit advice. Please don’t include personal details.",
+    "sendFeedback": "Send",
+    "sending": "Sending…",
+    "feedbackGiven": "Thanks for telling us: {result}.",
+    "cancelling": "Cancelling…",
+    "codeUnavailable": "Your pickup code can’t be shown right now. Please try again later or ask the hub staff."
+  },
+  "pickup": {
+    "title": "Pickup",
+    "intro": "Enter the seeker’s 6-character code to hand over their item.",
+    "codeLabel": "Pickup code",
+    "codeHint": "Letters and numbers, for example K7M2QX.",
+    "find": "Find reservation",
+    "finding": "Finding…",
+    "found": "Reservation found",
+    "forSeeker": "For {name}",
+    "until": "Hold ends {date}",
+    "handOver": "Hand over item",
+    "handingOver": "Saving…",
+    "waiting": "Waiting for pickup",
+    "waitingEmpty": "No items are waiting for pickup.",
+    "overdue": "Hold has ended",
+    "noShow": "Mark as not picked up",
+    "noShowHint": "The item becomes available to other seekers again.",
+    "noShowConfirm": "Yes, mark as not picked up",
+    "unknownSeeker": "a deleted account"
   }
 }

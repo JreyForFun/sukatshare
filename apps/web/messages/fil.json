@@ -76,12 +76,21 @@
       "photoTooLarge": "Lampas sa 5 MB ang larawan.",
       "photoType": "Gumamit ng larawang JPEG, PNG o WebP.",
       "photoUnreadable": "Hindi namin mabasa ang larawang ito. Sumubok ng iba.",
-      "notEditable": "Naka-reserve o nakuha na ang item na ito, kaya hindi na ito mababago."
+      "notEditable": "Naka-reserve o nakuha na ang item na ito, kaya hindi na ito mababago.",
+      "reserveLimit": "May 3 item ka nang naka-reserba. Kunin o kanselahin muna ang isa.",
+      "unavailable": "Paumanhin, may ibang nakapag-reserba na ng item na ito.",
+      "pickupCodeFormat": "Ilagay ang 6 na karakter na code, halimbawa K7M2QX.",
+      "pickupNotFound": "Walang aktibong reserbasyon na may ganitong code sa hub mo. Suriin ang code. Baka tapos na ang pagtatabi.",
+      "onboardingRequired": "Tapusin muna ang pag-set up ng profile mo bago mag-reserba."
     },
     "success": {
       "saved": "Na-save.",
       "staffCreated": "Nagawa ang staff account. Ibigay nang pribado ang password sa kanila.",
-      "pledged": "Salamat! Aasahan ng hub ang iyong donasyon."
+      "pledged": "Salamat! Aasahan ng hub ang iyong donasyon.",
+      "handedOver": "Naibigay na ang item. Naabisuhan na ang naghahanap.",
+      "feedbackThanks": "Salamat! Nakakatulong ito para gumanda ang payo sa sukat.",
+      "reservationCancelled": "Kinansela ang reserbasyon. Available na ulit ang item sa iba.",
+      "noShowMarked": "Minarkahang hindi nakuha. Available na ulit ang item."
     }
   },
   "auth": {
@@ -325,7 +334,8 @@
     "intakeBody": "Sukatin at idagdag ang donasyong item.",
     "inventoryBody": "Tingnan, i-edit o alisin ang mga item.",
     "donationsBody": "Mga pangako ng donor sa iyong hub.",
-    "noHub": "Hindi ka pa naka-assign sa hub. Hilingin sa admin na idagdag ka."
+    "noHub": "Hindi ka pa naka-assign sa hub. Hilingin sa admin na idagdag ka.",
+    "pickupBody": "Ibigay ang mga naka-reserbang item gamit ang pickup code."
   },
   "intake": {
     "title": "Magdagdag ng item",
@@ -528,5 +538,140 @@
     },
     "updated": "Huling na-update {date}",
     "privacy": "Ikaw lang ang nakakakita ng mga numerong ito. Hindi ito nakikita ng hub staff at donor."
+  },
+  "matches": {
+    "title": "Mga tugma sa akin",
+    "intro": "Mga damit na kasya sa iyo, pinakaangkop muna. Bawat isa ay may paliwanag kung bakit kakasya.",
+    "audience": "Damit para sa",
+    "allAudiences": "Lahat",
+    "hub": "Hub",
+    "allHubs": "Lahat ng hub",
+    "apply": "Ipakita",
+    "categories": "Uri ng damit",
+    "allCategories": "Lahat",
+    "count": "{count, plural, one {# tugma} other {# tugma}}",
+    "none": "Wala pang kasya sa iyo rito. May bagong donasyon bawat linggo. Bumalik ulit, o subukan ang ibang hub.",
+    "measureFirstTitle": "Sukatin muna ang sarili",
+    "measureFirstBody": "Kailangan namin ang mga sukat mo para makahanap ng kasyang damit. Dalawang minuto lang, at nananatili sa telepono mo ang mga larawan.",
+    "measureNow": "Sukatin ngayon",
+    "manual": "O i-type ang mga sukat mula sa medida",
+    "back": "Bumalik sa mga tugma",
+    "howItFits": "Paano ito kakasya sa iyo",
+    "pickupTitle": "Saan ito kukunin",
+    "hours": "Bukas: {hours}",
+    "details": "Mga detalye",
+    "sizeLabel": "Sukat sa etiketa",
+    "condition": "Kondisyon",
+    "audienceLabel": "Bagay para sa",
+    "style": "Tabas",
+    "school": "Paaralan",
+    "gone": "Hindi na available ang item na ito. Baka may ibang nakapag-reserba na.",
+    "reserve": "I-reserba ang item na ito",
+    "reserving": "Nire-reserba…",
+    "holdInfo": "Itatabi namin ito nang {hours} oras. Hanggang {max} reserbasyon ang puwede nang sabay-sabay.",
+    "measureForFit": "Sukatin ang sarili para makita kung paano ito kakasya.",
+    "detailTitle": "Detalye ng item",
+    "goneTitle": "Hindi na available"
+  },
+  "fit": {
+    "labels": {
+      "great": "Napakaangkop",
+      "good": "Angkop",
+      "might": "Baka kumasya",
+      "hidden": "Malamang hindi kakasya"
+    },
+    "chest": {
+      "fits": "Kasya sa dibdib.",
+      "loose": "Maluwag sa dibdib nang mga {cm} cm.",
+      "tight": "Baka masikip sa dibdib nang mga {cm} cm."
+    },
+    "shoulder": {
+      "fits": "Kasya sa balikat.",
+      "loose": "Malapad sa balikat nang mga {cm} cm.",
+      "tight": "Baka makitid sa balikat nang mga {cm} cm."
+    },
+    "sleeve": {
+      "fits": "Tama ang haba ng manggas.",
+      "loose": "Mahaba ang manggas nang mga {cm} cm.",
+      "tight": "Maikli ang manggas nang mga {cm} cm."
+    },
+    "waist": {
+      "fits": "Kasya sa baywang.",
+      "loose": "Maluwag sa baywang nang mga {cm} cm.",
+      "tight": "Baka masikip sa baywang nang mga {cm} cm."
+    },
+    "hip": {
+      "fits": "Kasya sa balakang.",
+      "loose": "Maluwag sa balakang nang mga {cm} cm.",
+      "tight": "Baka masikip sa balakang nang mga {cm} cm."
+    },
+    "inseam": {
+      "fits": "Tama ang haba ng binti.",
+      "loose": "Mahaba ang binti nang mga {cm} cm.",
+      "tight": "Maikli ang binti nang mga {cm} cm."
+    },
+    "tips": {
+      "room_to_grow": "May puwang para sa paglaki.",
+      "roll_sleeves": "Puwedeng tupiin ang manggas.",
+      "hem_pants": "Puwedeng paikliin ang pantalon.",
+      "use_belt": "Gamitan ng sinturon."
+    }
+  },
+  "reservations": {
+    "title": "Mga reserbasyon ko",
+    "reserved": "Naka-reserba na! Ipakita ang code sa ibaba sa hub para makuha ito.",
+    "empty": "Wala ka pang reserbasyon.",
+    "findMatches": "Tingnan ang mga tugma",
+    "active": "Handa nang kunin",
+    "past": "Mga nakaraang reserbasyon",
+    "until": "Kunin bago {date}",
+    "codeLabel": "Pickup code",
+    "codeHint": "Ipakita ang code o ang QR code sa staff ng hub.",
+    "qrLabel": "QR code ng iyong pickup code",
+    "hours": "Bukas: {hours}",
+    "cancel": "Kanselahin ang reserbasyon",
+    "cancelHint": "Ibabalik ang item para sa ibang naghahanap.",
+    "cancelConfirm": "Oo, kanselahin",
+    "status": {
+      "active": "Handa nang kunin",
+      "collected": "Nakuha na",
+      "expired": "Nag-expire",
+      "cancelled": "Kinansela",
+      "no_show": "Hindi nakuha"
+    },
+    "feedbackTitle": "Kumasya ba?",
+    "feedback": {
+      "fits": "Kasya",
+      "too_small": "Masyadong maliit",
+      "too_big": "Masyadong malaki",
+      "other": "Iba pa"
+    },
+    "comment": "May iba pa ba? (opsyonal)",
+    "commentHint": "Nakakatulong ito para gumanda ang payo sa sukat. Huwag isama ang personal na detalye.",
+    "sendFeedback": "Ipadala",
+    "sending": "Ipinapadala…",
+    "feedbackGiven": "Salamat sa pagsabi: {result}.",
+    "cancelling": "Kinakansela…",
+    "codeUnavailable": "Hindi maipakita ang pickup code mo ngayon. Subukan ulit mamaya o magtanong sa staff ng hub."
+  },
+  "pickup": {
+    "title": "Pickup",
+    "intro": "Ilagay ang 6 na karakter na code ng naghahanap para ibigay ang item.",
+    "codeLabel": "Pickup code",
+    "codeHint": "Mga titik at numero, halimbawa K7M2QX.",
+    "find": "Hanapin ang reserbasyon",
+    "finding": "Hinahanap…",
+    "found": "Nakita ang reserbasyon",
+    "forSeeker": "Para kay {name}",
+    "until": "Hanggang {date}",
+    "handOver": "Ibigay ang item",
+    "handingOver": "Sine-save…",
+    "waiting": "Naghihintay makuha",
+    "waitingEmpty": "Walang item na naghihintay makuha.",
+    "overdue": "Tapos na ang pagtatabi",
+    "noShow": "Markahang hindi nakuha",
+    "noShowHint": "Magiging available ulit ang item para sa iba.",
+    "noShowConfirm": "Oo, markahang hindi nakuha",
+    "unknownSeeker": "isang na-delete na account"
   }
 }

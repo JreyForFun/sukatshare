@@ -141,6 +141,43 @@ Gate: lint, typecheck, tests (126 total, 54 measure), build OK. Coverage: 98.5% 
 - Phase 10: pin the model URL + SHA-256 in `fetch-models.mjs` (re-hash cached files, cap size, fail in CI/production instead of soft-failing).
 - Phase 9: prune older measurement sets (keep latest N) for data minimisation; refuse `E2E_FAKE_DETECTOR` when `NODE_ENV=production` and a deploy flag is set, and warn at startup; cross-dimension plausibility checks; read the segmentation mask only on capture (it is copied at ~10 Hz now); close the detector after leaving the camera steps; `/me/measurements` shows "empty" on a decrypt failure (show an error); body diagrams should be `aria-hidden` with tokens instead of hex; Save button uses `disabled` while pending; check fil-PH voice availability; component tests for the camera lifecycle; privacy e2e on the real MediaPipe path plus base64 markers and websocket checks.
 
+## Phase 7: Matching & reservations (done)
+- **Matches** (`/me/matches`): matchable items (available, or reserved with only overdue holds) in active hubs, ordered by intake date (deterministic, LIMIT 1000), then ranked by the fit engine with the seeker's uncertainty and room-to-grow.
+  - The audience filter defaults to the onboarding purpose (school -> uniforms, interview -> interview, work -> workwear). There is also a hub filter and category links with counts.
+  - Fit labels are text. Explanations come from the fit engine's message keys (new `fit` namespace).
+  - Seekers with no measurements get a "measure first" screen.
+- **Item page** (`/me/matches/[id]`): fit details, item details, hub address and hours, Reserve.
+- **Reserve:** requires a completed seeker profile. Limited to 20/day. The repo transaction locks the item, then the seeker row (`FOR NO KEY UPDATE`). Max 3 active holds, 72 h each. The partial unique index is the backstop, and only that index's 23505 is mapped to "unavailable".
+- **Pickup codes** are derived, not stored: `code = HMAC(PICKUP_CODE_SECRET, "code:"+reservationId)` mapped without bias onto the 31-character alphabet (6 characters). The DB keeps `HMAC(secret, "hash:"+code)`, so the seeker's page can always re-show the code and a DB leak alone reveals nothing. A QR code is drawn as SVG (`qrcode@1.5.4`).
+- **Staff pickup** (`/hub/pickup`):
+  - Lookup by code within the staff member's hubs. Hand-over re-verifies the code, never trusting the id alone.
+  - Limits: 60 lookups per 10 min, plus 20 misses per hour (checked before the lookup with a new read-only `rateLimitRepo.isExhausted`).
+  - Lookups and misses are audited without the code.
+  - A waiting list shows active holds. No-show is offered only once a hold has ended, and it notifies the seeker.
+- **Seeker actions:** cancel (20/day) and "Did it fit?" feedback (once, collected only, 30/day). All actions return form state, log DB errors and show localized messages. Audit failures never fail an action.
+- **Accessibility:** a shared `Announcer` (persistent status region plus focus target) for actions whose control disappears. `ConfirmAction` disclosure with the item name for screen readers. The "Reserved!" banner takes focus. Focus returns to the code field after a hand-over. `SubmitButton` now uses `aria-disabled` (stays focusable) and announces its pending label.
+- **Migration:** `0001_pickup_code_idx` adds a partial index on `pickup_code_hash` for active rows.
+- **Tests:**
+  - Unit/integration: 191 pass, including pickup-code unit tests, repo lifecycle tests, and the rate-limit peek test.
+  - Real-Postgres race tests (`phase7.pg.test.ts`, run when `PG_RACE_URL` is set, also wired into CI), 4 cases: 8 seekers racing for one item, one seeker reserving 5 at once (expect 3 wins), cancel racing collect, expiry racing reserve.
+  - E2E: 17/17, including `reserve-pickup.spec.ts`.
+- `instrumentation.ts` validates the auth, measurement and pickup secrets at server start.
+
+**Decisions / deviations**
+- The plan said "generate a code and store its hash". Codes are derived from the reservation id instead, so the seeker can view the code at any time without storing it.
+- **New required env var `PICKUP_CODE_SECRET`** (32+ characters, distinct from other secrets). It is set in the Playwright config and CI. I could not add it to `.env.example` (agent rule: never touch `.env*` files), so **the user must add it there**. Rotating it invalidates every active pickup code (documented here; key versioning is a roadmap item).
+- No-show is staff-only and only after the hold ends. Overdue holds stay `active` until a no-show or the expiry sweep. `expireAllDue` exists, but the scheduled sweep is Phase 8 (pg-boss); matching treats overdue holds as free in the meantime.
+- Excluded items (label "Probably won't fit") can still be opened and reserved by direct link. The seeker decides.
+
+**Review findings (fixed)**:
+- **HIGH:** expiry sweep had no batch-until-done helper; race test proved nothing on PGlite (now real Postgres); cancel/no-show/feedback lost focus and announced nothing; "Reserved!" banner not announced; a missing `PICKUP_CODE_SECRET` crashed the reservations page and actions; unhandled DB errors in actions.
+- **MEDIUM:** pickup-code guessing (miss limiter), lookups not audited, no-show before expiry and without notification, reserve without a profile, missing pickup-code index, the `FOR UPDATE` user lock blocking FK checks (now `NO KEY UPDATE`), non-deterministic candidate truncation, `as never` cast, untyped `category`, card titles not headings, duplicate page titles, no h1 on the "gone" page, unnamed repeated buttons, tab counts read without a unit, result count not announced, submit button dropping focus.
+- **LOW:** collect not guarding item status, a too-broad 23505 catch, `expireDue` counting query, unbounded code input, feedback errors on non-field paths, placeholder parity in plural messages.
+
+**Open (MEDIUM/LOW, carried forward)**
+- Phase 8: schedule `reservationsRepo.expireAllDue` in the worker (every 5-10 min); show notifications (`pickup.collected`, `reservation.no_show`); periodic reconcile of item status vs active holds.
+- Phase 9: paginate matches (all ranked items render now); mask seeker names on the waiting list (full name only after a code lookup) since seekers may be minors; key versioning for `PICKUP_CODE_SECRET`; split `MatchesPage`/`ReservationsPage` into components and extract a shared item-title helper; `<time dateTime>` for dates; QR quiet zone of 4 modules plus `forced-color-adjust: none`; stretched-link cards for 44 px targets; feedback radios `aria-invalid`; clear stale pickup results when the code changes; a distinct "decrypt failed" hint; drizzle `notExists` instead of raw SQL in `matchableCondition`; e2e for cancel, the limit, cross-hub codes and a wrong-but-well-formed code; drop `?reserved` from the URL after focusing.
+
 ## Pause note (2026-12-05, resolved)
 - User asked to pause after Phase 3. Phases 0-3 are committed.
 - **Next: Phase 4 (Auth, roles, consent).** `better-auth@1.7.29` is already added to `apps/web/package.json` and installed (committed separately as a chore). Its docs/types are in `node_modules/better-auth` (exports: `.`, `./adapters/drizzle`, `./next-js`, `./plugins`, `./client`, `./crypto`). Schema tables `user/session/account/verification` (with `role`, `locale`) and `rate_limits` already exist.

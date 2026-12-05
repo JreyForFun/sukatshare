@@ -36,6 +36,9 @@ export const reservations = pgTable(
     index().on(t.seekerId, t.status),
     index().on(t.status, t.expiresAt),
     index().on(t.itemId),
+    index('reservations_active_pickup_code')
+      .on(t.pickupCodeHash)
+      .where(sql`${t.status} = 'active'`),
     index().on(t.collectedBy),
     index('reservations_collected_at')
       .on(t.collectedAt)

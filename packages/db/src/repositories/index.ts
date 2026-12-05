@@ -7,3 +7,5 @@ export * as privacyRepo from './privacy';
 export * as rateLimitRepo from './rate-limit';
 export * as donationsRepo from './donations';
 export * as measurementsRepo from './measurements';
+export * as reservationsRepo from './reservations';
+export * as matchingRepo from './matching';

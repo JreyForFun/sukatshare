@@ -42,3 +42,13 @@ export async function consume(db: Db, key: string, rule: RateLimitRule): Promise
     retryAfter: allowed ? null : Math.max(1, Math.ceil(Number(row.retry_after))),
   };
 }
+
+/** Read-only check: true when `key` already used its whole budget in the current window. */
+export async function isExhausted(db: Db, key: string, rule: RateLimitRule): Promise<boolean> {
+  const win = sql`make_interval(secs => ${rule.window}::double precision)`;
+  const rows = await executeRows<{ count: number }>(
+    db,
+    sql`select count from rate_limits where key = ${key} and window_start > now() - ${win}`,
+  );
+  return Number(rows[0]?.count ?? 0) >= rule.max;
+}

@@ -168,13 +168,13 @@ Functions (all pure, unit-tested with synthetic masks):
 - **Gate**: standard gate + e2e + security-reviewer + a11y-architect
 
 ## Phase 7: Matching & reservations
-- [ ] Matches page: categories tabs, fit label badges, explanation lines, filters (audience, hub), empty state with a "measure first" CTA
-- [ ] Item detail: photo, condition, hub info, per-dim fit explanation
-- [ ] Reserve: transaction with row lock and partial unique index. Max 3 active reservations per seeker. Expires in 72 h. Generates a 6-character code (no ambiguous characters) and stores its hash. Shows the code + QR (qrcode lib) on a reservations page
-- [ ] Lazy expiry: queries treat `expires_at < now()` as expired. A cleanup function frees items
-- [ ] Staff pickup: enter or scan code -> verify hash -> mark collected (item collected, reservation collected, audit, notification)
-- [ ] Post-pickup feedback prompt ("Did it fit?") -> `fit_feedback`
-- [ ] Cancel reservation. No-show marking by staff
+- [x] Matches page: categories tabs, fit label badges, explanation lines, filters (audience, hub), empty state with a "measure first" CTA
+- [x] Item detail: photo, condition, hub info, per-dim fit explanation
+- [x] Reserve: transaction with row lock and partial unique index. Max 3 active reservations per seeker. Expires in 72 h. Generates a 6-character code (no ambiguous characters) and stores its hash. Shows the code + QR (qrcode lib) on a reservations page
+- [x] Lazy expiry: queries treat `expires_at < now()` as expired. A cleanup function frees items
+- [x] Staff pickup: enter or scan code -> verify hash -> mark collected (item collected, reservation collected, audit, notification)
+- [x] Post-pickup feedback prompt ("Did it fit?") -> `fit_feedback`
+- [x] Cancel reservation. No-show marking by staff
 - **E2E**: `reserve-pickup.spec.ts` (seeker with measurements sees a match, reserves, staff collects with the code, seeker gives feedback), plus a concurrency integration test (two reservations racing for one item -> one wins)
 - **Gate**: standard gate + e2e + security-reviewer + a11y-architect + database-reviewer
 

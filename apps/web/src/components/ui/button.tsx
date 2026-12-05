@@ -4,7 +4,7 @@ import type { ButtonHTMLAttributes } from 'react';
 import { cn } from '@/lib/utils';
 
 export const buttonVariants = cva(
-  'inline-flex min-h-touch min-w-touch items-center justify-center gap-2 rounded-lg px-4 text-base font-semibold no-underline transition-colors disabled:cursor-not-allowed disabled:opacity-60 hover:no-underline',
+  'inline-flex min-h-touch min-w-touch items-center justify-center gap-2 rounded-lg px-4 text-base font-semibold no-underline transition-colors disabled:cursor-not-allowed disabled:opacity-60 aria-disabled:cursor-not-allowed aria-disabled:opacity-60 hover:no-underline',
   {
     variants: {
       variant: {

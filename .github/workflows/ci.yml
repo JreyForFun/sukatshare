@@ -31,6 +31,7 @@ jobs:
       BETTER_AUTH_SECRET: ci-only-secret-not-for-production-000000000
       BETTER_AUTH_URL: http://localhost:3100
       MEASUREMENT_KEY_V1: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+      PICKUP_CODE_SECRET: ci-pickup-secret-ci-pickup-secret-000001
       CRON_SECRET: ci-cron-secret
       STORAGE_DRIVER: local
       UPLOAD_DIR: .data/uploads
@@ -46,6 +47,10 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm run db:migrate
+      - name: Reservation race tests (real Postgres)
+        run: npx vitest run packages/db/src/repositories/phase7.pg.test.ts
+        env:
+          PG_RACE_URL: postgres://sukatshare:sukatshare_dev@localhost:5433/sukatshare
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
       - uses: actions/upload-artifact@v4

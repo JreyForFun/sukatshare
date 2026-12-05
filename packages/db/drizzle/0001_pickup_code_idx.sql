@@ -1,0 +1,1 @@
+CREATE INDEX "reservations_active_pickup_code" ON "reservations" USING btree ("pickup_code_hash") WHERE "reservations"."status" = 'active';
