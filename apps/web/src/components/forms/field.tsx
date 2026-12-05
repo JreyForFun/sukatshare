@@ -1,4 +1,4 @@
-import type { InputHTMLAttributes, ReactNode } from 'react';
+import type { InputHTMLAttributes, ReactNode, Ref } from 'react';
 import { cn } from '@/lib/utils';
 
 export const inputClass =
@@ -9,6 +9,7 @@ interface FieldProps extends InputHTMLAttributes<HTMLInputElement> {
   label: string;
   hint?: ReactNode;
   error?: string;
+  ref?: Ref<HTMLInputElement>;
 }
 
 /** Labelled text input with hint and error wired through aria-describedby. */

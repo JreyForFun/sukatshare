@@ -19,6 +19,7 @@ const e2eEnv: Record<string, string> = {
   AUTH_SIGNIN_MAX: '50',
   AUTH_SIGNUP_MAX: '200',
   LOG_LEVEL: 'warn',
+  E2E_FAKE_DETECTOR: '1',
 };
 
 export default defineConfig({
@@ -32,7 +33,19 @@ export default defineConfig({
     baseURL: BASE_URL,
     trace: 'retain-on-failure',
   },
-  projects: [{ name: 'mobile-chromium', use: { ...devices['Pixel 7'] } }],
+  projects: [
+    {
+      name: 'mobile-chromium',
+      use: {
+        ...devices['Pixel 7'],
+        permissions: ['camera'],
+        // Chromium's built-in fake camera; the fake pose detector ignores its pixels.
+        launchOptions: {
+          args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'],
+        },
+      },
+    },
+  ],
   webServer: {
     // Requires a prior `npm run build`.
     command: `npm run start --workspace @sukatshare/web -- --port ${PORT}`,

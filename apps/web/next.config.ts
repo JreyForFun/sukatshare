@@ -20,7 +20,12 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   output: 'standalone',
-  transpilePackages: ['@sukatshare/shared', '@sukatshare/db'],
+  transpilePackages: [
+    '@sukatshare/shared',
+    '@sukatshare/db',
+    '@sukatshare/measure',
+    '@sukatshare/fit-engine',
+  ],
   serverExternalPackages: ['@electric-sql/pglite', 'pg', 'pino', 'sharp', '@aws-sdk/client-s3'],
   experimental: {
     // Garment photos are up to 5 MB; the action re-checks the size before processing.

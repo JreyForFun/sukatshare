@@ -163,6 +163,10 @@
       "privacy": {
         "title": "Privacy and my data",
         "body": "Download or delete your data."
+      },
+      "measurements": {
+        "title": "My measurements",
+        "body": "See or update your saved numbers."
       }
     }
   },
@@ -396,5 +400,133 @@
     "empty": "No pledges yet.",
     "markReceived": "Mark received",
     "items": "{count, plural, one {# item} other {# items}}"
+  },
+  "measure": {
+    "title": "Measure yourself",
+    "stepOf": "Step {current} of {total}",
+    "steps": {
+      "intro": "Before you start",
+      "height": "Your height",
+      "front": "Front photo",
+      "side": "Side photo",
+      "processing": "Measuring",
+      "review": "Check your measurements"
+    },
+    "promiseTitle": "Your photos stay on your phone",
+    "promiseBody": "Your phone works out your measurements by itself. The photos are never uploaded or saved. We only keep the numbers, and they are encrypted.",
+    "tipsTitle": "You will need",
+    "tips": {
+      "space": "About 2 metres of space and good light.",
+      "clothes": "Fitted clothes (not baggy), hair tied back.",
+      "phone": "Somewhere to stand your phone at waist height, or a helper."
+    },
+    "start": "Start",
+    "manualLink": "Or type in measurements from a tape measure",
+    "heightLabel": "Height (cm)",
+    "heightHint": "Stand against a wall without shoes. Your height lets us turn the photo into centimetres.",
+    "heightError": "Enter a height between 90 and 220 cm.",
+    "next": "Next",
+    "back": "Back",
+    "cameraIntroFront": "Stand facing the camera, whole body in view, arms slightly away from your body, feet a little apart.",
+    "cameraIntroSide": "Turn to your side, whole body in view, arms relaxed.",
+    "startCamera": "Turn on camera",
+    "stopCamera": "Turn off camera",
+    "capture": "Take measurement now",
+    "holdStill": "Hold still…",
+    "ready": "Good. Hold still.",
+    "captured": "Got it.",
+    "voiceOn": "Voice guidance on",
+    "loadingModel": "Getting the camera ready…",
+    "cameraDenied": "We couldn’t use the camera. You can choose photos from your gallery instead, or type in measurements.",
+    "modelFailed": "Camera measuring isn’t available on this phone. You can type in measurements from a tape measure instead.",
+    "galleryLabel": "Or choose a photo from your gallery",
+    "galleryHint": "The photo is processed on this phone and is not uploaded.",
+    "galleryNoPerson": "We couldn’t find a whole body in that photo. Try another one.",
+    "videoLabel": "Camera preview",
+    "issues": {
+      "step_back": "Step back so your whole body fits.",
+      "move_left": "Move a little to your left.",
+      "move_right": "Move a little to your right.",
+      "face_camera": "Face the camera.",
+      "turn_side": "Turn to your side.",
+      "arms_out": "Move your arms slightly away from your body.",
+      "feet_apart": "Stand with your feet a little apart.",
+      "no_person": "We can’t see you yet. Step into the picture."
+    },
+    "processingBody": "Working out your measurements on this phone…",
+    "errors": {
+      "invalid_input": "Something went wrong measuring. Please try again.",
+      "missing_landmark": "We couldn’t see your whole body. Please retake the photos.",
+      "no_body": "We couldn’t find your outline. Try better light and retake the photos.",
+      "bad_rows": "Your pose made measuring hard. Please stand straight and retake.",
+      "no_leg_gap": "Stand with your feet a little apart and retake the front photo.",
+      "implausible": "The results look wrong. Retake in fitted clothes, or type in measurements."
+    },
+    "retake": "Retake photos",
+    "reviewIntro": "These are estimates. Check them with a tape measure if you can, and correct any that look wrong.",
+    "range": "about {low}–{high} cm",
+    "tapeGuide": "How to measure with a tape",
+    "save": "Save measurements",
+    "saving": "Saving…",
+    "saveErrors": {
+      "invalid": "Some values are outside the expected range. Please check them.",
+      "rateLimited": "You’ve saved many times today. Please try again tomorrow.",
+      "saveFailed": "We couldn’t save. Please try again."
+    },
+    "dims": {
+      "height": {
+        "label": "Height",
+        "how": "Stand straight against a wall without shoes. Mark the top of your head and measure from the floor."
+      },
+      "chest": {
+        "label": "Chest",
+        "how": "Around the fullest part of the chest, under the arms. Keep the tape level and breathe normally."
+      },
+      "waist": {
+        "label": "Waist",
+        "how": "Around the narrowest part of your middle, usually just above the belly button."
+      },
+      "hip": {
+        "label": "Hips",
+        "how": "Around the widest part of the hips and seat, feet together."
+      },
+      "shoulder": {
+        "label": "Shoulder width",
+        "how": "Across the back, from the edge of one shoulder to the other."
+      },
+      "arm": {
+        "label": "Arm length",
+        "how": "From the edge of the shoulder, over a slightly bent elbow, to the wrist bone."
+      },
+      "inseam": {
+        "label": "Inseam",
+        "how": "Inside of the leg, from the crotch down to the floor, without shoes."
+      }
+    },
+    "diagramLabel": "Diagram showing where to measure {dim}",
+    "manualTitle": "Type in your measurements",
+    "manualIntro": "Use a soft tape measure. Ask someone to help if you can.",
+    "cm": "cm",
+    "rangeError": "Enter a value between {min} and {max} cm.",
+    "countdown": "Hold still… {seconds}",
+    "readyManual": "Good. Tap “Take measurement now”.",
+    "noPoseYet": "We can’t see a clear pose yet. Follow the prompt above, then try again.",
+    "voiceHint": "Turn this off if you use a screen reader.",
+    "autoCapture": "Take the measurement automatically after a 3-second countdown",
+    "cameraUnavailable": "We couldn’t start the camera. You can choose a photo from your gallery instead, or type in measurements."
+  },
+  "measurements": {
+    "title": "My measurements",
+    "saved": "Saved. We will use these to find clothes that fit.",
+    "empty": "You haven’t measured yet.",
+    "measureNow": "Measure now",
+    "remeasure": "Measure again",
+    "method": {
+      "camera": "From photos (estimate)",
+      "manual": "Typed in",
+      "mixed": "Photos and typed in"
+    },
+    "updated": "Last updated {date}",
+    "privacy": "Only you can see these numbers. Hub staff and donors never see them."
   }
 }

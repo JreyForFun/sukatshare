@@ -157,13 +157,13 @@ Functions (all pure, unit-tested with synthetic masks):
 - **Gate**: standard gate + e2e + security-reviewer
 
 ## Phase 6: Measurement UI
-- [ ] `scripts/fetch-models.mjs` downloads the pose_landmarker_lite `.task` file into `apps/web/public/models/` (resolve the current official URL from the MediaPipe docs, log its size). Copy the tasks-vision wasm into `public/mediapipe/`. Wire into `postinstall`/`predev`/`prebuild`
-- [ ] `/me/measure` wizard (client): intro + privacy promise -> height input -> front capture (live camera, pose check loop, voice prompts via SpeechSynthesis in the current locale, auto-capture when the pose is stable for 1.5 s, or a manual button) -> side capture -> processing -> review screen with ranges and editable values (tape-measure guide per dim) -> save
-- [ ] Photo-from-gallery option, processed locally the same way
-- [ ] Pose detector behind a `PoseDetector` interface with a test double injected via a query flag only in non-production builds (for e2e)
-- [ ] Manual entry page with diagrams
-- [ ] Server action `saveMeasurements` validates with zod, encrypts with AES-256-GCM (`MEASUREMENT_KEY_V1`, base64 32 bytes), and stores the ciphertext
-- [ ] Guarantee: image data is never sent. Canvas and ImageBitmap stay in memory and are released after processing
+- [x] `scripts/fetch-models.mjs` downloads the pose_landmarker_lite `.task` file into `apps/web/public/models/` (resolve the current official URL from the MediaPipe docs, log its size). Copy the tasks-vision wasm into `public/mediapipe/`. Wire into `postinstall`/`predev`/`prebuild`
+- [x] `/me/measure` wizard (client): intro + privacy promise -> height input -> front capture (live camera, pose check loop, voice prompts via SpeechSynthesis in the current locale, auto-capture when the pose is stable for 1.5 s, or a manual button) -> side capture -> processing -> review screen with ranges and editable values (tape-measure guide per dim) -> save
+- [x] Photo-from-gallery option, processed locally the same way
+- [x] Pose detector behind a `PoseDetector` interface with a test double injected via a query flag only in non-production builds (for e2e)
+- [x] Manual entry page with diagrams
+- [x] Server action `saveMeasurements` validates with zod, encrypts with AES-256-GCM (`MEASUREMENT_KEY_V1`, base64 32 bytes), and stores the ciphertext
+- [x] Guarantee: image data is never sent. Canvas and ImageBitmap stay in memory and are released after processing
 - **E2E**: `measure.spec.ts` (fake detector -> review -> save -> values shown), `privacy-no-upload.spec.ts` (record all network requests during measurement and assert none carry image payloads or the `image/*` content type)
 - **Gate**: standard gate + e2e + security-reviewer + a11y-architect
 

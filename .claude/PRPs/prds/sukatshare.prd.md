@@ -171,7 +171,7 @@ Hub flow: staff logs in -> "Intake item" -> category -> guided flat measurements
 | 3 | Measurement math | Pure geometry from landmarks + masks, TDD | complete | with 2 | 1 | build plan |
 | 4 | Auth, roles, consent | Better Auth, roles, profiles, guardian consent, privacy (export/delete) | complete | - | 1 | build plan |
 | 5 | Hubs & inventory | Hub management, guided garment intake, photos, item lifecycle | complete | with 6 | 4 | build plan |
-| 6 | Measurement UI | Camera capture, MediaPipe, voice guidance, review/manual entry, encrypted save | pending | with 5 | 3, 4 | build plan |
+| 6 | Measurement UI | Camera capture, MediaPipe, voice guidance, review/manual entry, encrypted save | complete | with 5 | 3, 4 | build plan |
 | 7 | Matching & reservations | Matches, reserve, pickup code, staff collection, fit feedback | pending | - | 2, 5, 6 | build plan |
 | 8 | Impact, admin, worker | Dashboards, public impact page, audit viewer, pg-boss jobs | pending | - | 7 | build plan |
 | 9 | Hardening | Security review, a11y audit, performance, full e2e, code review | pending | - | 8 | build plan |

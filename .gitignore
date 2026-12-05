@@ -33,3 +33,7 @@ Thumbs.db
 # logs
 *.log
 npm-debug.log*
+
+# fetched at build time (scripts/fetch-models.mjs)
+apps/web/public/models/
+apps/web/public/mediapipe/

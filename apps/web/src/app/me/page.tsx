@@ -15,6 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
 const LINKS: Record<Role, readonly { href: string; key: string }[]> = {
   seeker: [
     { href: '/me/measure', key: 'measure' },
+    { href: '/me/measurements', key: 'measurements' },
     { href: '/me/matches', key: 'matches' },
     { href: '/me/reservations', key: 'reservations' },
   ],

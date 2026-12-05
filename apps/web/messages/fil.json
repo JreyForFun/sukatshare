@@ -163,6 +163,10 @@
       "privacy": {
         "title": "Privacy at aking data",
         "body": "I-download o burahin ang iyong data."
+      },
+      "measurements": {
+        "title": "Aking sukat",
+        "body": "Tingnan o i-update ang iyong naka-save na numero."
       }
     }
   },
@@ -396,5 +400,133 @@
     "empty": "Wala pang pangako.",
     "markReceived": "Markahang natanggap",
     "items": "{count, plural, one {# item} other {# na item}}"
+  },
+  "measure": {
+    "title": "Sukatin ang sarili",
+    "stepOf": "Hakbang {current} sa {total}",
+    "steps": {
+      "intro": "Bago magsimula",
+      "height": "Iyong tangkad",
+      "front": "Larawan sa harap",
+      "side": "Larawan sa gilid",
+      "processing": "Sinusukat",
+      "review": "Suriin ang iyong sukat"
+    },
+    "promiseTitle": "Sa phone mo lang ang mga larawan",
+    "promiseBody": "Ang phone mo mismo ang kukuwenta ng iyong sukat. Hindi ina-upload o sine-save ang mga larawan. Numero lang ang itinatago namin, at naka-encrypt ito.",
+    "tipsTitle": "Kakailanganin mo",
+    "tips": {
+      "space": "Mga 2 metrong espasyo at maliwanag na ilaw.",
+      "clothes": "Hapit na damit (hindi maluwag), nakatali ang buhok.",
+      "phone": "Mapagpapatungan ng phone na kapantay ng baywang, o isang katulong."
+    },
+    "start": "Magsimula",
+    "manualLink": "O i-type ang sukat mula sa tape measure",
+    "heightLabel": "Tangkad (cm)",
+    "heightHint": "Tumayo sa pader nang walang sapatos. Gagamitin ang tangkad para gawing sentimetro ang larawan.",
+    "heightError": "Maglagay ng tangkad mula 90 hanggang 220 cm.",
+    "next": "Susunod",
+    "back": "Bumalik",
+    "cameraIntroFront": "Humarap sa camera, kita ang buong katawan, bahagyang nakalayo ang braso sa katawan, bahagyang magkahiwalay ang paa.",
+    "cameraIntroSide": "Tumagilid, kita ang buong katawan, relaks ang braso.",
+    "startCamera": "Buksan ang camera",
+    "stopCamera": "Isara ang camera",
+    "capture": "Sukatin na ngayon",
+    "holdStill": "Huwag gumalaw…",
+    "ready": "Ayos. Huwag gumalaw.",
+    "captured": "Nakuha na.",
+    "voiceOn": "Gabay na boses",
+    "loadingModel": "Inihahanda ang camera…",
+    "cameraDenied": "Hindi magamit ang camera. Puwede kang pumili ng larawan sa gallery, o i-type ang sukat.",
+    "modelFailed": "Hindi available ang pagsukat gamit ang camera sa teleponong ito. Puwede mong i-type ang mga sukat mula sa medida.",
+    "galleryLabel": "O pumili ng larawan sa gallery",
+    "galleryHint": "Sa phone na ito pinoproseso ang larawan at hindi ito ina-upload.",
+    "galleryNoPerson": "Walang makitang buong katawan sa larawang iyon. Sumubok ng iba.",
+    "videoLabel": "Preview ng camera",
+    "issues": {
+      "step_back": "Umatras para kita ang buong katawan.",
+      "move_left": "Umusog nang kaunti pakaliwa.",
+      "move_right": "Umusog nang kaunti pakanan.",
+      "face_camera": "Humarap sa camera.",
+      "turn_side": "Tumagilid.",
+      "arms_out": "Ilayo nang kaunti ang braso sa katawan.",
+      "feet_apart": "Paghiwalayin nang kaunti ang paa.",
+      "no_person": "Hindi ka pa namin makita. Pumasok sa larawan."
+    },
+    "processingBody": "Kinukuwenta ang iyong sukat sa phone na ito…",
+    "errors": {
+      "invalid_input": "May mali sa pagsukat. Pakisubukang muli.",
+      "missing_landmark": "Hindi namin makita ang buong katawan mo. Pakiulit ang mga larawan.",
+      "no_body": "Hindi makita ang iyong hugis. Humanap ng mas maliwanag na ilaw at ulitin.",
+      "bad_rows": "Nahirapan sa pagsukat dahil sa iyong tindig. Tumayo nang tuwid at ulitin.",
+      "no_leg_gap": "Paghiwalayin nang kaunti ang paa at ulitin ang larawan sa harap.",
+      "implausible": "Mukhang mali ang resulta. Ulitin nang hapit ang damit, o i-type ang sukat."
+    },
+    "retake": "Ulitin ang mga larawan",
+    "reviewIntro": "Tantiya lang ang mga ito. Suriin gamit ang tape measure kung kaya, at itama ang mukhang mali.",
+    "range": "mga {low}–{high} cm",
+    "tapeGuide": "Paano sukatin gamit ang tape",
+    "save": "I-save ang sukat",
+    "saving": "Sine-save…",
+    "saveErrors": {
+      "invalid": "May mga value na labas sa inaasahang saklaw. Pakisuri.",
+      "rateLimited": "Marami ka nang na-save ngayong araw. Subukang muli bukas.",
+      "saveFailed": "Hindi ma-save. Pakisubukang muli."
+    },
+    "dims": {
+      "height": {
+        "label": "Tangkad",
+        "how": "Tumayo nang tuwid sa pader nang walang sapatos. Markahan ang tuktok ng ulo at sukatin mula sa sahig."
+      },
+      "chest": {
+        "label": "Dibdib",
+        "how": "Paikot sa pinakamalapad na bahagi ng dibdib, sa ilalim ng kili-kili. Panatilihing pantay ang tape at huminga nang normal."
+      },
+      "waist": {
+        "label": "Baywang",
+        "how": "Paikot sa pinakamaliit na bahagi ng gitna, karaniwang sa itaas ng pusod."
+      },
+      "hip": {
+        "label": "Balakang",
+        "how": "Paikot sa pinakamalapad na bahagi ng balakang at puwit, magkadikit ang paa."
+      },
+      "shoulder": {
+        "label": "Lapad ng balikat",
+        "how": "Sa likod, mula sa gilid ng isang balikat hanggang sa kabila."
+      },
+      "arm": {
+        "label": "Haba ng braso",
+        "how": "Mula sa gilid ng balikat, sa bahagyang nakabaluktot na siko, hanggang sa buto ng pulso."
+      },
+      "inseam": {
+        "label": "Inseam",
+        "how": "Sa loob ng binti, mula sa singit pababa sa sahig, nang walang sapatos."
+      }
+    },
+    "diagramLabel": "Larawang nagpapakita kung saan susukatin ang {dim}",
+    "manualTitle": "I-type ang iyong sukat",
+    "manualIntro": "Gumamit ng malambot na tape measure. Magpatulong kung kaya.",
+    "cm": "cm",
+    "rangeError": "Maglagay ng value mula {min} hanggang {max} cm.",
+    "countdown": "Huwag gumalaw… {seconds}",
+    "readyManual": "Ayos. Pindutin ang “Sukatin na ngayon”.",
+    "noPoseYet": "Hindi pa malinaw ang tindig mo. Sundin ang gabay sa itaas, saka subukan ulit.",
+    "voiceHint": "I-off ito kung gumagamit ka ng screen reader.",
+    "autoCapture": "Kusang kunin ang sukat pagkatapos ng 3 segundong pagbilang",
+    "cameraUnavailable": "Hindi namin mabuksan ang camera. Puwede kang pumili ng larawan mula sa gallery, o i-type ang mga sukat."
+  },
+  "measurements": {
+    "title": "Aking sukat",
+    "saved": "Na-save. Gagamitin namin ito para humanap ng damit na kasya.",
+    "empty": "Hindi ka pa nakakapagsukat.",
+    "measureNow": "Magsukat na",
+    "remeasure": "Magsukat muli",
+    "method": {
+      "camera": "Mula sa larawan (tantiya)",
+      "manual": "Tinype",
+      "mixed": "Larawan at tinype"
+    },
+    "updated": "Huling na-update {date}",
+    "privacy": "Ikaw lang ang nakakakita ng mga numerong ito. Hindi ito nakikita ng hub staff at donor."
   }
 }
