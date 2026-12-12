@@ -112,7 +112,7 @@ Note: Supabase pauses free projects after a week with no activity. If photos sto
    Tip: you can paste several `KEY=value` lines at once into the first Key box.
 
 5. Click **Deploy** and wait for "Congratulations" (about 3–5 minutes). The build downloads the MediaPipe pose model so phones load it from your own site.
-6. Put the functions next to the database: **Settings** → **Functions** → **Function Region** → **Singapore (sin1)** → Save. Then **Deployments** → the latest one → **⋯** → **Redeploy**. Without this, every page makes several round trips from the US to Singapore.
+6. Functions run in Singapore (`sin1`), next to the database, because `apps/web/vercel.json` sets `"regions": ["sin1"]`. Nothing to click. (Without it, every page would make several round trips from the US to Singapore.)
 7. Check the real address under **Settings** → **Domains**. If it is not exactly what you put in `BETTER_AUTH_URL` (Vercel adds a suffix when a name is taken), fix `BETTER_AUTH_URL` under **Settings** → **Environment Variables** and redeploy.
 
 ## Step 7. Check it works
