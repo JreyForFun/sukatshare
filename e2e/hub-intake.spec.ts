@@ -38,17 +38,25 @@ test('staff intake a polo with measurements and a photo, then see it in inventor
   await page.getByLabel('School name (for uniforms)').fill('Naga Central School');
   await page.getByRole('button', { name: 'Next' }).click();
 
-  // Step 4: photo (processed server-side: EXIF stripped, resized, webp).
+  // Step 4: photo. A phone-sized photo over 5 MB is shrunk in the browser (so it fits the
+  // upload limit), then processed server-side: EXIF stripped, resized, webp.
   const jpeg = await sharp({
-    create: { width: 1600, height: 1200, channels: 3, background: '#e2e8f0' },
+    create: {
+      width: 4000,
+      height: 3000,
+      channels: 3,
+      noise: { type: 'gaussian', mean: 128, sigma: 50 },
+    },
   })
-    .jpeg()
+    .jpeg({ quality: 95 })
     .toBuffer();
-  await page.getByLabel('Photo of the item (optional)').setInputFiles({
-    name: 'polo.jpg',
-    mimeType: 'image/jpeg',
-    buffer: jpeg,
-  });
+  expect(jpeg.length).toBeGreaterThan(5 * 1024 * 1024);
+  const photoInput = page.getByLabel('Photo of the item (optional)');
+  await photoInput.setInputFiles({ name: 'polo.jpg', mimeType: 'image/jpeg', buffer: jpeg });
+  await expect
+    .poll(() => photoInput.evaluate((el: HTMLInputElement) => el.files?.[0]?.size ?? 0))
+    .toBeLessThan(2 * 1024 * 1024);
+  await expect(page.getByText('The photo is larger than 5 MB.')).toHaveCount(0);
   await page.getByRole('button', { name: 'Next' }).click();
 
   // Step 5: review and save.
