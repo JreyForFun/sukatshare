@@ -116,6 +116,26 @@ All demo accounts use the password `sukatshare-demo`. Set `DEMO_PASSWORD` before
 
 The seed is all-or-nothing and does nothing if demo hubs already exist.
 
+### Live demo on phones (same Wi-Fi)
+
+Phone browsers only allow the camera on HTTPS pages, and `npm run dev` is plain HTTP. To demo the measurement flow on real phones from your laptop:
+
+```bash
+npm run build
+npm run demo:https            # options: -- --port 8443 --host 192.168.1.20
+```
+
+It starts the built app behind HTTPS on your Wi-Fi address and prints the link to open on the phones, for example `https://192.168.1.20:8443`.
+
+- **Certificate warning:** the certificate is made on your laptop, so each phone shows a warning once. Tap **Advanced**, then **Proceed**.
+- **Sign-in settings:** `BETTER_AUTH_URL` and `TRUST_PROXY` are set for you. The other variables come from your shell, as for `npm run start`.
+- **Phones can't connect?**
+  - Allow Node.js on **Private** networks when Windows Firewall asks.
+  - Venue Wi-Fi often blocks devices from reaching each other. Turn on a phone hotspot and connect the laptop and the other phones to it.
+- **Photos stay on the phones:** body photos still never leave the phone. Only measurement numbers reach your laptop.
+
+The deployed site ([docs/deploy.md](docs/deploy.md)) already has real HTTPS. Use this when you have no deployment, or as a backup if the venue's internet fails.
+
 ## Environment variables
 
 | Variable                             | Required               | Notes                                                                                                                          |
@@ -133,7 +153,7 @@ The seed is all-or-nothing and does nothing if demo hubs already exist.
 | `AUTH_SIGNIN_MAX`, `AUTH_SIGNUP_MAX` | no                     | Rate limits (default 5 per minute and 10 per hour)                                                                             |
 | `LOG_LEVEL`                          | no                     | pino level, default `info`                                                                                                     |
 
-See [docs/deploy.md](docs/deploy.md) for hosting.
+See [docs/deploy.md](docs/deploy.md) for a step-by-step free deployment (Vercel, Neon, Supabase Storage, GitHub Actions).
 
 ## Scripts
 
@@ -146,6 +166,7 @@ See [docs/deploy.md](docs/deploy.md) for hosting.
 | `npm run test:coverage`                  | Same, with coverage                                                                           |
 | `npm run test:e2e`                       | Resets the e2e database and runs Playwright. Needs `npm run build` and Docker Postgres first. |
 | `npm run db:migrate` / `npm run db:seed` | Apply migrations / load demo data                                                             |
+| `npm run demo:https`                     | Serve the built app over HTTPS on your Wi-Fi, so phones can use the camera in a live demo     |
 | `node scripts/screenshots.mjs`           | Capture key screens into `docs/screenshots/` (needs a running, seeded app)                    |
 
 ## Testing
@@ -169,7 +190,7 @@ See [docs/deploy.md](docs/deploy.md) for hosting.
 
 - [Demo video script](docs/demo-video-script.md)
 - [Devpost submission](docs/devpost-submission.md)
-- [Deploy guide](docs/deploy.md)
+- [Deploy guide (free)](docs/deploy.md)
 - [Calibration protocol](docs/calibration.md)
 
 ## License

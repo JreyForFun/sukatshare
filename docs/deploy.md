@@ -1,70 +1,170 @@
-# Deploying SukatShare
+# Deploying SukatShare for free
 
-Deploying is a manual step for you: these paths need accounts with the hosting providers. Both paths use the same environment variables (see the README table). Generate fresh secrets for production. Never reuse e2e, CI or demo values, and never run `npm run db:seed` against production.
+This guide puts SukatShare online with free plans only. No credit card is needed.
 
-## Production environment checklist
+| Piece          | Service                               | Free plan (check the pricing pages, they change)                           |
+| -------------- | ------------------------------------- | -------------------------------------------------------------------------- |
+| Web app        | [Vercel](https://vercel.com) Hobby    | Free for non-commercial projects, HTTPS included                           |
+| Database       | [Neon](https://neon.com) Free         | Postgres 17, about 0.5–1 GB, sleeps after 5 minutes idle and wakes in ~1 s |
+| Garment photos | [Supabase](https://supabase.com) Free | 1 GB file storage with an S3-compatible API                                |
+| Background job | GitHub Actions                        | Free on public repositories (2,000 minutes a month on private ones)        |
 
-| Variable                                                                            | Value                                                                                                                                        |
-| ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `DEPLOY_ENV`                                                                        | `production`. Enables boot checks that refuse test-looking secrets, a weak measurement key, `E2E_FAKE_DETECTOR`, and an unset `TRUST_PROXY`. |
-| `DATABASE_URL`                                                                      | Managed Postgres connection string, with SSL                                                                                                 |
-| `BETTER_AUTH_SECRET`                                                                | `openssl rand -hex 32`                                                                                                                       |
-| `BETTER_AUTH_URL`                                                                   | `https://your-domain`                                                                                                                        |
-| `MEASUREMENT_KEY_V1`                                                                | `openssl rand -base64 32`. **Back it up.** Losing it makes every stored measurement unreadable.                                              |
-| `PICKUP_CODE_SECRET`                                                                | `openssl rand -hex 32`. Changing it invalidates the codes of active reservations.                                                            |
-| `CRON_SECRET`                                                                       | `openssl rand -hex 32` (only needed if you use the cron route)                                                                               |
-| `TRUST_PROXY`                                                                       | `1` on Vercel, Render or Fly (they set `X-Forwarded-For`). `0` if the app is exposed directly.                                               |
-| `STORAGE_DRIVER`                                                                    | `s3` for serverless hosts. `local` only with a persistent disk.                                                                              |
-| `S3_BUCKET`, `S3_REGION`, `S3_ENDPOINT`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | When `STORAGE_DRIVER=s3`                                                                                                                     |
-| `LOG_LEVEL`                                                                         | `info`                                                                                                                                       |
+It takes about 45 minutes. You only do this once; after that every `git push` to `main` redeploys.
 
-Do not set `E2E_FAKE_DETECTOR` in production.
+> Why not Cloudflare R2 for photos? It also works (set the same `S3_*` variables), but it may ask for a card before you can make a bucket. Supabase does not.
 
-Run migrations once per release, before the new version takes traffic:
+Keep a notes file or password manager open: you will copy several values between sites.
 
-```bash
-DATABASE_URL=... npm run db:migrate
+---
+
+## Step 1. Push the code to GitHub
+
+In a terminal in the project folder:
+
+```powershell
+git push -u origin main
 ```
 
-## Path A: Vercel + Neon + Cloudflare R2
+Open `https://github.com/JreyForFun/sukatshare` and check the files are there. Making the repository **public** keeps GitHub Actions free without limits (Settings → General → Danger Zone → Change visibility). Hackathons usually ask for a public repo anyway.
 
-1. **Database:** create a Neon project (Postgres 17) and copy the pooled connection string into `DATABASE_URL`.
-2. **Photos:** create a Cloudflare R2 bucket and an API token with read and write access to that bucket.
-   - `S3_ENDPOINT` = `https://<account-id>.r2.cloudflarestorage.com`
-   - `S3_REGION` = `auto`
-3. **Web app:** import the repository into Vercel.
-   - Root directory: `apps/web`. Framework: Next.js.
-   - Install command: `npm ci` (run at the repository root, which Vercel detects for npm workspaces).
-   - Build command: `npm run build`. Its prebuild step copies the MediaPipe model and WASM into `public/` so they're served from your own origin.
-   - Add every variable from the checklist.
-4. **Background jobs:** Vercel has no long-running worker, so use the cron route.
-   - Add a Vercel Cron job (or any external scheduler) that calls `POST https://your-domain/api/cron/expire` every 10 minutes with the header `Authorization: Bearer $CRON_SECRET`.
-   - That call expires overdue holds and sends pickup reminders.
-   - Daily impact snapshots need the worker (Path B), but they're optional: the dashboards query live data.
-5. **Migrate:** run `npm run db:migrate` from your machine with the Neon `DATABASE_URL`.
+## Step 2. Make your production secrets
 
-## Path B: Docker on Render or Fly.io
+Run this once in PowerShell and save the four lines somewhere safe:
 
-The web app builds as a Next.js standalone server (`output: 'standalone'`).
+```powershell
+node -e "const c=require('crypto');for(const n of ['BETTER_AUTH_SECRET','PICKUP_CODE_SECRET','CRON_SECRET'])console.log(n+'='+c.randomBytes(32).toString('hex'));console.log('MEASUREMENT_KEY_V1='+c.randomBytes(32).toString('base64'))"
+```
 
-1. **Database:** a managed Postgres (Render Postgres, Fly Postgres or Neon).
-2. **Web service:**
-   - Build: `npm ci && npm run build`
-   - Start: `node apps/web/.next/standalone/apps/web/server.js` (with `PORT` set by the platform)
-   - Copy `apps/web/.next/static` and `apps/web/public` next to the standalone server, the usual Next.js standalone step.
-   - Or use a Dockerfile: a `node:22` base, `npm ci`, `npm run build`, then copy `.next/standalone`, `.next/static` and `public` into the runtime image.
-3. **Worker service** (same repository, second service):
-   - Start: `npm run start --workspace @sukatshare/worker`.
-   - Needs `DATABASE_URL` and `LOG_LEVEL`.
-   - It schedules: expire holds every 10 minutes, reminders every 15 minutes, and an impact snapshot daily at 01:00 Asia/Manila.
-   - It shuts down gracefully on SIGTERM.
-4. **Photos:** a persistent disk with `STORAGE_DRIVER=local` and `UPLOAD_DIR=/data/uploads`, or S3/R2 as in Path A.
-5. **Migrate:** run `npm run db:migrate` as a release command or a pre-deploy job.
+- **Back up `MEASUREMENT_KEY_V1`.** If you lose it, every saved measurement becomes unreadable.
+- Never reuse the e2e, CI or demo values. The app refuses to start in production if a secret looks like a test value.
 
-## After deploying
+## Step 3. Database (Neon)
 
-- Visit `/api/health`. It should return `{"status":"ok","db":true}`.
-- Sign up, then promote the first admin directly in the database:
-  `update "user" set role = 'admin' where email = 'you@example.org';`
-- Create hubs and staff accounts from `/admin`.
-- Check that response headers include a CSP and HSTS, and that `/impact` loads.
+1. Go to [neon.com](https://neon.com), click **Sign up**, and continue with GitHub.
+2. Create a project:
+   - Name: `sukatshare`
+   - Postgres version: **17**
+   - Region: **AWS Asia Pacific (Singapore)** (closest to the Philippines)
+3. On the project dashboard click **Connect**. You need two connection strings:
+   - With **Connection pooling ON**: save it as `DATABASE_URL` (for Vercel).
+   - With **Connection pooling OFF** (the "direct" one): save it as `MIGRATE_URL` (for Step 4 only).
+
+   Both look like `postgresql://user:password@ep-....neon.tech/neondb?sslmode=require...`.
+
+## Step 4. Create the tables
+
+From the project folder on your computer, with the **direct** string from Step 3:
+
+```powershell
+$env:DATABASE_URL = "paste the direct (pooling OFF) string here"
+npm run db:migrate
+Remove-Item Env:DATABASE_URL
+```
+
+You should see the migrations apply with no error. If it fails with a `channel_binding` error, delete `&channel_binding=require` from the end of the string and try again.
+
+## Step 5. Photo storage (Supabase)
+
+1. Go to [supabase.com](https://supabase.com), click **Start your project**, and continue with GitHub.
+2. **New project**:
+   - Name: `sukatshare-photos`
+   - Database password: let it generate one (the app doesn't use Supabase's database)
+   - Region: **Southeast Asia (Singapore)**
+3. Left menu → **Storage** → **New bucket**:
+   - Name: `garment-photos`
+   - Leave **Public bucket OFF**. The app serves photos itself, so the bucket stays private.
+4. **Project Settings** → **Storage** → **S3 Connection**:
+   - Make sure **S3 protocol connection** is enabled.
+   - Copy the **Endpoint** (like `https://abcd1234.storage.supabase.co/storage/v1/s3`) and the **Region** (like `ap-southeast-1`).
+   - Under **S3 Access Keys** click **New access key**, then copy the **Access key ID** and **Secret access key**. The secret is shown once.
+
+Note: Supabase pauses free projects after a week with no activity. If photos stop loading after a quiet week, open the Supabase dashboard and click **Restore project**.
+
+## Step 6. Web app (Vercel)
+
+1. Go to [vercel.com](https://vercel.com), click **Sign Up**, choose **Hobby**, and continue with GitHub.
+2. **Add New** → **Project** → find `sukatshare` → **Import**. (If it isn't listed, click **Adjust GitHub App Permissions** and allow the repository.)
+3. On the configure screen:
+   - **Project Name**: `sukatshare` (or any free name). Your site will be `https://<project-name>.vercel.app`.
+   - **Framework Preset**: Next.js
+   - **Root Directory**: click **Edit**, choose `apps/web`
+   - Leave the build and install commands as they are.
+4. Open **Environment Variables** and add each of these (Key, then Value):
+
+   | Key                    | Value                                                     |
+   | ---------------------- | --------------------------------------------------------- |
+   | `DEPLOY_ENV`           | `production`                                              |
+   | `DATABASE_URL`         | the **pooled** Neon string from Step 3                    |
+   | `BETTER_AUTH_URL`      | `https://<project-name>.vercel.app` (no slash at the end) |
+   | `BETTER_AUTH_SECRET`   | from Step 2                                               |
+   | `MEASUREMENT_KEY_V1`   | from Step 2                                               |
+   | `PICKUP_CODE_SECRET`   | from Step 2                                               |
+   | `CRON_SECRET`          | from Step 2                                               |
+   | `TRUST_PROXY`          | `1`                                                       |
+   | `STORAGE_DRIVER`       | `s3`                                                      |
+   | `S3_BUCKET`            | `garment-photos`                                          |
+   | `S3_ENDPOINT`          | the Supabase endpoint from Step 5                         |
+   | `S3_REGION`            | the Supabase region from Step 5                           |
+   | `S3_ACCESS_KEY_ID`     | from Step 5                                               |
+   | `S3_SECRET_ACCESS_KEY` | from Step 5                                               |
+   | `LOG_LEVEL`            | `info`                                                    |
+
+   Tip: you can paste several `KEY=value` lines at once into the first Key box.
+
+5. Click **Deploy** and wait for "Congratulations" (about 3–5 minutes). The build downloads the MediaPipe pose model so phones load it from your own site.
+6. Put the functions next to the database: **Settings** → **Functions** → **Function Region** → **Singapore (sin1)** → Save. Then **Deployments** → the latest one → **⋯** → **Redeploy**. Without this, every page makes several round trips from the US to Singapore.
+7. Check the real address under **Settings** → **Domains**. If it is not exactly what you put in `BETTER_AUTH_URL` (Vercel adds a suffix when a name is taken), fix `BETTER_AUTH_URL` under **Settings** → **Environment Variables** and redeploy.
+
+## Step 7. Check it works
+
+1. Open `https://<project-name>.vercel.app/api/health`. It should show `{"status":"ok","db":true}`.
+   - `db:false`: `DATABASE_URL` is wrong, or Step 4 was skipped.
+   - An error page: open Vercel → **Logs**. A line starting `Unsafe production config` or `Invalid ... environment` names the variable to fix.
+2. Open the site on your phone and sign up with your own email. HTTPS is automatic, so the camera works on any phone.
+
+## Step 8. Make yourself admin
+
+In Neon: your project → **SQL Editor**, then run (with the email you signed up with):
+
+```sql
+update "user" set role = 'admin' where email = 'you@example.com';
+```
+
+Sign out and back in. Now **Admin** lets you create hubs and staff accounts.
+
+## Step 9. Turn on the hourly job
+
+Holds that are not collected must expire, and seekers get a reminder before theirs runs out. Vercel's free cron only runs once a day, so a free GitHub Actions job (`.github/workflows/expire-holds.yml`) does it every hour:
+
+1. GitHub → your repository → **Settings** → **Secrets and variables** → **Actions**.
+2. **Variables** tab → **New repository variable**: Name `APP_URL`, Value `https://<project-name>.vercel.app`.
+3. **Secrets** tab → **New repository secret**: Name `CRON_SECRET`, Value the same `CRON_SECRET` as in Vercel.
+4. **Actions** tab → **Expire holds** → **Run workflow**. After a few seconds it should be green, and its log ends with something like `{"expired":0,"reminders":0}`.
+
+## Optional: demo accounts for judges
+
+The live site starts empty. For a hackathon you can load the demo hubs, items and accounts so judges can try every role. Only do this while the site has no real users, and **pick your own password**: the README one is public, and the demo admin can manage everything.
+
+```powershell
+$env:DATABASE_URL = "paste the direct (pooling OFF) Neon string"
+$env:MEASUREMENT_KEY_V1 = "the same value as in Vercel"
+$env:DEMO_PASSWORD = "a password only you and the judges know"
+npm run db:seed
+Remove-Item Env:DATABASE_URL, Env:MEASUREMENT_KEY_V1, Env:DEMO_PASSWORD
+```
+
+Give judges the accounts from the README table with your password. Before real use, make a fresh Neon project (Steps 3–4) without the seed.
+
+## Updating the site
+
+- Code changes: commit and `git push`. Vercel redeploys `main` automatically.
+- If the change adds a migration (a new file in `packages/db/drizzle/`), run Step 4 again **before** pushing.
+
+## Other hosts (Docker on Render or Fly.io)
+
+The web app also builds as a Next.js standalone server (`output: 'standalone'`):
+
+- Build `npm ci && npm run build`, start `node apps/web/.next/standalone/apps/web/server.js`, and copy `apps/web/.next/static` and `apps/web/public` next to it.
+- Run the worker as a second service: `npm run start --workspace @sukatshare/worker` (needs `DATABASE_URL`). It expires holds every 10 minutes, sends reminders every 15 minutes and saves a daily impact snapshot, so the GitHub Actions job isn't needed.
+- With a persistent disk you can use `STORAGE_DRIVER=local` and `UPLOAD_DIR=/data/uploads` instead of S3.
+- Use the same variables as Step 6, with `TRUST_PROXY=1` behind the platform's proxy.

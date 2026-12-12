@@ -8,6 +8,13 @@ Record in a mobile viewport (e.g. Chrome device mode, Pixel 7) on a freshly seed
 - Have `staff2@demo.sukatshare.test` (Kalinga Community Center) signed in, in a second profile.
 - Have `admin@demo.sukatshare.test` signed in, in a third profile.
 - For the camera step, film a real person, or use the gallery option with two prepared full-body photos (front with arms slightly out, then side). Use someone who has agreed to be filmed. Never use a minor's photos.
+- To film the measurement on a real phone, open the deployed site, or run `npm run demo:https` and open the printed `https://…:8443` link on the phone (see "Live demo on phones" in the README). Record the phone screen with its built-in screen recorder.
+
+**Live demo (on stage, instead of a video)**
+
+- Use the deployed site if the venue internet is reliable. Otherwise run `npm run demo:https` on the laptop and connect the laptop and the phones to a phone hotspot.
+- Open the link on every phone once beforehand, so the certificate warning and the camera permission are out of the way.
+- Sign the three roles in on three devices (seeker phone, staff phone, admin on the projected laptop), so the reserve-and-pickup hand-over happens live between two phones.
 
 | Time                                 | Screen                                                                                                                                                                                                    | Voice-over (English)                                                                                                                                                                                                                                                                                                                                                                    |
 | ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
