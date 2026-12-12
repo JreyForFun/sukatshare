@@ -24,7 +24,8 @@
     "db:migrate": "npm run db:migrate --workspace @sukatshare/db",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "db:seed": "npm run db:seed --workspace @sukatshare/web"
+    "db:seed": "npm run db:seed --workspace @sukatshare/web",
+    "demo:https": "npm run demo:https --workspace @sukatshare/web --"
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",

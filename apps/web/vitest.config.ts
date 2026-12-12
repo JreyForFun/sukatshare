@@ -7,7 +7,7 @@ export default defineProject({
   },
   test: {
     name: 'web',
-    include: ['src/**/*.test.ts', 'messages/**/*.test.ts'],
+    include: ['src/**/*.test.ts', 'messages/**/*.test.ts', 'scripts/**/*.test.ts'],
     environment: 'node',
     testTimeout: 30_000,
     hookTimeout: 60_000,
