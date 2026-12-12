@@ -19,6 +19,7 @@ export default tseslint.config(
       '**/next-env.d.ts',
       'packages/db/drizzle/**',
       'apps/web/public/**',
+      '.github/modernize/**', // editor tooling runtime, gitignored
       '.claude/**',
     ],
   },
