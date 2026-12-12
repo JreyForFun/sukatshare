@@ -1,0 +1,35 @@
+# Free stand-in for the worker on hosts without one (Vercel Hobby crons run only once a day).
+# Every hour it asks the deployed app to expire overdue holds and send pickup reminders.
+#
+# Setup (repository Settings > Secrets and variables > Actions):
+#   - Variable APP_URL     = https://your-app.vercel.app   (no trailing slash)
+#   - Secret   CRON_SECRET = the same value as the app's CRON_SECRET
+# Until APP_URL is set the job is skipped, so forks and fresh clones stay quiet.
+name: Expire holds
+
+on:
+  schedule:
+    - cron: '7 * * * *' # hourly; holds last 72 h and reminders cover the last 12 h
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: expire-holds
+  cancel-in-progress: false
+
+jobs:
+  expire:
+    if: vars.APP_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Call the cron route
+        env:
+          APP_URL: ${{ vars.APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          curl --fail-with-body --silent --show-error --max-time 60 --retry 2 --retry-all-errors \
+            --request POST \
+            --header "Authorization: Bearer ${CRON_SECRET}" \
+            "${APP_URL}/api/cron/expire"
