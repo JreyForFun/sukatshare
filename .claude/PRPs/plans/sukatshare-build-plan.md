@@ -13,7 +13,13 @@ The user is away during the build. Follow these rules without asking:
    - `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`
    - from Phase 4 on: `npm run test:e2e` for the specs listed in that phase
    - the review pass: run the `code-reviewer` agent on the phase diff, plus `typescript-reviewer`. Add `security-reviewer` for Phases 4, 5, 6, 7 and 9, `a11y-architect` for Phases 6, 7 and 9, and `database-reviewer` for Phases 1 and 7. Fix every CRITICAL and HIGH finding. Log MEDIUM and LOW in `PROGRESS.md`.
-5. After the gate passes, commit locally if the user approved commits (see CLAUDE.md): `feat(phase-N): <summary>`. Conventional Commits. No co-author or "Generated with" lines. Never push.
+5. **Commit every logical change, not just each phase** (rule added 2026-12-06; apply it from the next change onward and don't rewrite earlier history). Each finished task, feature, fix, test addition, refactor, docs update or chore gets its own local commit as soon as it works.
+   - Use Conventional Commits with a scope naming the package or app: `feat(fit-engine): add room-to-grow ease`, `fix(web): reject expired pickup codes`, `test(measure): synthetic side-mask widths`, `refactor(db): extract reservation repository`, `docs(repo): demo script`, `chore(repo): pin next version`.
+   - Before each commit, run lint, typecheck and the tests for the touched workspace. Don't commit red code. In TDD, a failing test is committed together with the code that makes it pass.
+   - Fixes from the phase review pass are committed as `fix(...)` or `refactor(...)`.
+   - When the full phase gate passes, make a final marker commit: `chore(phase-N): gate passed` (allow-empty if nothing changed).
+   - If uncommitted work from before this rule is in the tree when you resume, commit it in logical groups first.
+   - No co-author or "Generated with" lines. **Never push.**
 6. Blockers: try up to 3 distinct approaches. If still blocked, apply the documented fallback (see Fallbacks), write the details to `.claude/PRPs/plans/BLOCKERS.md`, and continue. Never stop to ask the user.
 7. Never: push, deploy, create cloud accounts, spend money, use paid APIs, touch files outside this project folder (Docker Desktop startup is allowed), or commit secrets (`.env*` except `.env.example`).
 8. Before adding a dependency, check its latest version with `npm view <pkg> version` and pin an exact version. Prefer well-maintained packages.

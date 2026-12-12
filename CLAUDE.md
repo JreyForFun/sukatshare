@@ -11,7 +11,7 @@ Community clothing exchange that matches donated school uniforms and work clothe
 ## Autonomous build mode
 The user is away during the build and will not answer questions.
 - Follow the build plan's Execution Protocol exactly. Make reasonable decisions, record them in `PROGRESS.md`, and keep going.
-- Commits: approved. After each phase passes its gate, commit locally with a Conventional Commits message (`feat(phase-N): ...`). Never add co-author or "Generated with" lines. **Never push.**
+- Commits: approved. **Commit every logical change** (each feat, fix, test, refactor, docs, chore or perf) locally as soon as it works and its workspace's lint, typecheck and tests pass. Use Conventional Commits with a scope, for example `feat(fit-engine): ...` or `fix(web): ...`. After each phase gate, add `chore(phase-N): gate passed`. Never add co-author or "Generated with" lines. **Never push.**
 - Never deploy, create accounts, spend money, use paid APIs, or touch files outside this folder (starting Docker Desktop is fine).
 - Never commit `.env*` files except `.env.example`.
 
