@@ -21,7 +21,8 @@
     "switchLabel": "Palitan ang wika sa"
   },
   "home": {
-    "title": "Mga donasyong uniporme at damit pantrabaho na talagang kasya",
+    "eyebrow": "Libreng damit, sinukat sa iyong telepono",
+    "title": "Mga donasyong uniporme at damit pantrabaho na talagang <fit>kasya</fit>",
     "subtitle": "Sukatin ang sarili gamit ang telepono sa loob ng dalawang minuto. Itutugma ka namin sa libreng damit sa hub na malapit sa iyo.",
     "ctaSeeker": "Maghanap ng kasyang damit",
     "ctaDonor": "Mag-donate ng damit",

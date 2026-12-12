@@ -8,7 +8,7 @@ import { getSession } from '@/server/session';
 import { LocaleSwitcher } from './locale-switcher';
 
 const navLink =
-  'min-h-touch inline-flex items-center rounded-lg px-3 text-sm font-semibold no-underline hover:bg-surface-muted';
+  'min-h-touch min-w-touch inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-md px-2 text-sm font-bold no-underline hover:bg-surface-muted';
 
 async function unreadFor(userId: string): Promise<number> {
   try {
@@ -28,11 +28,12 @@ export async function SiteHeader() {
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-2">
         <Link
           href="/"
-          className="min-h-touch inline-flex items-center text-xl font-bold text-ink no-underline hover:no-underline"
+          className="min-h-touch inline-flex items-center font-display text-2xl font-semibold tracking-tight text-ink no-underline hover:no-underline"
         >
-          Sukat<span className="text-brand">Share</span>
+          Sukat
+          <span className="underline decoration-tape decoration-4 underline-offset-4">Share</span>
         </Link>
-        <nav aria-label={t('label')} className="flex flex-wrap items-center gap-1">
+        <nav aria-label={t('label')} className="-mx-2 flex flex-wrap items-center sm:mx-0 sm:gap-1">
           <Link href="/impact" className={navLink}>
             {t('impact')}
           </Link>

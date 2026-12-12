@@ -1,37 +1,66 @@
 @import 'tailwindcss';
 
 /*
- * Design tokens. All text/background pairs meet WCAG 2.2 AA on white (#fff):
- * ink 17.9:1, muted 7.6:1, brand 5.5:1, success 5.0:1, warn 5.0:1, danger 6.5:1.
- * UI boundaries (inputs) use `line-strong` (4.8:1) to satisfy 1.4.11 non-text contrast.
+ * "Tailor's workshop" design tokens: warm paper, navy ink, measuring-tape yellow.
+ * Contrast on the paper background (#fbf7ef), all WCAG 2.2 AA or better:
+ * ink 14.2:1, muted 6.5:1, brand 10.7:1, tape-ink 6.0:1, success 6.7:1, warn 5.7:1,
+ * danger 6.1:1, focus 6.3:1; white on brand 11.5:1; ink on tape 8.3:1.
+ * `tape` itself is decorative (1.7:1 on paper) and never carries text or meaning alone.
+ * UI boundaries (inputs) use `line-strong` (4.0:1) to satisfy 1.4.11 non-text contrast.
  */
 @theme {
-  --font-sans:
-    system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Helvetica Neue', Arial, sans-serif;
+  --color-ink: #1b2540;
+  --color-muted: #545a69;
+  --color-surface: #fbf7ef;
+  --color-surface-raised: #fffdf8;
+  --color-surface-muted: #f3ecdd;
+  --color-line: #e2d8c5;
+  --color-line-strong: #857a64;
 
-  --color-ink: #0f172a;
-  --color-muted: #475569;
-  --color-surface: #ffffff;
-  --color-surface-muted: #f1f5f9;
-  --color-line: #cbd5e1;
-  --color-line-strong: #64748b;
-
-  --color-brand: #0f766e;
-  --color-brand-strong: #115e59;
-  --color-brand-soft: #ccfbf1;
-  /* Single-series chart marks (dataviz validator: lightness, chroma, contrast all pass). */
-  --color-chart: #0d9488;
+  --color-brand: #1f3a60;
+  --color-brand-strong: #14263f;
+  --color-brand-soft: #e5eaf2;
+  /* Single-series chart marks: navy on paper, 10.7:1. */
+  --color-chart: #1f3a60;
   --color-on-brand: #ffffff;
+
+  --color-tape: #f2b705;
+  --color-tape-ink: #7a5a00;
 
   --color-success: #166534;
   --color-success-soft: #dcfce7;
-  --color-warn: #b45309;
-  --color-warn-soft: #fef3c7;
+  --color-warn: #a1490a;
+  --color-warn-soft: #fbedd0;
   --color-danger: #b91c1c;
-  --color-danger-soft: #fee2e2;
+  --color-danger-soft: #fde4e1;
   --color-focus: #1d4ed8;
 
   --spacing-touch: 2.75rem; /* 44px minimum touch target */
+}
+
+/* Fonts are self-hosted by next/font (see layout.tsx), so the CSP stays 'self'. */
+@theme inline {
+  --font-sans:
+    var(--ff-atkinson), system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Arial, sans-serif;
+  --font-display: var(--ff-fraunces), Georgia, 'Times New Roman', serif;
+}
+
+/* A strip of measuring tape: the brand motif. Decorative only (always aria-hidden). */
+@utility tape-rule {
+  height: 0.875rem;
+  border-radius: 2px;
+  background-color: var(--color-tape);
+  background-image:
+    repeating-linear-gradient(to right, var(--color-ink) 0 1px, transparent 1px 0.5rem),
+    repeating-linear-gradient(to right, var(--color-ink) 0 2px, transparent 2px 2.5rem);
+  background-size:
+    100% 0.3rem,
+    100% 0.55rem;
+  background-repeat: repeat-x;
+  @media (forced-colors: active) {
+    height: 2px;
+    background: CanvasText;
+  }
 }
 
 @layer base {
@@ -41,13 +70,23 @@
   body {
     @apply bg-surface text-ink font-sans antialiased;
   }
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight;
+    font-optical-sizing: auto;
+  }
+  ::selection {
+    background: var(--color-tape);
+    color: var(--color-ink);
+  }
   :focus-visible {
     outline: 3px solid var(--color-focus);
     outline-offset: 2px;
   }
   a {
     /* Underlined at rest so links are not identified by colour alone (WCAG 1.4.1). */
-    @apply text-brand underline underline-offset-2;
+    @apply text-brand underline decoration-[1.5px] underline-offset-[3px];
   }
   a:hover {
     @apply text-brand-strong underline;

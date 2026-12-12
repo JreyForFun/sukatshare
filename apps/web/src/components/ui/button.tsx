@@ -5,13 +5,14 @@ import { cn } from '@/lib/utils';
 
 export const buttonVariants = cva(
   // The transparent border becomes visible in forced-colors mode, keeping the button's edge.
-  'inline-flex min-h-touch min-w-touch items-center justify-center gap-2 rounded-lg border-2 border-transparent px-4 text-base font-semibold no-underline transition-colors disabled:cursor-not-allowed disabled:opacity-60 aria-disabled:cursor-not-allowed aria-disabled:opacity-60 hover:no-underline',
+  'inline-flex min-h-touch min-w-touch items-center justify-center gap-2 rounded-md border-2 border-transparent px-5 text-base font-bold no-underline transition-[background-color,color,transform,box-shadow] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 aria-disabled:cursor-not-allowed aria-disabled:opacity-60 hover:no-underline',
   {
     variants: {
       variant: {
-        primary: 'bg-brand text-on-brand hover:bg-brand-strong hover:text-on-brand',
+        primary:
+          'bg-brand text-on-brand shadow-[0_3px_0_var(--color-brand-strong)] hover:bg-brand-strong hover:text-on-brand active:shadow-[0_2px_0_var(--color-brand-strong)]',
         secondary:
-          'border-2 border-brand bg-surface text-brand hover:bg-brand-soft hover:text-brand-strong',
+          'border-2 border-ink bg-surface-raised text-ink hover:bg-surface-muted hover:text-ink',
         ghost: 'text-ink hover:bg-surface-muted hover:text-ink',
         danger: 'bg-danger text-white hover:bg-red-800 hover:text-white',
       },

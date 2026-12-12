@@ -21,7 +21,8 @@
     "switchLabel": "Switch language to"
   },
   "home": {
-    "title": "Donated uniforms and work clothes that actually fit",
+    "eyebrow": "Free clothes, measured on your phone",
+    "title": "Donated uniforms and work clothes that actually <fit>fit</fit>",
     "subtitle": "Measure yourself with your phone in two minutes. We match you with free clothes at a hub near you.",
     "ctaSeeker": "Find clothes that fit",
     "ctaDonor": "Donate clothes",
