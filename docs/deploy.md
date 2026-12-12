@@ -88,7 +88,7 @@ Note: Supabase pauses free projects after a week with no activity. If photos sto
    - **Project Name**: `sukatshare` (or any free name). Your site will be `https://<project-name>.vercel.app`.
    - **Framework Preset**: Next.js
    - **Root Directory**: click **Edit**, choose `apps/web`
-   - Leave the build and install commands as they are.
+   - Leave the build and install commands as they are. `apps/web/vercel.json` makes Vercel install the whole monorepo from the repository root (installing only `apps/web` misses shared tools such as TypeScript).
 4. Open **Environment Variables** and add each of these (Key, then Value):
 
    | Key                    | Value                                                     |
